@@ -2,12 +2,14 @@
 	"appId": "com.socialpostpro.app",
 	"appName": "SocialPost Pro",
 	"webDir": "dist",
+	"backgroundColor": "#F1EFFD",
+	"android": {
+		"backgroundColor": "#F1EFFD",
+		"allowMixedContent": false
+	},
 	"server": {
-		"url": "https://ais-pre-cqjjpfmtueue2roae4djun-1025995852454.asia-east1.run.app",
-		"cleartext": false,
 		"androidScheme": "https",
 		"allowNavigation": [
-			"ais-pre-cqjjpfmtueue2roae4djun-1025995852454.asia-east1.run.app",
 			"*.facebook.com",
 			"*.instagram.com",
 			"*.tiktok.com",
