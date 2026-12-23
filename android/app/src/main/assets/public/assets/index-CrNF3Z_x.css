@@ -89,6 +89,7 @@
     --color-red-500: oklch(63.7% .237 25.331);
     --color-red-600: oklch(57.7% .245 27.325);
     --color-red-700: oklch(50.5% .213 27.518);
+    --color-red-800: oklch(44.4% .177 26.899);
     --color-amber-50: oklch(98.7% .022 95.277);
     --color-amber-100: oklch(96.2% .059 95.617);
     --color-amber-200: oklch(92.4% .12 95.746);
@@ -2122,6 +2123,10 @@
     color: var(--color-red-700);
   }
 
+  .text-red-800 {
+    color: var(--color-red-800);
+  }
+
   .text-white {
     color: var(--color-white);
   }
@@ -2442,6 +2447,10 @@
 
     .hover\:bg-red-50:hover {
       background-color: var(--color-red-50);
+    }
+
+    .hover\:bg-red-100:hover {
+      background-color: var(--color-red-100);
     }
 
     .hover\:bg-red-700:hover {

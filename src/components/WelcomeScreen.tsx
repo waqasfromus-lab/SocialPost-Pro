@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   ArrowRight,
+  Check,
+  Copy,
   Eye,
   EyeOff,
   Loader2,
@@ -14,6 +16,7 @@ interface WelcomeScreenProps {
   branding: BrandingConfig;
   signingIn: boolean;
   authError: string | null;
+  authErrorCode?: string | null;
   authNotice: string | null;
   onClearMessages: () => void;
   onGoogleSignIn: () => void;
@@ -26,6 +29,7 @@ export function WelcomeScreen({
   branding,
   signingIn,
   authError,
+  authErrorCode,
   authNotice,
   onClearMessages,
   onGoogleSignIn,
@@ -33,15 +37,37 @@ export function WelcomeScreen({
   onEmailSignUp,
   onPasswordReset,
 }: WelcomeScreenProps) {
+  const emailInputRef = useRef<HTMLInputElement | null>(null);
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [copiedDomain, setCopiedDomain] = useState(false);
+
+  const currentHost =
+    typeof window !== 'undefined' && window.location.hostname
+      ? window.location.hostname
+      : 'localhost';
 
   const handleModeSwitch = (nextMode: 'signin' | 'signup') => {
     setMode(nextMode);
     onClearMessages();
+  };
+
+  const handleCopyDomain = async () => {
+    try {
+      await navigator.clipboard.writeText(currentHost);
+      setCopiedDomain(true);
+      window.setTimeout(() => setCopiedDomain(false), 2000);
+    } catch {
+      // Fallback ignored on restricted WebViews
+    }
+  };
+
+  const handleFocusEmail = () => {
+    emailInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.setTimeout(() => emailInputRef.current?.focus(), 250);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -126,12 +152,96 @@ export function WelcomeScreen({
           </div>
 
           {authError && (
-            <p
+            <div
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs sm:text-sm text-red-700 leading-relaxed"
+              className={`rounded-xl border px-3.5 py-3 text-xs sm:text-sm leading-relaxed space-y-2.5 ${
+                authErrorCode === 'auth/email-already-in-use' ||
+                authErrorCode === 'auth/account-exists-with-different-credential'
+                  ? 'border-amber-200 bg-amber-50 text-amber-900'
+                  : 'border-red-200 bg-red-50 text-red-700'
+              }`}
             >
-              {authError}
-            </p>
+              <p>{authError}</p>
+
+              {(authErrorCode === 'auth/email-already-in-use' ||
+                authErrorCode === 'auth/account-exists-with-different-credential') && (
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleModeSwitch('signin')}
+                    style={{ backgroundColor: branding.primaryColor }}
+                    className="min-h-[36px] rounded-lg px-3 text-xs font-semibold text-white"
+                  >
+                    Switch to Sign In
+                  </button>
+                  <button
+                    type="button"
+                    disabled={signingIn}
+                    onClick={() => {
+                      setMode('signin');
+                      void handleForgot();
+                    }}
+                    className="min-h-[36px] rounded-lg border border-amber-300 bg-white px-3 text-xs font-semibold text-amber-900 disabled:opacity-60"
+                  >
+                    Set / Reset Password
+                  </button>
+                </div>
+              )}
+
+              {(authErrorCode === 'auth/unauthorized-domain' ||
+                authErrorCode === 'auth/popup-blocked' ||
+                authErrorCode === 'auth/operation-not-supported-in-this-environment') && (
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={handleFocusEmail}
+                    style={{ backgroundColor: branding.primaryColor }}
+                    className="min-h-[36px] rounded-lg px-3 text-xs font-semibold text-white"
+                  >
+                    Use Email &amp; Password Below
+                  </button>
+                  {authErrorCode === 'auth/unauthorized-domain' && (
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyDomain()}
+                      className="min-h-[36px] rounded-lg border border-red-200 bg-white px-3 text-xs font-semibold text-[#17152B] flex items-center gap-1.5"
+                    >
+                      {copiedDomain ? (
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                      <span>{copiedDomain ? 'Copied' : `Copy "${currentHost}"`}</span>
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {(authErrorCode === 'auth/invalid-credential' ||
+                authErrorCode === 'auth/wrong-password' ||
+                authErrorCode === 'auth/user-not-found') && (
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    disabled={signingIn}
+                    onClick={() => void handleForgot()}
+                    style={{ backgroundColor: branding.primaryColor }}
+                    className="min-h-[36px] rounded-lg px-3 text-xs font-semibold text-white disabled:opacity-60"
+                  >
+                    Set / Reset Password
+                  </button>
+                  {mode === 'signin' && (
+                    <button
+                      type="button"
+                      onClick={() => handleModeSwitch('signup')}
+                      className="min-h-[36px] rounded-lg border border-red-200 bg-white px-3 text-xs font-semibold text-[#17152B]"
+                    >
+                      Create Account
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
           )}
           {authNotice && (
             <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs sm:text-sm text-emerald-800 leading-relaxed">
@@ -194,6 +304,7 @@ export function WelcomeScreen({
             <label className="block space-y-1">
               <span className="text-xs font-semibold text-[#17152B]/80">Email Address</span>
               <input
+                ref={emailInputRef}
                 type="email"
                 required
                 value={email}

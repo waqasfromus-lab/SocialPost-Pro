@@ -51397,15 +51397,32 @@ var ErrorBoundary = class extends import_react.Component {
 	}
 };
 // src/components/WelcomeScreen.tsx
-function WelcomeScreen({ branding, signingIn, authError, authNotice, onClearMessages, onGoogleSignIn, onEmailSignIn, onEmailSignUp, onPasswordReset }) {
+function WelcomeScreen({ branding, signingIn, authError, authErrorCode, authNotice, onClearMessages, onGoogleSignIn, onEmailSignIn, onEmailSignUp, onPasswordReset }) {
+	const emailInputRef = import_react.useRef(null);
 	const [mode, setMode] = import_react.useState("signin");
 	const [fullName, setFullName] = import_react.useState("");
 	const [email, setEmail] = import_react.useState("");
 	const [password, setPassword] = import_react.useState("");
 	const [showPassword, setShowPassword] = import_react.useState(false);
+	const [copiedDomain, setCopiedDomain] = import_react.useState(false);
+	const currentHost = typeof window !== "undefined" && window.location.hostname ? window.location.hostname : "localhost";
 	const handleModeSwitch = (nextMode) => {
 		setMode(nextMode);
 		onClearMessages();
+	};
+	const handleCopyDomain = async () => {
+		try {
+			await navigator.clipboard.writeText(currentHost);
+			setCopiedDomain(true);
+			window.setTimeout(() => setCopiedDomain(false), 2e3);
+		} catch {}
+	};
+	const handleFocusEmail = () => {
+		emailInputRef.current?.scrollIntoView({
+			behavior: "smooth",
+			block: "center"
+		});
+		window.setTimeout(() => emailInputRef.current?.focus(), 250);
 	};
 	const handleSubmit = async (e) => {
 		e.preventDefault();
@@ -51468,10 +51485,62 @@ function WelcomeScreen({ branding, signingIn, authError, authNotice, onClearMess
 							children: "Sign Up"
 						})]
 					}),
-					authError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+					authError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						role: "alert",
-						className: "rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs sm:text-sm text-red-700 leading-relaxed",
-						children: authError
+						className: `rounded-xl border px-3.5 py-3 text-xs sm:text-sm leading-relaxed space-y-2.5 ${authErrorCode === "auth/email-already-in-use" || authErrorCode === "auth/account-exists-with-different-credential" ? "border-amber-200 bg-amber-50 text-amber-900" : "border-red-200 bg-red-50 text-red-700"}`,
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: authError }),
+							(authErrorCode === "auth/email-already-in-use" || authErrorCode === "auth/account-exists-with-different-credential") && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => handleModeSwitch("signin"),
+									style: { backgroundColor: branding.primaryColor },
+									className: "min-h-[36px] rounded-lg px-3 text-xs font-semibold text-white",
+									children: "Switch to Sign In"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									disabled: signingIn,
+									onClick: () => {
+										setMode("signin");
+										handleForgot();
+									},
+									className: "min-h-[36px] rounded-lg border border-amber-300 bg-white px-3 text-xs font-semibold text-amber-900 disabled:opacity-60",
+									children: "Set / Reset Password"
+								})]
+							}),
+							(authErrorCode === "auth/unauthorized-domain" || authErrorCode === "auth/popup-blocked" || authErrorCode === "auth/operation-not-supported-in-this-environment") && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: handleFocusEmail,
+									style: { backgroundColor: branding.primaryColor },
+									className: "min-h-[36px] rounded-lg px-3 text-xs font-semibold text-white",
+									children: "Use Email & Password Below"
+								}), authErrorCode === "auth/unauthorized-domain" && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => void handleCopyDomain(),
+									className: "min-h-[36px] rounded-lg border border-red-200 bg-white px-3 text-xs font-semibold text-[#17152B] flex items-center gap-1.5",
+									children: [copiedDomain ? /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "h-3.5 w-3.5 text-emerald-600" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: copiedDomain ? "Copied" : `Copy "${currentHost}"` })]
+								})]
+							}),
+							(authErrorCode === "auth/invalid-credential" || authErrorCode === "auth/wrong-password" || authErrorCode === "auth/user-not-found") && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									disabled: signingIn,
+									onClick: () => void handleForgot(),
+									style: { backgroundColor: branding.primaryColor },
+									className: "min-h-[36px] rounded-lg px-3 text-xs font-semibold text-white disabled:opacity-60",
+									children: "Set / Reset Password"
+								}), mode === "signin" && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => handleModeSwitch("signup"),
+									className: "min-h-[36px] rounded-lg border border-red-200 bg-white px-3 text-xs font-semibold text-[#17152B]",
+									children: "Create Account"
+								})]
+							})
+						]
 					}),
 					authNotice && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs sm:text-sm text-emerald-800 leading-relaxed",
@@ -51542,6 +51611,7 @@ function WelcomeScreen({ branding, signingIn, authError, authNotice, onClearMess
 									className: "text-xs font-semibold text-[#17152B]/80",
 									children: "Email Address"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									ref: emailInputRef,
 									type: "email",
 									required: true,
 									value: email,
@@ -57586,17 +57656,28 @@ var BOTTOM_NAV_ITEMS = [
 function sanitizeDocId(raw) {
 	return raw.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 120) || "item_1";
 }
+function getFirebaseAuthCode(err) {
+	return typeof err === "object" && err !== null && "code" in err ? String(err.code) : "";
+}
+function getRuntimeHostname() {
+	if (typeof window !== "undefined" && window.location.hostname) return window.location.hostname;
+	return "localhost";
+}
 function formatFirebaseAuthError(err) {
-	switch (typeof err === "object" && err !== null && "code" in err ? String(err.code) : "") {
-		case "auth/unauthorized-domain": return "Google Sign-In popup is blocked on this app domain (auth/unauthorized-domain). Please sign in with Email & Password above (works directly inside the APK), or add \"localhost\" in Firebase Console > Authentication > Settings > Authorized domains.";
+	const code = getFirebaseAuthCode(err);
+	const host = getRuntimeHostname();
+	switch (code) {
+		case "auth/unauthorized-domain": return `Google Sign-In is not authorized for "${host}" yet. Use Email & Password below right now (works directly inside the APK), or add "${host}" in Firebase Console > Authentication > Settings > Authorized domains for browser sign-in.`;
+		case "auth/operation-not-supported-in-this-environment": return "Google popup sign-in is not supported in this app view. Please sign in with Email & Password below.";
 		case "auth/operation-not-allowed": return "Email/Password sign-in is not enabled yet in Firebase Console > Authentication > Sign-in method. Please enable it and try again.";
-		case "auth/email-already-in-use": return "An account with this email already exists. Switch to Sign In or use Forgot password.";
+		case "auth/email-already-in-use": return "This email is already registered (possibly via Google Sign-In). Switch to Sign In, or tap \"Set / Reset Password\" below to create a password for Email login in the APK.";
+		case "auth/account-exists-with-different-credential": return "This email is already linked to another sign-in method. Sign in with Email & Password below, or reset your password to set one.";
 		case "auth/invalid-credential":
 		case "auth/wrong-password":
-		case "auth/user-not-found": return "Invalid email or password. Please check your details or tap Sign Up to create an account.";
+		case "auth/user-not-found": return "Invalid email or password. If you previously signed in with Google, tap \"Forgot password?\" below to set a password for this email.";
 		case "auth/weak-password": return "Password is too weak. Please use at least 6 characters.";
 		case "auth/invalid-email": return "Please enter a valid email address.";
-		case "auth/popup-blocked": return "Sign-in popup was blocked. Please allow popups or use Email & Password sign-in above.";
+		case "auth/popup-blocked": return "Sign-in popup was blocked. Please allow popups or use Email & Password sign-in below.";
 		case "auth/popup-closed-by-user": return "Google sign-in popup was closed before completing.";
 		case "auth/too-many-requests": return "Too many attempts. Please wait a moment and try again.";
 		case "auth/network-request-failed": return "Network error. Please check your internet connection and try again.";
@@ -57609,7 +57690,9 @@ function AppInner() {
 	const [showWelcome, setShowWelcome] = import_react.useState(true);
 	const [signingIn, setSigningIn] = import_react.useState(false);
 	const [authError, setAuthError] = import_react.useState(null);
+	const [authErrorCode, setAuthErrorCode] = import_react.useState(null);
 	const [authNotice, setAuthNotice] = import_react.useState(null);
+	const [driveError, setDriveError] = import_react.useState(null);
 	const [verifyBannerDismissed, setVerifyBannerDismissed] = import_react.useState(false);
 	const [verifyBusy, setVerifyBusy] = import_react.useState(false);
 	const [verifyMessage, setVerifyMessage] = import_react.useState(null);
@@ -57838,10 +57921,12 @@ function AppInner() {
 	};
 	const handleClearAuthMessages = () => {
 		setAuthError(null);
+		setAuthErrorCode(null);
 		setAuthNotice(null);
 	};
 	const handleGoogleSignIn = async () => {
 		setAuthError(null);
+		setAuthErrorCode(null);
 		setAuthNotice(null);
 		setSigningIn(true);
 		try {
@@ -57856,6 +57941,7 @@ function AppInner() {
 			setShowWelcome(false);
 			routeAfterLogin(result.user);
 		} catch (err) {
+			setAuthErrorCode(getFirebaseAuthCode(err) || null);
 			setAuthError(formatFirebaseAuthError(err));
 		} finally {
 			setSigningIn(false);
@@ -57866,6 +57952,7 @@ function AppInner() {
 		setDriveToken(null);
 	}, []);
 	const handleConnectDrive = import_react.useCallback(async () => {
+		setDriveError(null);
 		try {
 			const result = await signInWithPopup(auth, googleProvider);
 			const credential = GoogleAuthProvider.credentialFromResult(result);
@@ -57874,14 +57961,16 @@ function AppInner() {
 				setDriveToken(credential.accessToken);
 				return credential.accessToken;
 			}
+			setDriveError("Google Drive permission was not granted. Please try again and allow Drive access.");
 			return null;
 		} catch (err) {
-			setAuthError(formatFirebaseAuthError(err));
+			setDriveError(formatFirebaseAuthError(err));
 			return null;
 		}
 	}, []);
 	const handleEmailSignIn = async (email, password) => {
 		setAuthError(null);
+		setAuthErrorCode(null);
 		setAuthNotice(null);
 		setSigningIn(true);
 		try {
@@ -57891,6 +57980,7 @@ function AppInner() {
 			setShowWelcome(false);
 			routeAfterLogin(cred.user);
 		} catch (err) {
+			setAuthErrorCode(getFirebaseAuthCode(err) || null);
 			setAuthError(formatFirebaseAuthError(err));
 		} finally {
 			setSigningIn(false);
@@ -57898,6 +57988,7 @@ function AppInner() {
 	};
 	const handleEmailSignUp = async (name, email, password) => {
 		setAuthError(null);
+		setAuthErrorCode(null);
 		setAuthNotice(null);
 		setSigningIn(true);
 		try {
@@ -57912,6 +58003,7 @@ function AppInner() {
 			setShowWelcome(false);
 			routeAfterLogin(cred.user);
 		} catch (err) {
+			setAuthErrorCode(getFirebaseAuthCode(err) || null);
 			setAuthError(formatFirebaseAuthError(err));
 		} finally {
 			setSigningIn(false);
@@ -57919,6 +58011,7 @@ function AppInner() {
 	};
 	const handlePasswordReset = async (email) => {
 		setAuthError(null);
+		setAuthErrorCode(null);
 		setAuthNotice(null);
 		if (!email) {
 			setAuthError("Please enter your email address first, then tap \"Forgot password?\".");
@@ -57927,8 +58020,9 @@ function AppInner() {
 		setSigningIn(true);
 		try {
 			await sendPasswordResetEmail(auth, email);
-			setAuthNotice("Password reset link sent to your email address. Check your inbox or spam folder.");
+			setAuthNotice(`Password link sent to ${email}. Open the email (check Spam too) to set or reset your password, then sign in below.`);
 		} catch (err) {
+			setAuthErrorCode(getFirebaseAuthCode(err) || null);
 			setAuthError(formatFirebaseAuthError(err));
 		} finally {
 			setSigningIn(false);
@@ -58280,6 +58374,7 @@ function AppInner() {
 		branding,
 		signingIn,
 		authError,
+		authErrorCode,
 		authNotice,
 		onClearMessages: handleClearAuthMessages,
 		onGoogleSignIn: () => void handleGoogleSignIn(),
@@ -58406,6 +58501,22 @@ function AppInner() {
 				/* @__PURE__ */ import_jsx_runtime.jsxs("main", {
 					className: "mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 lg:px-8 pt-5 pb-24 lg:pb-10",
 					children: [
+						driveError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "mb-5 rounded-2xl border border-red-200 bg-red-50 p-4 flex items-start justify-between gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-start gap-2.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "h-5 w-5 shrink-0 text-red-600 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs sm:text-sm text-red-800 leading-relaxed",
+									children: driveError
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								"aria-label": "Dismiss Drive alert",
+								onClick: () => setDriveError(null),
+								className: "min-h-[34px] min-w-[34px] rounded-xl text-red-600 hover:bg-red-100 flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "h-4 w-4" })
+							})]
+						}),
 						user && !user.emailVerified && !verifyBannerDismissed && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "mb-5 rounded-2xl border border-amber-200 bg-amber-50/90 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
