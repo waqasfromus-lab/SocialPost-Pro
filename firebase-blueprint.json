@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "AppBrandingConfig": {
+      "title": "AppBrandingConfig",
+      "description": "Public branding and homepage banner configuration managed by admins.",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "bannerTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "bannerSubtitle": { "type": "string", "maxLength": 240 },
+        "primaryColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "secondaryColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "lavenderColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["appName", "bannerTitle", "primaryColor", "secondaryColor", "lavenderColor", "updatedAt", "updatedBy"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII user settings and preferences isolated per user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "defaultCaption": { "type": "string", "maxLength": 2200 },
+        "defaultWhatsApp": { "type": "string", "maxLength": 32 },
+        "language": { "type": "string", "enum": ["en", "ur", "roman-ur"], "maxLength": 16 },
+        "notifyOnPublish": { "type": "boolean" },
+        "notifyOnFail": { "type": "boolean" },
+        "defaultAccountIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "language", "notifyOnPublish", "notifyOnFail", "defaultAccountIds", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private user PII strictly isolated to owner or admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "createdAt", "updatedAt"]
+    },
+    "ConnectedAccount": {
+      "title": "ConnectedAccount",
+      "description": "Metadata for a connected Facebook Page or Instagram Professional Account (no raw tokens stored here).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "enum": ["facebook", "instagram", "tiktok"], "maxLength": 16 },
+        "externalId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "username": { "type": "string", "maxLength": 100 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "canPublish": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["connected", "expired", "revoked"], "maxLength": 24 },
+        "tokenExpiresAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "platform", "externalId", "name", "canPublish", "status", "createdAt", "updatedAt"]
+    },
+    "VideoAsset": {
+      "title": "VideoAsset",
+      "description": "Metadata for a product video stored in the user's video library.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "filename": { "type": "string", "maxLength": 200 },
+        "mimeType": { "type": "string", "maxLength": 64 },
+        "fileSizeBytes": { "type": "number" },
+        "durationSec": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "aspectRatio": { "type": "string", "maxLength": 24 },
+        "thumbnailUrl": { "type": "string", "maxLength": 160000 },
+        "serverVideoId": { "type": "string", "maxLength": 128 },
+        "source": { "type": "string", "enum": ["upload", "videocraft"], "maxLength": 24 },
+        "fbValid": { "type": "boolean" },
+        "igValid": { "type": "boolean" },
+        "ttValid": { "type": "boolean" },
+        "validationNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "filename", "mimeType", "fileSizeBytes", "durationSec", "width", "height", "aspectRatio", "serverVideoId", "source", "fbValid", "igValid", "createdAt", "updatedAt"]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "A draft, scheduled, publishing, published, or failed social video post.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientRequestId": { "type": "string", "maxLength": 128 },
+        "videoId": { "type": "string", "maxLength": 128 },
+        "videoTitle": { "type": "string", "maxLength": 120 },
+        "videoThumbnail": { "type": "string", "maxLength": 160000 },
+        "productName": { "type": "string", "maxLength": 120 },
+        "productDescription": { "type": "string", "maxLength": 2000 },
+        "price": { "type": "string", "maxLength": 64 },
+        "whatsappNumber": { "type": "string", "maxLength": 32 },
+        "websiteUrl": { "type": "string", "maxLength": 500 },
+        "hashtags": { "type": "string", "maxLength": 600 },
+        "captionCommon": { "type": "string", "maxLength": 2200 },
+        "captionFacebook": { "type": "string", "maxLength": 2200 },
+        "captionInstagram": { "type": "string", "maxLength": 2200 },
+        "captionTikTok": { "type": "string", "maxLength": 2200 },
+        "useSeparateCaptions": { "type": "boolean" },
+        "captionLanguage": { "type": "string", "enum": ["en", "ur", "roman-ur"], "maxLength": 16 },
+        "targetAccountIds": { "type": "array" },
+        "targetPlatforms": { "type": "array" },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "publishing", "published", "partial", "failed"], "maxLength": 24 },
+        "scheduledAt": { "type": "string", "maxLength": 64 },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "fbStatus": { "type": "string", "enum": ["none", "waiting", "uploading", "processing", "published", "failed"], "maxLength": 24 },
+        "igStatus": { "type": "string", "enum": ["none", "waiting", "uploading", "processing", "published", "failed"], "maxLength": 24 },
+        "ttStatus": { "type": "string", "enum": ["none", "waiting", "uploading", "processing", "published", "failed"], "maxLength": 24 },
+        "fbPostUrl": { "type": "string", "maxLength": 500 },
+        "igPostUrl": { "type": "string", "maxLength": 500 },
+        "ttPostUrl": { "type": "string", "maxLength": 500 },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "jobId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "clientRequestId", "videoId", "videoTitle", "productName", "captionCommon", "useSeparateCaptions", "captionLanguage", "targetAccountIds", "targetPlatforms", "status", "fbStatus", "igStatus", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin UID registry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["uid"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Maps UIDs that have administrator privileges."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppBrandingConfig" },
+      "description": "Publicly readable branding configuration doc ('branding')."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user settings and non-PII preferences."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Per-user isolated PII (email address)."
+    },
+    "/users/{userId}/connectedAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/ConnectedAccount" },
+      "description": "Connected Facebook Pages and Instagram Professional Accounts metadata (no secrets)."
+    },
+    "/users/{userId}/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoAsset" },
+      "description": "User's product video library metadata."
+    },
+    "/users/{userId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "User's draft, scheduled, publishing, published, and failed posts."
+    }
+  }
+}

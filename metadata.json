@@ -1,0 +1,6 @@
+{
+  "name": "SocialPost Pro",
+  "description": "Mobile-first social media product video publisher for Facebook Pages and Instagram Professional Accounts with AI caption generation and scheduled publishing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

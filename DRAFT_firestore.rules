@@ -1,0 +1,306 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'waqasfromus@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidHexColor(val) {
+      return val is string && val.size() == 7 && val.matches('^#[0-9a-fA-F]{6}$');
+    }
+
+    function isValidBranding(data) {
+      return data.keys().hasAll(['appName', 'bannerTitle', 'primaryColor', 'secondaryColor', 'lavenderColor', 'updatedAt', 'updatedBy'])
+        && data.keys().hasOnly(['appName', 'bannerTitle', 'bannerSubtitle', 'primaryColor', 'secondaryColor', 'lavenderColor', 'updatedAt', 'updatedBy'])
+        && data.appName is string && data.appName.size() >= 1 && data.appName.size() <= 60
+        && data.bannerTitle is string && data.bannerTitle.size() >= 1 && data.bannerTitle.size() <= 120
+        && (!('bannerSubtitle' in data) || (data.bannerSubtitle is string && data.bannerSubtitle.size() <= 240))
+        && isValidHexColor(data.primaryColor)
+        && isValidHexColor(data.secondaryColor)
+        && isValidHexColor(data.lavenderColor)
+        && data.updatedAt is timestamp
+        && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['ownerId', 'displayName', 'language', 'notifyOnPublish', 'notifyOnFail', 'defaultAccountIds', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'displayName', 'photoURL', 'defaultCaption', 'defaultWhatsApp', 'language', 'notifyOnPublish', 'notifyOnFail', 'defaultAccountIds', 'createdAt', 'updatedAt'])
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && data.displayName is string && data.displayName.size() <= 100
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && (!('defaultCaption' in data) || (data.defaultCaption is string && data.defaultCaption.size() <= 2200))
+        && (!('defaultWhatsApp' in data) || (data.defaultWhatsApp is string && data.defaultWhatsApp.size() <= 32))
+        && data.language is string && data.language.size() <= 16 && data.language in ['en', 'ur', 'roman-ur']
+        && data.notifyOnPublish is bool
+        && data.notifyOnFail is bool
+        && data.defaultAccountIds is list && data.defaultAccountIds.size() <= 20
+        && (data.defaultAccountIds.size() == 0 || data.defaultAccountIds[0] is string)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data, userId) {
+      return data.keys().hasAll(['ownerId', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'email', 'createdAt', 'updatedAt'])
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidConnectedAccount(data, userId) {
+      return data.keys().hasAll(['ownerId', 'platform', 'externalId', 'name', 'canPublish', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'platform', 'externalId', 'name', 'username', 'avatarUrl', 'canPublish', 'status', 'tokenExpiresAt', 'createdAt', 'updatedAt'])
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && data.platform is string && data.platform.size() <= 16 && data.platform in ['facebook', 'instagram']
+        && data.externalId is string && data.externalId.size() >= 1 && data.externalId.size() <= 128
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && (!('username' in data) || (data.username is string && data.username.size() <= 100))
+        && (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 500))
+        && data.canPublish is bool
+        && data.status is string && data.status.size() <= 24 && data.status in ['connected', 'expired', 'revoked']
+        && (!('tokenExpiresAt' in data) || (data.tokenExpiresAt is string && data.tokenExpiresAt.size() <= 64))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVideoAsset(data, userId) {
+      return data.keys().hasAll(['ownerId', 'title', 'filename', 'mimeType', 'fileSizeBytes', 'durationSec', 'width', 'height', 'aspectRatio', 'serverVideoId', 'source', 'fbValid', 'igValid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'filename', 'mimeType', 'fileSizeBytes', 'durationSec', 'width', 'height', 'aspectRatio', 'thumbnailUrl', 'serverVideoId', 'source', 'fbValid', 'igValid', 'validationNote', 'createdAt', 'updatedAt'])
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.filename is string && data.filename.size() >= 1 && data.filename.size() <= 200
+        && data.mimeType is string && data.mimeType.size() >= 1 && data.mimeType.size() <= 64
+        && data.fileSizeBytes is number && data.fileSizeBytes >= 0 && data.fileSizeBytes <= 2147483648
+        && data.durationSec is number && data.durationSec >= 0 && data.durationSec <= 14400
+        && data.width is number && data.width >= 0 && data.width <= 10000
+        && data.height is number && data.height >= 0 && data.height <= 10000
+        && data.aspectRatio is string && data.aspectRatio.size() <= 24
+        && (!('thumbnailUrl' in data) || (data.thumbnailUrl is string && data.thumbnailUrl.size() <= 160000))
+        && data.serverVideoId is string && data.serverVideoId.size() <= 128
+        && data.source is string && data.source.size() <= 24 && data.source in ['upload', 'videocraft']
+        && data.fbValid is bool
+        && data.igValid is bool
+        && (!('validationNote' in data) || (data.validationNote is string && data.validationNote.size() <= 300))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSocialPost(data, userId) {
+      return data.keys().hasAll(['ownerId', 'clientRequestId', 'videoId', 'videoTitle', 'productName', 'captionCommon', 'useSeparateCaptions', 'captionLanguage', 'targetAccountIds', 'targetPlatforms', 'status', 'fbStatus', 'igStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'clientRequestId', 'videoId', 'videoTitle', 'videoThumbnail', 'productName', 'productDescription', 'price', 'whatsappNumber', 'websiteUrl', 'hashtags', 'captionCommon', 'captionFacebook', 'captionInstagram', 'useSeparateCaptions', 'captionLanguage', 'targetAccountIds', 'targetPlatforms', 'status', 'scheduledAt', 'timezone', 'fbStatus', 'igStatus', 'fbPostUrl', 'igPostUrl', 'errorMessage', 'jobId', 'createdAt', 'updatedAt'])
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && data.clientRequestId is string && data.clientRequestId.size() >= 1 && data.clientRequestId.size() <= 128
+        && data.videoId is string && data.videoId.size() <= 128
+        && data.videoTitle is string && data.videoTitle.size() <= 120
+        && (!('videoThumbnail' in data) || (data.videoThumbnail is string && data.videoThumbnail.size() <= 160000))
+        && data.productName is string && data.productName.size() <= 120
+        && (!('productDescription' in data) || (data.productDescription is string && data.productDescription.size() <= 2000))
+        && (!('price' in data) || (data.price is string && data.price.size() <= 64))
+        && (!('whatsappNumber' in data) || (data.whatsappNumber is string && data.whatsappNumber.size() <= 32))
+        && (!('websiteUrl' in data) || (data.websiteUrl is string && data.websiteUrl.size() <= 500))
+        && (!('hashtags' in data) || (data.hashtags is string && data.hashtags.size() <= 600))
+        && data.captionCommon is string && data.captionCommon.size() <= 2200
+        && (!('captionFacebook' in data) || (data.captionFacebook is string && data.captionFacebook.size() <= 2200))
+        && (!('captionInstagram' in data) || (data.captionInstagram is string && data.captionInstagram.size() <= 2200))
+        && data.useSeparateCaptions is bool
+        && data.captionLanguage is string && data.captionLanguage.size() <= 16 && data.captionLanguage in ['en', 'ur', 'roman-ur']
+        && data.targetAccountIds is list && data.targetAccountIds.size() <= 20
+        && (data.targetAccountIds.size() == 0 || data.targetAccountIds[0] is string)
+        && data.targetPlatforms is list && data.targetPlatforms.size() <= 5
+        && (data.targetPlatforms.size() == 0 || data.targetPlatforms[0] is string)
+        && data.status is string && data.status.size() <= 24 && data.status in ['draft', 'scheduled', 'publishing', 'published', 'partial', 'failed']
+        && (!('scheduledAt' in data) || (data.scheduledAt is string && data.scheduledAt.size() <= 64))
+        && (!('timezone' in data) || (data.timezone is string && data.timezone.size() <= 64))
+        && data.fbStatus is string && data.fbStatus.size() <= 24 && data.fbStatus in ['none', 'waiting', 'uploading', 'processing', 'published', 'failed']
+        && data.igStatus is string && data.igStatus.size() <= 24 && data.igStatus in ['none', 'waiting', 'uploading', 'processing', 'published', 'failed']
+        && (!('fbPostUrl' in data) || (data.fbPostUrl is string && data.fbPostUrl.size() <= 500))
+        && (!('igPostUrl' in data) || (data.igPostUrl is string && data.igPostUrl.size() <= 500))
+        && (!('errorMessage' in data) || (data.errorMessage is string && data.errorMessage.size() <= 500))
+        && (!('jobId' in data) || (data.jobId is string && data.jobId.size() <= 128))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Trusted admins registry (never self-writable by normal users)
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // Public app branding configuration (writable only by verified admin)
+    match /appConfig/{configId} {
+      allow get: if isValidId(configId) && configId == 'branding';
+      allow list: if false;
+      allow create: if isAdmin() && isValidId(configId) && configId == 'branding'
+        && isValidBranding(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().updatedBy == request.auth.uid;
+      allow update: if isAdmin() && isValidId(configId) && configId == 'branding'
+        && isValidBranding(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().updatedBy == request.auth.uid
+        && incoming().diff(existing()).affectedKeys().hasOnly(['appName', 'bannerTitle', 'bannerSubtitle', 'primaryColor', 'secondaryColor', 'lavenderColor', 'updatedAt', 'updatedBy']);
+      allow delete: if false;
+    }
+
+    // User profile & preferences (no email PII stored here)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified() && isValidId(userId) && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            isOwner(userId)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'defaultCaption', 'defaultWhatsApp', 'language', 'notifyOnPublish', 'notifyOnFail', 'defaultAccountIds', 'updatedAt'])
+          )
+        );
+      allow delete: if false;
+
+      // Isolated PII document (email address)
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && docId == 'info' && (isOwner(userId) || isAdmin());
+        allow list: if false;
+        allow create: if isVerified() && isValidId(userId) && isValidId(docId) && docId == 'info' && isOwner(userId)
+          && isValidUserPrivate(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerified() && isValidId(userId) && isValidId(docId) && docId == 'info'
+          && isValidUserPrivate(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() || (
+              isOwner(userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt'])
+            )
+          );
+        allow delete: if false;
+      }
+
+      // Connected Facebook Pages & Instagram Professional Accounts metadata
+      match /connectedAccounts/{accountId} {
+        allow get: if isValidId(userId) && isValidId(accountId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (isOwner(userId) || isAdmin());
+        allow create: if isVerified() && isValidId(userId) && isValidId(accountId) && isOwner(userId)
+          && isValidConnectedAccount(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerified() && isValidId(userId) && isValidId(accountId)
+          && isValidConnectedAccount(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() || (
+              isOwner(userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'username', 'avatarUrl', 'canPublish', 'status', 'tokenExpiresAt', 'updatedAt'])
+            )
+          );
+        allow delete: if isVerified() && isValidId(userId) && isValidId(accountId) && (isOwner(userId) || isAdmin());
+      }
+
+      // User's product video library metadata
+      match /videos/{videoId} {
+        allow get: if isValidId(userId) && isValidId(videoId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (isOwner(userId) || isAdmin());
+        allow create: if isVerified() && isValidId(userId) && isValidId(videoId) && isOwner(userId)
+          && isValidVideoAsset(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerified() && isValidId(userId) && isValidId(videoId)
+          && isValidVideoAsset(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() || (
+              isOwner(userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'fbValid', 'igValid', 'validationNote', 'thumbnailUrl', 'updatedAt'])
+            )
+          );
+        allow delete: if isVerified() && isValidId(userId) && isValidId(videoId) && (isOwner(userId) || isAdmin());
+      }
+
+      // User's social posts (drafts, scheduled, publishing, published, partial, failed)
+      match /posts/{postId} {
+        allow get: if isValidId(userId) && isValidId(postId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (isOwner(userId) || isAdmin());
+        allow create: if isVerified() && isValidId(userId) && isValidId(postId) && isOwner(userId)
+          && isValidSocialPost(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerified() && isValidId(userId) && isValidId(postId)
+          && isValidSocialPost(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() || (
+              isOwner(userId)
+              && existing().status != 'published'
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'videoId', 'videoTitle', 'videoThumbnail', 'productName', 'productDescription',
+                'price', 'whatsappNumber', 'websiteUrl', 'hashtags', 'captionCommon',
+                'captionFacebook', 'captionInstagram', 'useSeparateCaptions', 'captionLanguage',
+                'targetAccountIds', 'targetPlatforms', 'status', 'scheduledAt', 'timezone',
+                'fbStatus', 'igStatus', 'fbPostUrl', 'igPostUrl', 'errorMessage', 'jobId', 'updatedAt'
+              ])
+            )
+          );
+        allow delete: if isVerified() && isValidId(userId) && isValidId(postId) && (
+          isAdmin() || (isOwner(userId) && existing().status in ['draft', 'scheduled', 'failed'])
+        );
+      }
+    }
+  }
+}

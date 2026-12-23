@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #6D28D9;
+  --brand-secondary: #4F46E5;
+  --brand-lavender: #F5F3FF;
+  --brand-ink: #17152B;
+}
+
+@layer base {
+  html {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--brand-ink);
+    background-color: #ffffff;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-urdu {
+    font-family: 'Noto Nastaliq Urdu', 'DM Sans', sans-serif;
+    line-height: 2;
+  }
+}
+
+/* Smooth page transitions adhering to reduced-motion and compositor-only props */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-in {
+  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-in {
+    animation: none;
+  }
+}
+
+/* Safe area padding for iOS/Android bottom navigation bar */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Hide scrollbars cleanly on horizontal tab strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Tabular figures for metrics, counts, durations, prices */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
