@@ -87,6 +87,9 @@
         "igValid": { "type": "boolean" },
         "ttValid": { "type": "boolean" },
         "validationNote": { "type": "string", "maxLength": 300 },
+        "mediaType": { "type": "string", "enum": ["video", "image"], "maxLength": 16 },
+        "driveFileId": { "type": "string", "maxLength": 200 },
+        "driveWebViewLink": { "type": "string", "maxLength": 500 },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },

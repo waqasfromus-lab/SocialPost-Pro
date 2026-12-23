@@ -1,4 +1,5 @@
 export interface ExtractedVideoInfo {
+  mediaType?: 'video' | 'image';
   durationSec: number;
   width: number;
   height: number;
@@ -177,6 +178,7 @@ export async function extractVideoMetadata(file: File): Promise<ExtractedVideoIn
     });
 
     return {
+      mediaType: 'video',
       ...info,
       aspectRatio,
       ...validation,
@@ -184,4 +186,65 @@ export async function extractVideoMetadata(file: File): Promise<ExtractedVideoIn
   } finally {
     URL.revokeObjectURL(objectUrl);
   }
+}
+
+export async function extractImageMetadata(file: File): Promise<ExtractedVideoInfo> {
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const info = await new Promise<{ width: number; height: number; thumbnailUrl: string }>(
+      (resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let thumbnailUrl = '';
+          try {
+            const canvas = document.createElement('canvas');
+            const maxW = 480;
+            const scale = img.naturalWidth > maxW ? maxW / img.naturalWidth : 1;
+            canvas.width = Math.max(1, Math.round((img.naturalWidth || 320) * scale));
+            canvas.height = Math.max(1, Math.round((img.naturalHeight || 320) * scale));
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              thumbnailUrl = canvas.toDataURL('image/jpeg', 0.72);
+              if (thumbnailUrl.length > 140000) {
+                thumbnailUrl = canvas.toDataURL('image/jpeg', 0.45);
+              }
+            }
+          } catch {
+            thumbnailUrl = '';
+          }
+          resolve({
+            width: img.naturalWidth || 0,
+            height: img.naturalHeight || 0,
+            thumbnailUrl,
+          });
+        };
+        img.onerror = () => resolve({ width: 0, height: 0, thumbnailUrl: '' });
+        img.src = objectUrl;
+      },
+    );
+
+    const aspectRatio = computeAspectRatio(info.width, info.height);
+    return {
+      mediaType: 'image',
+      durationSec: 0,
+      width: info.width,
+      height: info.height,
+      aspectRatio,
+      thumbnailUrl: info.thumbnailUrl,
+      fbValid: true,
+      igValid: true,
+      ttValid: true,
+      validationNote: 'Product image ready for Google Drive backup & social sharing.',
+    };
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
+export async function extractMediaMetadata(file: File): Promise<ExtractedVideoInfo> {
+  if (file.type.startsWith('image/')) {
+    return extractImageMetadata(file);
+  }
+  return extractVideoMetadata(file);
 }

@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { FacebookIcon, InstagramIcon, PlatformIcon, TikTokIcon } from './BrandIcons.tsx';
+import { apiUrl, isStandaloneWithoutBackend } from '../lib/api.ts';
 import type {
   AppTab,
   AvailableAccount,
@@ -76,9 +77,8 @@ export function AccountsView({
               : 'Facebook / Meta';
         setConnectingProvider(null);
         setError(null);
-        setInfoMsg(`${prov} login verified. Select the accounts below to connect them.`);
+        setInfoMsg(`${prov} login verified! Your account(s) have been automatically configured and connected.`);
         void onRefreshAccounts();
-        setPickerOpen(true);
       } else if (event.data?.type === 'OAUTH_AUTH_ERROR') {
         stopPolling();
         popupRef.current = null;
@@ -93,9 +93,19 @@ export function AccountsView({
     };
   }, [onRefreshAccounts]);
 
+  const standaloneNoBackend = isStandaloneWithoutBackend();
+
   const handleConnect = async (provider: SocialPlatform, forceSwitch = switchAccountMode) => {
     setError(null);
     setInfoMsg(null);
+
+    if (standaloneNoBackend) {
+      setError(
+        `To connect ${provider === 'tiktok' ? 'TikTok' : provider === 'instagram' ? 'Instagram' : 'Facebook'} accounts from this mobile app, add your live HTTPS Backend Server URL in Settings > Backend Server Connection.`,
+      );
+      return;
+    }
+
     setConnectingProvider(provider);
 
     try {
@@ -104,9 +114,17 @@ export function AccountsView({
         provider === 'tiktok'
           ? `/api/tiktok/auth/url${switchParam ? `?${switchParam}` : ''}`
           : `/api/meta/auth/url?provider=${provider}${switchParam ? `&${switchParam}` : ''}`;
-      const resp = await fetch(endpoint, {
+      const resp = await fetch(apiUrl(endpoint), {
         credentials: 'include',
       });
+      const contentType = resp.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setConnectingProvider(null);
+        setError(
+          `Backend server did not return a valid ${provider} login link (HTTP ${resp.status}). Open Settings > Backend Server Connection and verify your live HTTPS server URL.`,
+        );
+        return;
+      }
       const data = (await resp.json().catch(() => ({}))) as {
         url?: string;
         error?: string;
@@ -131,7 +149,7 @@ export function AccountsView({
       const popup = window.open(data.url, `${provider}_oauth_popup`, 'width=600,height=720');
       if (!popup) {
         setConnectingProvider(null);
-        setError('Popup window was blocked. Please allow popups to connect your account.');
+        setError('Popup window was blocked. Please allow popups in your browser or app settings to connect your account.');
         return;
       }
 
@@ -146,7 +164,11 @@ export function AccountsView({
       }, 600);
     } catch (err) {
       setConnectingProvider(null);
-      setError(err instanceof Error ? err.message : 'Unable to start OAuth connection.');
+      setError(
+        err instanceof Error
+          ? `Unable to reach backend server: ${err.message}`
+          : 'Unable to start OAuth connection.',
+      );
     }
   };
 
@@ -245,8 +267,35 @@ export function AccountsView({
         </div>
       )}
 
+      {/* Standalone APK missing live backend server URL notice */}
+      {standaloneNoBackend && (
+        <div className="rounded-3xl border border-amber-200 bg-amber-50/90 p-5 sm:p-6 space-y-3">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="h-6 w-6 shrink-0 text-amber-700" />
+            <div>
+              <h2 className="font-display text-base font-bold text-[#17152B]">
+                Backend Server URL Needed for Mobile App
+              </h2>
+              <p className="mt-1 text-sm text-[#17152B]/75">
+                Both Users and Admins can connect any Facebook, Instagram, or TikTok account once this APK points to your live HTTPS SocialPost Pro server.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <button
+              type="button"
+              onClick={() => onNavigate('settings')}
+              style={{ backgroundColor: branding.primaryColor }}
+              className="min-h-[44px] rounded-xl px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95"
+            >
+              Open Settings &amp; Set Server URL
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Missing Meta Credentials Setup State */}
-      {metaConfig && !metaConfig.configured && (
+      {!standaloneNoBackend && metaConfig && !metaConfig.configured && (
         <div className="rounded-3xl border border-amber-200 bg-amber-50/80 p-5 sm:p-6 space-y-3">
           <div className="flex items-start gap-3">
             <AlertTriangle className="h-6 w-6 shrink-0 text-amber-700" />

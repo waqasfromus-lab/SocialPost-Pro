@@ -1,21 +1,54 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
-import { doc, getDocFromServer, initializeFirestore } from 'firebase/firestore';
+import {
+  doc,
+  enableNetwork,
+  getDocFromServer,
+  initializeFirestore,
+  type DocumentData,
+} from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
+const FIRESTORE_DATABASE_ID =
+  (firebaseConfig as { firestoreDatabaseId?: string }).firestoreDatabaseId ||
+  'ai-studio-2424c0ac-9187-417c-9588-6f01ddb8dc55';
 export const db = initializeFirestore(
   app,
   {
-    experimentalForceLongPolling: true,
-    experimentalLongPollingOptions: { timeoutSeconds: 15 },
+    experimentalAutoDetectLongPolling: true,
     ignoreUndefinedProperties: true,
   },
-  firebaseConfig.firestoreDatabaseId,
+  FIRESTORE_DATABASE_ID,
 );
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
+googleProvider.addScope('https://www.googleapis.com/auth/drive.file');
 googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+// In-memory Google Drive access token cache (never stored in localStorage/sessionStorage)
+let cachedDriveAccessToken: string | null = null;
+
+export function setDriveAccessToken(token: string | null): void {
+  cachedDriveAccessToken = token;
+}
+
+export function getDriveAccessToken(): string | null {
+  return cachedDriveAccessToken;
+}
+
+export function clearDriveAccessToken(): void {
+  cachedDriveAccessToken = null;
+}
+
+// Automatically wake Firestore back up if the browser briefly drops offline and reconnects
+if (typeof window !== 'undefined') {
+  window.addEventListener('online', () => {
+    void enableNetwork(db).catch(() => {
+      // ignore transient reconnect errors
+    });
+  });
+}
 
 export enum OperationType {
   CREATE = 'create',
@@ -69,14 +102,17 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
-// Startup connection check (retries once before warning about network/offline state)
-export async function testConnection(retryCount = 1): Promise<void> {
+// Single deduplicated startup connection check & public branding read
+let startupCheckPromise: Promise<DocumentData | null> | null = null;
+
+export async function testConnection(retryCount = 1): Promise<DocumentData | null> {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     console.warn('Device appears offline; Firestore will reconnect automatically when online.');
-    return;
+    return null;
   }
   try {
-    await getDocFromServer(doc(db, 'appConfig', 'branding'));
+    const snap = await getDocFromServer(doc(db, 'appConfig', 'branding'));
+    return snap.exists() ? snap.data() : null;
   } catch (error) {
     const msg = error instanceof Error ? error.message : String(error);
     if (msg.includes('the client is offline') || msg.includes('unavailable')) {
@@ -88,7 +124,15 @@ export async function testConnection(retryCount = 1): Promise<void> {
         'Cloud Firestore could not be reached right now. Check your internet connection or firewall/VPN settings; data will sync automatically once connected.',
       );
     }
+    return null;
   }
 }
 
-void testConnection();
+export function getInitialBranding(): Promise<DocumentData | null> {
+  if (!startupCheckPromise) {
+    startupCheckPromise = testConnection(1);
+  }
+  return startupCheckPromise;
+}
+
+void getInitialBranding();

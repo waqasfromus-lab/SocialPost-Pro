@@ -1,18 +1,28 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  AlertCircle,
   BookOpen,
   Film,
   Home,
   LayoutGrid,
   PlusSquare,
+  RefreshCw,
   Settings,
   Shield,
   Users,
+  X,
 } from 'lucide-react';
 import {
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
   onAuthStateChanged,
+  reload,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
+  updateProfile,
   type User,
 } from 'firebase/auth';
 import {
@@ -30,11 +40,21 @@ import {
 } from 'firebase/firestore';
 import {
   auth,
+  clearDriveAccessToken,
   db,
+  getDriveAccessToken,
+  getInitialBranding,
   googleProvider,
   handleFirestoreError,
   OperationType,
+  setDriveAccessToken,
 } from './lib/firebase.ts';
+import {
+  deleteDriveFile,
+  renameDriveFile,
+  resetDriveFolderCache,
+} from './lib/googleDrive.ts';
+import { apiUrl, isStandaloneWithoutBackend } from './lib/api.ts';
 import { ErrorBoundary, SocialPostLogoMark } from './components/BrandIcons.tsx';
 import { WelcomeScreen } from './components/WelcomeScreen.tsx';
 import { HomeView } from './components/HomeView.tsx';
@@ -71,12 +91,49 @@ function sanitizeDocId(raw: string): string {
   return raw.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 120) || 'item_1';
 }
 
+function formatFirebaseAuthError(err: unknown): string {
+  const code =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code: unknown }).code)
+      : '';
+  switch (code) {
+    case 'auth/unauthorized-domain':
+      return 'Google Sign-In popup is blocked on this app domain (auth/unauthorized-domain). Please sign in with Email & Password above (works directly inside the APK), or add "localhost" in Firebase Console > Authentication > Settings > Authorized domains.';
+    case 'auth/operation-not-allowed':
+      return 'Email/Password sign-in is not enabled yet in Firebase Console > Authentication > Sign-in method. Please enable it and try again.';
+    case 'auth/email-already-in-use':
+      return 'An account with this email already exists. Switch to Sign In or use Forgot password.';
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+      return 'Invalid email or password. Please check your details or tap Sign Up to create an account.';
+    case 'auth/weak-password':
+      return 'Password is too weak. Please use at least 6 characters.';
+    case 'auth/invalid-email':
+      return 'Please enter a valid email address.';
+    case 'auth/popup-blocked':
+      return 'Sign-in popup was blocked. Please allow popups or use Email & Password sign-in above.';
+    case 'auth/popup-closed-by-user':
+      return 'Google sign-in popup was closed before completing.';
+    case 'auth/too-many-requests':
+      return 'Too many attempts. Please wait a moment and try again.';
+    case 'auth/network-request-failed':
+      return 'Network error. Please check your internet connection and try again.';
+    default:
+      return err instanceof Error ? err.message : 'Authentication failed. Please try again.';
+  }
+}
+
 function AppInner() {
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [showWelcome, setShowWelcome] = useState(true);
   const [signingIn, setSigningIn] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [authNotice, setAuthNotice] = useState<string | null>(null);
+  const [verifyBannerDismissed, setVerifyBannerDismissed] = useState(false);
+  const [verifyBusy, setVerifyBusy] = useState(false);
+  const [verifyMessage, setVerifyMessage] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<AppTab>('home');
   const [branding, setBranding] = useState<BrandingConfig>(DEFAULT_BRANDING);
@@ -91,8 +148,23 @@ function AppInner() {
   const [createInitialDraft, setCreateInitialDraft] = useState<SocialPostRecord | null>(null);
   const [createKey, setCreateKey] = useState(1);
   const [selectedPostForView, setSelectedPostForView] = useState<SocialPostRecord | null>(null);
+  const [driveToken, setDriveToken] = useState<string | null>(() => getDriveAccessToken());
+  const initialRoutedUidRef = useRef<string | null>(null);
 
-  const isAdmin = Boolean(user && user.emailVerified && user.email === ADMIN_EMAIL);
+  const isAdmin = Boolean(
+    user && user.emailVerified && user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase(),
+  );
+
+  const routeAfterLogin = useCallback((signedInUser: User) => {
+    if (
+      signedInUser.emailVerified &&
+      signedInUser.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()
+    ) {
+      setActiveTab('admin');
+    } else {
+      setActiveTab('home');
+    }
+  }, []);
 
   // Sync branding CSS custom properties
   useEffect(() => {
@@ -114,9 +186,14 @@ function AppInner() {
 
   // Load public Meta configuration status
   const loadMetaConfig = useCallback(async () => {
+    if (isStandaloneWithoutBackend()) {
+      setMetaConfig(null);
+      return;
+    }
     try {
-      const resp = await fetch('/api/meta/config', { credentials: 'include' });
-      if (resp.ok) {
+      const resp = await fetch(apiUrl('/api/meta/config'), { credentials: 'include' });
+      const ct = resp.headers.get('content-type') || '';
+      if (resp.ok && ct.includes('application/json')) {
         setMetaConfig((await resp.json()) as MetaConfigStatus);
       }
     } catch {
@@ -126,9 +203,13 @@ function AppInner() {
 
   // Load sanitized connected & discovered device accounts from Express OAuth session
   const loadMetaAccounts = useCallback(async () => {
+    if (isStandaloneWithoutBackend()) {
+      return;
+    }
     try {
-      const resp = await fetch('/api/meta/accounts', { credentials: 'include' });
-      if (resp.ok) {
+      const resp = await fetch(apiUrl('/api/meta/accounts'), { credentials: 'include' });
+      const ct = resp.headers.get('content-type') || '';
+      if (resp.ok && ct.includes('application/json')) {
         const data = (await resp.json()) as {
           accounts?: ConnectedAccount[];
           availableAccounts?: AvailableAccount[];
@@ -141,15 +222,14 @@ function AppInner() {
     }
   }, []);
 
-  // Load public branding config from Firestore
+  // Load public branding config using the single deduplicated startup Firestore read
   useEffect(() => {
     void loadMetaConfig();
     void loadMetaAccounts();
     void (async () => {
       try {
-        const snap = await getDoc(doc(db, 'appConfig', 'branding'));
-        if (snap.exists()) {
-          const d = snap.data();
+        const d = await getInitialBranding();
+        if (d) {
           setBranding({
             appName: typeof d.appName === 'string' ? d.appName : DEFAULT_BRANDING.appName,
             bannerTitle:
@@ -183,8 +263,13 @@ function AppInner() {
       setAuthReady(true);
       if (nextUser) {
         setShowWelcome(false);
+        if (initialRoutedUidRef.current !== nextUser.uid) {
+          initialRoutedUidRef.current = nextUser.uid;
+          routeAfterLogin(nextUser);
+        }
         await loadUserData(nextUser);
       } else {
+        initialRoutedUidRef.current = null;
         setVideos([]);
         setPosts([]);
         setSettings(DEFAULT_SETTINGS);
@@ -192,7 +277,7 @@ function AppInner() {
     });
     return unsub;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [routeAfterLogin]);
 
   const loadUserData = async (currentUser: User) => {
     const uid = currentUser.uid;
@@ -239,9 +324,23 @@ function AppInner() {
           displayName: currentUser.displayName || 'Creator',
           photoURL: currentUser.photoURL || '',
         });
+      } else {
+        setSettings({
+          ...DEFAULT_SETTINGS,
+          displayName: currentUser.displayName || 'Creator',
+          photoURL: currentUser.photoURL || '',
+        });
       }
     } catch (err) {
-      handleFirestoreError(err, OperationType.GET, `users/${uid}`);
+      if (currentUser.emailVerified) {
+        handleFirestoreError(err, OperationType.GET, `users/${uid}`);
+      } else {
+        setSettings({
+          ...DEFAULT_SETTINGS,
+          displayName: currentUser.displayName || 'Creator',
+          photoURL: currentUser.photoURL || '',
+        });
+      }
     }
 
     // 2. Videos
@@ -267,8 +366,11 @@ function AppInner() {
           aspectRatio: typeof d.aspectRatio === 'string' ? d.aspectRatio : 'Unknown',
           thumbnailUrl: typeof d.thumbnailUrl === 'string' ? d.thumbnailUrl : '',
           serverVideoId,
-          streamUrl: serverVideoId ? `/api/videos/${serverVideoId}/stream` : '',
+          streamUrl: serverVideoId ? apiUrl(`/api/videos/${serverVideoId}/stream`) : '',
           source: d.source === 'videocraft' ? 'videocraft' : 'upload',
+          mediaType: d.mediaType === 'image' ? 'image' : 'video',
+          driveFileId: typeof d.driveFileId === 'string' ? d.driveFileId : '',
+          driveWebViewLink: typeof d.driveWebViewLink === 'string' ? d.driveWebViewLink : '',
           fbValid: Boolean(d.fbValid),
           igValid: Boolean(d.igValid),
           ttValid: d.ttValid !== false,
@@ -342,36 +444,175 @@ function AppInner() {
     }
   };
 
+  const handleClearAuthMessages = () => {
+    setAuthError(null);
+    setAuthNotice(null);
+  };
+
   const handleGoogleSignIn = async () => {
     setAuthError(null);
+    setAuthNotice(null);
     setSigningIn(true);
     try {
-      await signInWithPopup(auth, googleProvider);
+      const result = await signInWithPopup(auth, googleProvider);
+      const credential = GoogleAuthProvider.credentialFromResult(result);
+      if (credential?.accessToken) {
+        setDriveAccessToken(credential.accessToken);
+        setDriveToken(credential.accessToken);
+      }
+      initialRoutedUidRef.current = result.user.uid;
+      setVerifyBannerDismissed(false);
       setShowWelcome(false);
+      routeAfterLogin(result.user);
     } catch (err) {
-      setAuthError(
-        err instanceof Error ? err.message : 'Google sign-in was canceled or blocked.',
-      );
+      setAuthError(formatFirebaseAuthError(err));
     } finally {
       setSigningIn(false);
     }
   };
 
+  const handleDriveAuthExpired = useCallback(() => {
+    clearDriveAccessToken();
+    setDriveToken(null);
+  }, []);
+
+  const handleConnectDrive = useCallback(async (): Promise<string | null> => {
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const credential = GoogleAuthProvider.credentialFromResult(result);
+      if (credential?.accessToken) {
+        setDriveAccessToken(credential.accessToken);
+        setDriveToken(credential.accessToken);
+        return credential.accessToken;
+      }
+      return null;
+    } catch (err) {
+      setAuthError(formatFirebaseAuthError(err));
+      return null;
+    }
+  }, []);
+
+  const handleEmailSignIn = async (email: string, password: string) => {
+    setAuthError(null);
+    setAuthNotice(null);
+    setSigningIn(true);
+    try {
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      initialRoutedUidRef.current = cred.user.uid;
+      setVerifyBannerDismissed(false);
+      setShowWelcome(false);
+      routeAfterLogin(cred.user);
+    } catch (err) {
+      setAuthError(formatFirebaseAuthError(err));
+    } finally {
+      setSigningIn(false);
+    }
+  };
+
+  const handleEmailSignUp = async (name: string, email: string, password: string) => {
+    setAuthError(null);
+    setAuthNotice(null);
+    setSigningIn(true);
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      if (name) {
+        await updateProfile(cred.user, { displayName: name });
+      }
+      try {
+        await sendEmailVerification(cred.user);
+      } catch {
+        // Non-fatal; user can resend from dashboard banner
+      }
+      initialRoutedUidRef.current = cred.user.uid;
+      setVerifyBannerDismissed(false);
+      setVerifyMessage('Verification link sent to your email. Verify to enable cloud sync & admin access.');
+      setShowWelcome(false);
+      routeAfterLogin(cred.user);
+    } catch (err) {
+      setAuthError(formatFirebaseAuthError(err));
+    } finally {
+      setSigningIn(false);
+    }
+  };
+
+  const handlePasswordReset = async (email: string) => {
+    setAuthError(null);
+    setAuthNotice(null);
+    if (!email) {
+      setAuthError('Please enter your email address first, then tap "Forgot password?".');
+      return;
+    }
+    setSigningIn(true);
+    try {
+      await sendPasswordResetEmail(auth, email);
+      setAuthNotice('Password reset link sent to your email address. Check your inbox or spam folder.');
+    } catch (err) {
+      setAuthError(formatFirebaseAuthError(err));
+    } finally {
+      setSigningIn(false);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    if (!auth.currentUser) return;
+    setVerifyBusy(true);
+    setVerifyMessage(null);
+    try {
+      await sendEmailVerification(auth.currentUser);
+      setVerifyMessage('Verification email resent! Please check your inbox.');
+    } catch (err) {
+      setVerifyMessage(formatFirebaseAuthError(err));
+    } finally {
+      setVerifyBusy(false);
+    }
+  };
+
+  const handleRefreshVerification = async () => {
+    if (!auth.currentUser) return;
+    setVerifyBusy(true);
+    setVerifyMessage(null);
+    try {
+      await reload(auth.currentUser);
+      if (auth.currentUser.emailVerified) {
+        await auth.currentUser.getIdToken(true);
+        setUser(auth.currentUser);
+        await loadUserData(auth.currentUser);
+        routeAfterLogin(auth.currentUser);
+        setVerifyMessage('Email verified! Cloud sync is now active.');
+      } else {
+        setVerifyMessage('Email not verified yet. Open the link in your inbox and tap Refresh again.');
+      }
+    } catch (err) {
+      setVerifyMessage(formatFirebaseAuthError(err));
+    } finally {
+      setVerifyBusy(false);
+    }
+  };
+
   const handleLogout = async () => {
     try {
-      await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+      if (!isStandaloneWithoutBackend()) {
+        await fetch(apiUrl('/api/auth/logout'), { method: 'POST', credentials: 'include' });
+      }
     } catch {
       // ignore
     }
     await signOut(auth);
+    clearDriveAccessToken();
+    resetDriveFolderCache();
+    setDriveToken(null);
+    initialRoutedUidRef.current = null;
     setAccounts([]);
     setAvailableAccounts([]);
+    setAuthError(null);
+    setAuthNotice(null);
+    setVerifyMessage(null);
     setShowWelcome(true);
     setActiveTab('home');
   };
 
   const handleDisconnectAccount = async (accountId: string) => {
-    const resp = await fetch('/api/meta/accounts/disconnect', {
+    const resp = await fetch(apiUrl('/api/meta/accounts/disconnect'), {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
@@ -391,7 +632,7 @@ function AppInner() {
     accountId: string,
     action: 'connect' | 'disconnect',
   ) => {
-    const resp = await fetch('/api/meta/accounts/select', {
+    const resp = await fetch(apiUrl('/api/meta/accounts/select'), {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
@@ -408,7 +649,7 @@ function AppInner() {
   };
 
   const handleConnectAllAccounts = async (accountIds: string[]) => {
-    const resp = await fetch('/api/meta/accounts/select', {
+    const resp = await fetch(apiUrl('/api/meta/accounts/select'), {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
@@ -442,6 +683,9 @@ function AppInner() {
           thumbnailUrl: video.thumbnailUrl.slice(0, 150000),
           serverVideoId: video.serverVideoId.slice(0, 128),
           source: video.source,
+          mediaType: video.mediaType === 'image' ? 'image' : 'video',
+          driveFileId: (video.driveFileId || '').slice(0, 200),
+          driveWebViewLink: (video.driveWebViewLink || '').slice(0, 500),
           fbValid: video.fbValid,
           igValid: video.igValid,
           ttValid: video.ttValid !== false,
@@ -455,10 +699,51 @@ function AppInner() {
     }
   };
 
+  const handleUpdateVideo = async (video: VideoAsset) => {
+    setVideos((prev) => prev.map((v) => (v.id === video.id ? video : v)));
+    if (user && user.emailVerified) {
+      const safeId = sanitizeDocId(video.id);
+      try {
+        await updateDoc(doc(db, 'users', user.uid, 'videos', safeId), {
+          title: video.title.slice(0, 120),
+          filename: video.filename.slice(0, 200),
+          mimeType: video.mimeType.slice(0, 64),
+          fileSizeBytes: video.fileSizeBytes,
+          durationSec: video.durationSec,
+          width: video.width,
+          height: video.height,
+          aspectRatio: video.aspectRatio.slice(0, 24),
+          thumbnailUrl: video.thumbnailUrl.slice(0, 150000),
+          serverVideoId: video.serverVideoId.slice(0, 128),
+          mediaType: video.mediaType === 'image' ? 'image' : 'video',
+          driveFileId: (video.driveFileId || '').slice(0, 200),
+          driveWebViewLink: (video.driveWebViewLink || '').slice(0, 500),
+          fbValid: video.fbValid,
+          igValid: video.igValid,
+          ttValid: video.ttValid !== false,
+          validationNote: video.validationNote.slice(0, 300),
+          updatedAt: serverTimestamp(),
+        });
+      } catch (err) {
+        handleFirestoreError(err, OperationType.UPDATE, `users/${user.uid}/videos/${safeId}`);
+      }
+    }
+  };
+
   const handleRenameVideo = async (videoId: string, newTitle: string) => {
+    const target = videos.find((v) => v.id === videoId);
     setVideos((prev) =>
       prev.map((v) => (v.id === videoId ? { ...v, title: newTitle } : v)),
     );
+    if (target?.driveFileId && driveToken) {
+      try {
+        await renameDriveFile(driveToken, target.driveFileId, newTitle);
+      } catch (err) {
+        if (err instanceof Error && err.message === 'DRIVE_AUTH_EXPIRED') {
+          handleDriveAuthExpired();
+        }
+      }
+    }
     if (user && user.emailVerified) {
       const safeId = sanitizeDocId(videoId);
       try {
@@ -474,9 +759,18 @@ function AppInner() {
 
   const handleDeleteVideo = async (video: VideoAsset) => {
     setVideos((prev) => prev.filter((v) => v.id !== video.id));
-    if (video.serverVideoId) {
+    if (video.driveFileId && driveToken) {
+      try {
+        await deleteDriveFile(driveToken, video.driveFileId);
+      } catch (err) {
+        if (err instanceof Error && err.message === 'DRIVE_AUTH_EXPIRED') {
+          handleDriveAuthExpired();
+        }
+      }
+    }
+    if (video.serverVideoId && !isStandaloneWithoutBackend()) {
       const headers = await getAuthHeader();
-      void fetch(`/api/videos/${encodeURIComponent(video.serverVideoId)}`, {
+      void fetch(apiUrl(`/api/videos/${encodeURIComponent(video.serverVideoId)}`), {
         method: 'DELETE',
         headers,
       });
@@ -571,7 +865,7 @@ function AppInner() {
 
   const handleRetryJob = async (post: SocialPostRecord) => {
     if (!post.jobId) return;
-    await fetch('/api/publish/retry', {
+    await fetch(apiUrl('/api/publish/retry'), {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
@@ -643,14 +937,18 @@ function AppInner() {
     );
   }
 
-  if (showWelcome && !user) {
+  if (showWelcome || !user) {
     return (
       <WelcomeScreen
         branding={branding}
         signingIn={signingIn}
         authError={authError}
+        authNotice={authNotice}
+        onClearMessages={handleClearAuthMessages}
         onGoogleSignIn={() => void handleGoogleSignIn()}
-        onContinueGuest={() => setShowWelcome(false)}
+        onEmailSignIn={handleEmailSignIn}
+        onEmailSignUp={handleEmailSignUp}
+        onPasswordReset={handlePasswordReset}
       />
     );
   }
@@ -764,11 +1062,11 @@ function AppInner() {
           ) : (
             <button
               type="button"
-              onClick={() => void handleGoogleSignIn()}
+              onClick={() => setShowWelcome(true)}
               style={{ backgroundColor: branding.primaryColor }}
               className="min-h-[44px] w-full rounded-xl text-xs font-semibold text-white"
             >
-              Sign in with Google
+              Sign In
             </button>
           )}
         </div>
@@ -805,6 +1103,51 @@ function AppInner() {
 
         {/* Active View Content */}
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 lg:px-8 pt-5 pb-24 lg:pb-10">
+          {user && !user.emailVerified && !verifyBannerDismissed && (
+            <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50/90 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5">
+                <AlertCircle className="h-5 w-5 shrink-0 text-amber-700 mt-0.5" />
+                <div className="space-y-0.5">
+                  <p className="text-sm font-semibold text-[#17152B]">
+                    Verify your email to enable cloud sync &amp; admin access
+                  </p>
+                  <p className="text-xs text-[#17152B]/75">
+                    {verifyMessage ||
+                      `We sent a verification link to ${user.email}. Click it, then tap Refresh Status.`}
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  disabled={verifyBusy}
+                  onClick={() => void handleResendVerification()}
+                  className="min-h-[38px] rounded-xl border border-amber-300 bg-white px-3 text-xs font-semibold text-[#17152B] hover:bg-amber-100 disabled:opacity-60"
+                >
+                  Resend Email
+                </button>
+                <button
+                  type="button"
+                  disabled={verifyBusy}
+                  onClick={() => void handleRefreshVerification()}
+                  style={{ backgroundColor: branding.primaryColor }}
+                  className="min-h-[38px] rounded-xl px-3 text-xs font-semibold text-white flex items-center gap-1.5 disabled:opacity-60"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${verifyBusy ? 'animate-spin' : ''}`} />
+                  <span>Refresh Status</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Dismiss reminder"
+                  onClick={() => setVerifyBannerDismissed(true)}
+                  className="min-h-[38px] min-w-[34px] rounded-xl text-[#17152B]/60 hover:bg-amber-100 flex items-center justify-center"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          )}
+
           {activeTab === 'home' && (
             <HomeView
               branding={branding}
@@ -839,7 +1182,11 @@ function AppInner() {
             <VideoLibraryView
               branding={branding}
               videos={videos}
+              driveToken={driveToken}
+              onConnectDrive={handleConnectDrive}
+              onDriveAuthExpired={handleDriveAuthExpired}
               onAddVideo={handleAddVideo}
+              onUpdateVideo={handleUpdateVideo}
               onRenameVideo={handleRenameVideo}
               onDeleteVideo={handleDeleteVideo}
               onSelectForPost={(video) => openCreatePost(video, null)}
@@ -857,6 +1204,8 @@ function AppInner() {
               metaConfig={metaConfig}
               initialVideo={createInitialVideo}
               initialDraft={createInitialDraft}
+              driveToken={driveToken}
+              onDriveAuthExpired={handleDriveAuthExpired}
               onAddVideo={handleAddVideo}
               onSavePost={handleSavePost}
               onNavigate={setActiveTab}
@@ -885,8 +1234,12 @@ function AppInner() {
               isSignedIn={Boolean(user)}
               onSaveSettings={handleSaveSettings}
               onNavigate={setActiveTab}
-              onSignIn={() => void handleGoogleSignIn()}
+              onSignIn={() => setShowWelcome(true)}
               onLogout={() => void handleLogout()}
+              onBackendUrlUpdated={() => {
+                void loadMetaConfig();
+                void loadMetaAccounts();
+              }}
               getAuthHeader={getAuthHeader}
             />
           )}

@@ -11583,6 +11583,24 @@ var CalendarClock = createLucideIcon("calendar-clock", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Captions = createLucideIcon("captions", [["rect", {
+	width: "18",
+	height: "14",
+	x: "3",
+	y: "5",
+	rx: "2",
+	ry: "2",
+	key: "12ruh7"
+}], ["path", {
+	d: "M7 15h4M15 15h2M7 11h2M13 11h4",
+	key: "1ueiar"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Check = createLucideIcon("check", [["path", {
 	d: "M20 6 9 17l-5-5",
 	key: "1gmf2c"
@@ -11646,6 +11664,31 @@ var CircleCheck = createLucideIcon("circle-check", [["circle", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Cloud = createLucideIcon("cloud", [["path", {
+	d: "M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z",
+	key: "p7xjir"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Contrast = createLucideIcon("contrast", [["circle", {
+	cx: "12",
+	cy: "12",
+	r: "10",
+	key: "1mglay"
+}], ["path", {
+	d: "M12 18a6 6 0 0 0 0-12v12z",
+	key: "j4l70d"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Copy = createLucideIcon("copy", [["rect", {
 	width: "14",
 	height: "14",
@@ -11676,6 +11719,30 @@ var ExternalLink = createLucideIcon("external-link", [
 	["path", {
 		d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6",
 		key: "a6xqqp"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var EyeOff = createLucideIcon("eye-off", [
+	["path", {
+		d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
+		key: "ct8e1f"
+	}],
+	["path", {
+		d: "M14.084 14.158a3 3 0 0 1-4.242-4.242",
+		key: "151rxh"
+	}],
+	["path", {
+		d: "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
+		key: "13bj9a"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
 	}]
 ]);
 /**
@@ -11743,10 +11810,106 @@ var Film = createLucideIcon("film", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var FlipHorizontal = createLucideIcon("flip-horizontal", [
+	["path", {
+		d: "M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3",
+		key: "1i73f7"
+	}],
+	["path", {
+		d: "M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3",
+		key: "saxlbk"
+	}],
+	["path", {
+		d: "M12 20v2",
+		key: "1lh1kg"
+	}],
+	["path", {
+		d: "M12 14v2",
+		key: "8jcxud"
+	}],
+	["path", {
+		d: "M12 8v2",
+		key: "1woqiv"
+	}],
+	["path", {
+		d: "M12 2v2",
+		key: "tus03m"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FlipVertical = createLucideIcon("flip-vertical", [
+	["path", {
+		d: "M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3",
+		key: "14bfxa"
+	}],
+	["path", {
+		d: "M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3",
+		key: "14rx03"
+	}],
+	["path", {
+		d: "M4 12H2",
+		key: "rhcxmi"
+	}],
+	["path", {
+		d: "M10 12H8",
+		key: "s88cx1"
+	}],
+	["path", {
+		d: "M16 12h-2",
+		key: "10asgb"
+	}],
+	["path", {
+		d: "M22 12h-2",
+		key: "14jgyd"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var FolderOpen = createLucideIcon("folder-open", [["path", {
 	d: "m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2",
 	key: "usdka0"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Grid3x3 = createLucideIcon("grid-3x3", [
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2",
+		key: "afitv7"
+	}],
+	["path", {
+		d: "M3 9h18",
+		key: "1pudct"
+	}],
+	["path", {
+		d: "M3 15h18",
+		key: "5xshup"
+	}],
+	["path", {
+		d: "M9 3v18",
+		key: "fh3hqa"
+	}],
+	["path", {
+		d: "M15 3v18",
+		key: "14nvp0"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -11793,6 +11956,33 @@ var House = createLucideIcon("house", [["path", {
 	d: "M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
 	key: "r6nss1"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Image$1 = createLucideIcon("image", [
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "3",
+		rx: "2",
+		ry: "2",
+		key: "1m3agn"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "9",
+		r: "2",
+		key: "af1f0g"
+	}],
+	["path", {
+		d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21",
+		key: "1xmnt7"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -11892,6 +12082,108 @@ var LogOut = createLucideIcon("log-out", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Mail = createLucideIcon("mail", [["path", {
+	d: "m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7",
+	key: "132q7q"
+}], ["rect", {
+	x: "2",
+	y: "4",
+	width: "20",
+	height: "16",
+	rx: "2",
+	key: "izxlao"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Music = createLucideIcon("music", [
+	["path", {
+		d: "M9 18V5l12-2v13",
+		key: "1jmyc2"
+	}],
+	["circle", {
+		cx: "6",
+		cy: "18",
+		r: "3",
+		key: "fqmcym"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "16",
+		r: "3",
+		key: "1hluhg"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Palette = createLucideIcon("palette", [
+	["path", {
+		d: "M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z",
+		key: "e79jfc"
+	}],
+	["circle", {
+		cx: "13.5",
+		cy: "6.5",
+		r: ".5",
+		fill: "currentColor",
+		key: "1okk4w"
+	}],
+	["circle", {
+		cx: "17.5",
+		cy: "10.5",
+		r: ".5",
+		fill: "currentColor",
+		key: "f64h9f"
+	}],
+	["circle", {
+		cx: "6.5",
+		cy: "12.5",
+		r: ".5",
+		fill: "currentColor",
+		key: "qy21gx"
+	}],
+	["circle", {
+		cx: "8.5",
+		cy: "7.5",
+		r: ".5",
+		fill: "currentColor",
+		key: "fotxhn"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Pause = createLucideIcon("pause", [["rect", {
+	x: "14",
+	y: "3",
+	width: "5",
+	height: "18",
+	rx: "1",
+	key: "kaeet6"
+}], ["rect", {
+	x: "5",
+	y: "3",
+	width: "5",
+	height: "18",
+	rx: "1",
+	key: "1wsw3u"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Pencil = createLucideIcon("pencil", [["path", {
 	d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
 	key: "1a8usu"
@@ -11952,6 +12244,32 @@ var RefreshCw = createLucideIcon("refresh-cw", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
+	d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",
+	key: "1357e3"
+}], ["path", {
+	d: "M3 3v5h5",
+	key: "1xhq8a"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var RotateCw = createLucideIcon("rotate-cw", [["path", {
+	d: "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8",
+	key: "1p45f6"
+}], ["path", {
+	d: "M21 3v5h-5",
+	key: "1q7to0"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Save = createLucideIcon("save", [
 	["path", {
 		d: "M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
@@ -11964,6 +12282,38 @@ var Save = createLucideIcon("save", [
 	["path", {
 		d: "M7 3v4a1 1 0 0 0 1 1h7",
 		key: "t51u73"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Scissors = createLucideIcon("scissors", [
+	["circle", {
+		cx: "6",
+		cy: "6",
+		r: "3",
+		key: "1lh9wr"
+	}],
+	["path", {
+		d: "M8.12 8.12 12 12",
+		key: "1alkpv"
+	}],
+	["path", {
+		d: "M20 4 8.12 15.88",
+		key: "xgtan2"
+	}],
+	["circle", {
+		cx: "6",
+		cy: "18",
+		r: "3",
+		key: "fqmcym"
+	}],
+	["path", {
+		d: "M14.8 14.8 20 20",
+		key: "ptml3r"
 	}]
 ]);
 /**
@@ -11994,6 +12344,46 @@ var Send = createLucideIcon("send", [["path", {
 	d: "m21.854 2.147-10.94 10.939",
 	key: "12cjpa"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Server = createLucideIcon("server", [
+	["rect", {
+		width: "20",
+		height: "8",
+		x: "2",
+		y: "2",
+		rx: "2",
+		ry: "2",
+		key: "ngkwjq"
+	}],
+	["rect", {
+		width: "20",
+		height: "8",
+		x: "2",
+		y: "14",
+		rx: "2",
+		ry: "2",
+		key: "iecqi9"
+	}],
+	["line", {
+		x1: "6",
+		x2: "6.01",
+		y1: "6",
+		y2: "6",
+		key: "16zg32"
+	}],
+	["line", {
+		x1: "6",
+		x2: "6.01",
+		y1: "18",
+		y2: "18",
+		key: "nzw8ys"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12086,6 +12476,63 @@ var Shield = createLucideIcon("shield", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var SkipForward = createLucideIcon("skip-forward", [["path", {
+	d: "M21 4v16",
+	key: "7j8fe9"
+}], ["path", {
+	d: "M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z",
+	key: "zs4d6"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var SlidersHorizontal = createLucideIcon("sliders-horizontal", [
+	["path", {
+		d: "M10 5H3",
+		key: "1qgfaw"
+	}],
+	["path", {
+		d: "M12 19H3",
+		key: "yhmn1j"
+	}],
+	["path", {
+		d: "M14 3v4",
+		key: "1sua03"
+	}],
+	["path", {
+		d: "M16 17v4",
+		key: "1q0r14"
+	}],
+	["path", {
+		d: "M21 12h-9",
+		key: "1o4lsq"
+	}],
+	["path", {
+		d: "M21 19h-5",
+		key: "1rlt1p"
+	}],
+	["path", {
+		d: "M21 5h-7",
+		key: "1oszz2"
+	}],
+	["path", {
+		d: "M8 10v4",
+		key: "tgpxqk"
+	}],
+	["path", {
+		d: "M8 12H3",
+		key: "a7s4jb"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Smartphone = createLucideIcon("smartphone", [["rect", {
 	width: "14",
 	height: "20",
@@ -12154,6 +12601,34 @@ var SquarePlus = createLucideIcon("square-plus", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Sticker = createLucideIcon("sticker", [
+	["path", {
+		d: "M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z",
+		key: "1wis1t"
+	}],
+	["path", {
+		d: "M14 3v4a2 2 0 0 0 2 2h4",
+		key: "36rjfy"
+	}],
+	["path", {
+		d: "M8 13h.01",
+		key: "1sbv64"
+	}],
+	["path", {
+		d: "M16 13h.01",
+		key: "wip0gl"
+	}],
+	["path", {
+		d: "M10 16s.8 1 2 1c1.3 0 2-1 2-1",
+		key: "1vvgv3"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Trash2 = createLucideIcon("trash-2", [
 	["path", {
 		d: "M10 11v6",
@@ -12194,6 +12669,26 @@ var TriangleAlert = createLucideIcon("triangle-alert", [
 	["path", {
 		d: "M12 17h.01",
 		key: "p32p05"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Type = createLucideIcon("type", [
+	["path", {
+		d: "M12 4v16",
+		key: "1654pz"
+	}],
+	["path", {
+		d: "M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2",
+		key: "e0r10z"
+	}],
+	["path", {
+		d: "M9 20h6",
+		key: "s66wpe"
 	}]
 ]);
 /**
@@ -12306,6 +12801,52 @@ var Users = createLucideIcon("users", [
 		cy: "7",
 		r: "4",
 		key: "nufk8"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Volume2 = createLucideIcon("volume-2", [
+	["path", {
+		d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+		key: "uqj9uw"
+	}],
+	["path", {
+		d: "M16 9a5 5 0 0 1 0 6",
+		key: "1q6k2b"
+	}],
+	["path", {
+		d: "M19.364 18.364a9 9 0 0 0 0-12.728",
+		key: "ijwkga"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var VolumeX = createLucideIcon("volume-x", [
+	["path", {
+		d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+		key: "uqj9uw"
+	}],
+	["line", {
+		x1: "22",
+		x2: "16",
+		y1: "9",
+		y2: "15",
+		key: "1ewh16"
+	}],
+	["line", {
+		x1: "16",
+		x2: "22",
+		y1: "9",
+		y2: "15",
+		key: "5ykzw1"
 	}]
 ]);
 /**
@@ -17836,6 +18377,15 @@ async function linkEmailPassword(auth, request) {
 async function signInWithPassword(auth, request) {
 	return _performSignInRequest(auth, "POST", "/v1/accounts:signInWithPassword", _addTidIfNecessary(auth, request));
 }
+async function sendOobCode(auth, request) {
+	return _performApiRequest(auth, "POST", "/v1/accounts:sendOobCode", _addTidIfNecessary(auth, request));
+}
+async function sendEmailVerification$1(auth, request) {
+	return sendOobCode(auth, request);
+}
+async function sendPasswordResetEmail$1(auth, request) {
+	return sendOobCode(auth, request);
+}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -18983,6 +19533,9 @@ TwitterAuthProvider.PROVIDER_ID = "twitter.com";
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+async function signUp(auth, request) {
+	return _performSignInRequest(auth, "POST", "/v1/accounts:signUp", _addTidIfNecessary(auth, request));
+}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -19181,21 +19734,22 @@ async function _signInWithCredential(auth, credential, bypassAuthState = false) 
 	return userCredential;
 }
 /**
-* @license
-* Copyright 2020 Google LLC
+* Asynchronously signs in with the given credentials.
 *
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
+* @remarks
+* An {@link AuthProvider} can be used to generate the credential.
 *
-*   http://www.apache.org/licenses/LICENSE-2.0
+* This method is not supported by {@link Auth} instances created with a
+* {@link @firebase/app#FirebaseServerApp}.
 *
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
+* @param auth - The {@link Auth} instance.
+* @param credential - The auth credential.
+*
+* @public
 */
+async function signInWithCredential(auth, credential) {
+	return _signInWithCredential(_castAuth(auth), credential);
+}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -19260,6 +19814,169 @@ async function _signInWithCredential(auth, credential, bypassAuthState = false) 
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+function _setActionCodeSettingsOnRequest(auth, request, actionCodeSettings) {
+	_assert(actionCodeSettings.url?.length > 0, auth, "invalid-continue-uri");
+	_assert(typeof actionCodeSettings.dynamicLinkDomain === "undefined" || actionCodeSettings.dynamicLinkDomain.length > 0, auth, "invalid-dynamic-link-domain");
+	_assert(typeof actionCodeSettings.linkDomain === "undefined" || actionCodeSettings.linkDomain.length > 0, auth, "invalid-hosting-link-domain");
+	request.continueUrl = actionCodeSettings.url;
+	request.dynamicLinkDomain = actionCodeSettings.dynamicLinkDomain;
+	request.linkDomain = actionCodeSettings.linkDomain;
+	request.canHandleCodeInApp = actionCodeSettings.handleCodeInApp;
+	if (actionCodeSettings.iOS) {
+		_assert(actionCodeSettings.iOS.bundleId.length > 0, auth, "missing-ios-bundle-id");
+		request.iOSBundleId = actionCodeSettings.iOS.bundleId;
+	}
+	if (actionCodeSettings.android) {
+		_assert(actionCodeSettings.android.packageName.length > 0, auth, "missing-android-pkg-name");
+		request.androidInstallApp = actionCodeSettings.android.installApp;
+		request.androidMinimumVersionCode = actionCodeSettings.android.minimumVersion;
+		request.androidPackageName = actionCodeSettings.android.packageName;
+	}
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Updates the password policy cached in the {@link Auth} instance if a policy is already
+* cached for the project or tenant.
+*
+* @remarks
+* We only fetch the password policy if the password did not meet policy requirements and
+* there is an existing policy cached. A developer must call validatePassword at least
+* once for the cache to be automatically updated.
+*
+* @param auth - The {@link Auth} instance.
+*
+* @private
+*/
+async function recachePasswordPolicy(auth) {
+	const authInternal = _castAuth(auth);
+	if (authInternal._getPasswordPolicyInternal()) await authInternal._updatePasswordPolicy();
+}
+/**
+* Sends a password reset email to the given email address. This method does not throw an error when
+* there's no user account with the given email address and
+* {@link https://cloud.google.com/identity-platform/docs/admin/email-enumeration-protection | Email Enumeration Protection}
+* is enabled.
+*
+* @remarks
+* To complete the password reset, call {@link confirmPasswordReset} with the code supplied in
+* the email sent to the user, along with the new password specified by the user.
+*
+* @example
+* ```javascript
+* const actionCodeSettings = {
+*   url: 'https://www.example.com/?email=user@example.com',
+*   iOS: {
+*      bundleId: 'com.example.ios'
+*   },
+*   android: {
+*     packageName: 'com.example.android',
+*     installApp: true,
+*     minimumVersion: '12'
+*   },
+*   handleCodeInApp: true
+* };
+* await sendPasswordResetEmail(auth, 'user@example.com', actionCodeSettings);
+* // Obtain code from user.
+* await confirmPasswordReset('user@example.com', code);
+* ```
+*
+* @param auth - The {@link Auth} instance.
+* @param email - The user's email address.
+* @param actionCodeSettings - The {@link ActionCodeSettings}.
+*
+* @public
+*/
+async function sendPasswordResetEmail(auth, email, actionCodeSettings) {
+	const authInternal = _castAuth(auth);
+	const request = {
+		requestType: "PASSWORD_RESET",
+		email,
+		clientType: "CLIENT_TYPE_WEB"
+	};
+	if (actionCodeSettings) _setActionCodeSettingsOnRequest(authInternal, request, actionCodeSettings);
+	await handleRecaptchaFlow(authInternal, request, "getOobCode", sendPasswordResetEmail$1, "EMAIL_PASSWORD_PROVIDER");
+}
+/**
+* Creates a new user account associated with the specified email address and password.
+*
+* @remarks
+* On successful creation of the user account, this user will also be signed in to your application.
+*
+* User account creation can fail if the account already exists or the password is invalid.
+*
+* This method is not supported on {@link Auth} instances created with a
+* {@link @firebase/app#FirebaseServerApp}.
+*
+* Note: The email address acts as a unique identifier for the user and enables an email-based
+* password reset. This function will create a new user account and set the initial user password.
+*
+* @param auth - The {@link Auth} instance.
+* @param email - The user's email address.
+* @param password - The user's chosen password.
+*
+* @public
+*/
+async function createUserWithEmailAndPassword(auth, email, password) {
+	if (_isFirebaseServerApp(auth.app)) return Promise.reject(_serverAppCurrentUserOperationNotSupportedError(auth));
+	const authInternal = _castAuth(auth);
+	const response = await handleRecaptchaFlow(authInternal, {
+		returnSecureToken: true,
+		email,
+		password,
+		clientType: "CLIENT_TYPE_WEB"
+	}, "signUpPassword", signUp, "EMAIL_PASSWORD_PROVIDER").catch((error) => {
+		if (error.code === `auth/password-does-not-meet-requirements`) recachePasswordPolicy(auth);
+		throw error;
+	});
+	const userCredential = await UserCredentialImpl._fromIdTokenResponse(authInternal, "signIn", response);
+	await authInternal._updateCurrentUser(userCredential.user);
+	return userCredential;
+}
+/**
+* Asynchronously signs in using an email and password.
+*
+* @remarks
+* Fails with an error if the email address and password do not match. When
+* {@link https://cloud.google.com/identity-platform/docs/admin/email-enumeration-protection | Email Enumeration Protection}
+* is enabled, this method fails with "auth/invalid-credential" in case of an invalid
+* email/password.
+*
+* This method is not supported on {@link Auth} instances created with a
+* {@link @firebase/app#FirebaseServerApp}.
+*
+* Note: The user's password is NOT the password used to access the user's email account. The
+* email address serves as a unique identifier for the user, and the password is used to access
+* the user's account in your Firebase project. See also: {@link createUserWithEmailAndPassword}.
+*
+*
+* @param auth - The {@link Auth} instance.
+* @param email - The users email address.
+* @param password - The users password.
+*
+* @public
+*/
+function signInWithEmailAndPassword(auth, email, password) {
+	if (_isFirebaseServerApp(auth.app)) return Promise.reject(_serverAppCurrentUserOperationNotSupportedError(auth));
+	return signInWithCredential(getModularInstance(auth), EmailAuthProvider.credential(email, password)).catch(async (error) => {
+		if (error.code === `auth/password-does-not-meet-requirements`) recachePasswordPolicy(auth);
+		throw error;
+	});
+}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -19309,21 +20026,45 @@ async function _signInWithCredential(auth, credential, bypassAuthState = false) 
 * limitations under the License.
 */
 /**
-* @license
-* Copyright 2020 Google LLC
+* Sends a verification email to a user.
 *
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
+* @remarks
+* The verification process is completed by calling {@link applyActionCode}.
 *
-*   http://www.apache.org/licenses/LICENSE-2.0
+* @example
+* ```javascript
+* const actionCodeSettings = {
+*   url: 'https://www.example.com/?email=user@example.com',
+*   iOS: {
+*      bundleId: 'com.example.ios'
+*   },
+*   android: {
+*     packageName: 'com.example.android',
+*     installApp: true,
+*     minimumVersion: '12'
+*   },
+*   handleCodeInApp: true
+* };
+* await sendEmailVerification(user, actionCodeSettings);
+* // Obtain code from the user.
+* await applyActionCode(auth, code);
+* ```
 *
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
+* @param user - The user.
+* @param actionCodeSettings - The {@link ActionCodeSettings}.
+*
+* @public
 */
+async function sendEmailVerification(user, actionCodeSettings) {
+	const userInternal = getModularInstance(user);
+	const request = {
+		requestType: "VERIFY_EMAIL",
+		idToken: await user.getIdToken()
+	};
+	if (actionCodeSettings) _setActionCodeSettingsOnRequest(userInternal.auth, request, actionCodeSettings);
+	const { email } = await sendEmailVerification$1(userInternal.auth, request);
+	if (email !== user.email) await user.reload();
+}
 /**
 * @license
 * Copyright 2020 Google LLC
@@ -19340,6 +20081,53 @@ async function _signInWithCredential(auth, credential, bypassAuthState = false) 
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+async function updateProfile$1(auth, request) {
+	return _performApiRequest(auth, "POST", "/v1/accounts:update", request);
+}
+/**
+* @license
+* Copyright 2020 Google LLC
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*   http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
+/**
+* Updates a user's profile data.
+*
+* @param user - The user.
+* @param profile - The profile's `displayName` and `photoURL` to update.
+*
+* @public
+*/
+async function updateProfile(user, profile) {
+	const { displayName, photoURL: photoUrl } = profile;
+	if (displayName === void 0 && photoUrl === void 0) return;
+	const userInternal = getModularInstance(user);
+	const profileRequest = {
+		idToken: await userInternal.getIdToken(),
+		displayName,
+		photoUrl,
+		returnSecureToken: true
+	};
+	const response = await _logoutIfInvalidated(userInternal, updateProfile$1(userInternal.auth, profileRequest));
+	userInternal.displayName = response.displayName || null;
+	userInternal.photoURL = response.photoUrl || null;
+	const passwordProvider = userInternal.providerData.find(({ providerId }) => providerId === "password");
+	if (passwordProvider) {
+		passwordProvider.displayName = userInternal.displayName;
+		passwordProvider.photoURL = userInternal.photoURL;
+	}
+	await userInternal._updateTokensIfNecessary(response);
+}
 /**
 * @license
 * Copyright 2019 Google LLC
@@ -48579,12 +49367,27 @@ async function __PRIVATE_setOnlineComponentProvider(e, t) {
 async function __PRIVATE_ensureOnlineComponents(e) {
 	return e._onlineComponents || (e._uninitializedComponentsProvider ? (_t(Vs, "Using user provided OnlineComponentProvider"), await __PRIVATE_setOnlineComponentProvider(e, e._uninitializedComponentsProvider._online)) : (_t(Vs, "Using default OnlineComponentProvider"), await __PRIVATE_setOnlineComponentProvider(e, new Se()))), e._onlineComponents;
 }
+function __PRIVATE_getPersistence(e) {
+	return __PRIVATE_ensureOfflineComponents(e).then((e) => e.persistence);
+}
+function __PRIVATE_getRemoteStore(e) {
+	return __PRIVATE_ensureOnlineComponents(e).then((e) => e.remoteStore);
+}
 function __PRIVATE_getSyncEngine(e) {
 	return __PRIVATE_ensureOnlineComponents(e).then((e) => e.syncEngine);
 }
 async function __PRIVATE_getEventManager(e) {
 	const t = await __PRIVATE_ensureOnlineComponents(e), n = t.eventManager;
 	return n.onListen = __PRIVATE_syncEngineListen.bind(null, t.syncEngine), n.onUnlisten = __PRIVATE_syncEngineUnlisten.bind(null, t.syncEngine), n.onFirstRemoteStoreListen = __PRIVATE_triggerRemoteStoreListen.bind(null, t.syncEngine), n.onLastRemoteStoreUnlisten = __PRIVATE_triggerRemoteStoreUnlisten.bind(null, t.syncEngine), n;
+}
+/** Enables the network connection and re-enqueues all pending operations. */ function __PRIVATE_firestoreClientEnableNetwork(e) {
+	return e.asyncQueue.enqueue(async () => {
+		const t = await __PRIVATE_getPersistence(e), n = await __PRIVATE_getRemoteStore(e);
+		return t.setNetworkEnabled(true), function __PRIVATE_remoteStoreEnableNetwork(e) {
+			const t = __PRIVATE_debugCast(e);
+			return t.vu.delete(0), __PRIVATE_enableNetworkInternal(t);
+		}(n);
+	});
 }
 function Ue(e, t, n = {}) {
 	const r = new __PRIVATE_Deferred();
@@ -49128,6 +49931,14 @@ function __PRIVATE_configureFirestore(e) {
 			_online: t
 		};
 	}(e._componentsProvider));
+}
+/**
+* Re-enables use of the network for this {@link Firestore} instance after a prior
+* call to {@link disableNetwork}.
+*
+* @returns A `Promise` that is resolved once the network has been enabled.
+*/ function enableNetwork(e) {
+	return __PRIVATE_firestoreClientEnableNetwork(ha(e = ua(e, fa)));
 }
 /**
 * @license
@@ -50031,7 +50842,6 @@ var firebase_applet_config_default = {
 	appId: "1:337562182384:web:1805f6a9439be662139835",
 	apiKey: "AIzaSyCoaffOVya3GfUt9eqsMp3yolQampWSxG0",
 	authDomain: "reverberant-aria-tbpf3.firebaseapp.com",
-	firestoreDatabaseId: "ai-studio-2424c0ac-9187-417c-9588-6f01ddb8dc55",
 	storageBucket: "reverberant-aria-tbpf3.firebasestorage.app",
 	messagingSenderId: "337562182384",
 	measurementId: "",
@@ -50041,13 +50851,26 @@ var firebase_applet_config_default = {
 // src/lib/firebase.ts
 var app = initializeApp(firebase_applet_config_default);
 var db = initializeFirestore(app, {
-	experimentalForceLongPolling: true,
-	experimentalLongPollingOptions: { timeoutSeconds: 15 },
+	experimentalAutoDetectLongPolling: true,
 	ignoreUndefinedProperties: true
-}, firebase_applet_config_default.firestoreDatabaseId);
+}, firebase_applet_config_default.firestoreDatabaseId || "ai-studio-2424c0ac-9187-417c-9588-6f01ddb8dc55");
 var auth = getAuth(app);
 var googleProvider = new GoogleAuthProvider();
+googleProvider.addScope("https://www.googleapis.com/auth/drive.file");
 googleProvider.setCustomParameters({ prompt: "select_account" });
+var cachedDriveAccessToken = null;
+function setDriveAccessToken(token) {
+	cachedDriveAccessToken = token;
+}
+function getDriveAccessToken() {
+	return cachedDriveAccessToken;
+}
+function clearDriveAccessToken() {
+	cachedDriveAccessToken = null;
+}
+if (typeof window !== "undefined") window.addEventListener("online", () => {
+	enableNetwork(db).catch(() => {});
+});
 var OperationType = /* @__PURE__ */ function(OperationType) {
 	OperationType["CREATE"] = "create";
 	OperationType["UPDATE"] = "update";
@@ -50077,13 +50900,15 @@ function handleFirestoreError(error, operationType, path) {
 	console.error("Firestore Error: ", JSON.stringify(errInfo));
 	throw new Error(JSON.stringify(errInfo));
 }
+var startupCheckPromise = null;
 async function testConnection(retryCount = 1) {
 	if (typeof navigator !== "undefined" && navigator.onLine === false) {
 		console.warn("Device appears offline; Firestore will reconnect automatically when online.");
-		return;
+		return null;
 	}
 	try {
-		await getDocFromServer(Ye(db, "appConfig", "branding"));
+		const snap = await getDocFromServer(Ye(db, "appConfig", "branding"));
+		return snap.exists() ? snap.data() : null;
 	} catch (error) {
 		const msg = error instanceof Error ? error.message : String(error);
 		if (msg.includes("the client is offline") || msg.includes("unavailable")) {
@@ -50093,9 +50918,220 @@ async function testConnection(retryCount = 1) {
 			}
 			console.warn("Cloud Firestore could not be reached right now. Check your internet connection or firewall/VPN settings; data will sync automatically once connected.");
 		}
+		return null;
 	}
 }
-testConnection();
+function getInitialBranding() {
+	if (!startupCheckPromise) startupCheckPromise = testConnection(1);
+	return startupCheckPromise;
+}
+getInitialBranding();
+// src/lib/googleDrive.ts
+var DRIVE_FOLDER_NAME = "SocialPost Pro Media";
+var cachedFolderId = null;
+function buildAuthHeaders(accessToken, extra) {
+	return {
+		Authorization: `Bearer ${accessToken}`,
+		...extra
+	};
+}
+function resetDriveFolderCache() {
+	cachedFolderId = null;
+}
+async function ensureAppDriveFolder(accessToken) {
+	if (cachedFolderId) return cachedFolderId;
+	const q = encodeURIComponent(`name = '${DRIVE_FOLDER_NAME}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
+	const listResp = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&pageSize=1`, { headers: buildAuthHeaders(accessToken) });
+	if (listResp.status === 401) throw new Error("DRIVE_AUTH_EXPIRED");
+	if (!listResp.ok) throw new Error("Could not access Google Drive folder.");
+	const listData = await listResp.json();
+	if (listData.files && listData.files.length > 0 && listData.files[0].id) {
+		cachedFolderId = listData.files[0].id;
+		return cachedFolderId;
+	}
+	const createResp = await fetch("https://www.googleapis.com/drive/v3/files?fields=id,name", {
+		method: "POST",
+		headers: buildAuthHeaders(accessToken, { "Content-Type": "application/json" }),
+		body: JSON.stringify({
+			name: DRIVE_FOLDER_NAME,
+			mimeType: "application/vnd.google-apps.folder"
+		})
+	});
+	if (createResp.status === 401) throw new Error("DRIVE_AUTH_EXPIRED");
+	if (!createResp.ok) throw new Error("Could not create \"SocialPost Pro Media\" folder in Google Drive.");
+	const created = await createResp.json();
+	if (!created.id) throw new Error("Google Drive did not return a folder ID.");
+	cachedFolderId = created.id;
+	return cachedFolderId;
+}
+async function uploadMediaToDrive(accessToken, file, displayTitle) {
+	const folderId = await ensureAppDriveFolder(accessToken);
+	const cleanName = (displayTitle?.trim() || file.name || "socialpost-media").slice(0, 180);
+	const extMatch = file.name.match(/\.[a-zA-Z0-9]+$/);
+	const finalName = extMatch && !cleanName.toLowerCase().endsWith(extMatch[0].toLowerCase()) ? `${cleanName}${extMatch[0]}` : cleanName;
+	const metadata = {
+		name: finalName,
+		mimeType: file.type || "application/octet-stream",
+		parents: [folderId]
+	};
+	const form = new FormData();
+	form.append("metadata", new Blob([JSON.stringify(metadata)], { type: "application/json" }));
+	form.append("file", file);
+	const resp = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,mimeType,size,webViewLink,thumbnailLink,createdTime,modifiedTime", {
+		method: "POST",
+		headers: buildAuthHeaders(accessToken),
+		body: form
+	});
+	if (resp.status === 401) throw new Error("DRIVE_AUTH_EXPIRED");
+	if (!resp.ok) {
+		const errText = await resp.text().catch(() => "");
+		throw new Error(errText || "Failed to upload file to Google Drive.");
+	}
+	const d = await resp.json();
+	return {
+		id: String(d.id || ""),
+		name: String(d.name || finalName),
+		mimeType: String(d.mimeType || file.type || "application/octet-stream"),
+		size: Number(d.size || file.size || 0),
+		webViewLink: String(d.webViewLink || ""),
+		thumbnailLink: String(d.thumbnailLink || ""),
+		createdTime: String(d.createdTime || (/* @__PURE__ */ new Date()).toISOString()),
+		modifiedTime: String(d.modifiedTime || (/* @__PURE__ */ new Date()).toISOString())
+	};
+}
+async function listAppDriveFiles(accessToken) {
+	const folderId = await ensureAppDriveFolder(accessToken);
+	const q = encodeURIComponent(`'${folderId}' in parents and trashed = false and (mimeType contains 'video/' or mimeType contains 'image/')`);
+	const resp = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&orderBy=createdTime desc&pageSize=100&fields=files(id,name,mimeType,size,webViewLink,thumbnailLink,createdTime,modifiedTime)`, { headers: buildAuthHeaders(accessToken) });
+	if (resp.status === 401) throw new Error("DRIVE_AUTH_EXPIRED");
+	if (!resp.ok) throw new Error("Could not load files from Google Drive.");
+	return ((await resp.json()).files || []).map((d) => ({
+		id: String(d.id || ""),
+		name: String(d.name || "Media File"),
+		mimeType: String(d.mimeType || "video/mp4"),
+		size: Number(d.size || 0),
+		webViewLink: String(d.webViewLink || ""),
+		thumbnailLink: String(d.thumbnailLink || ""),
+		createdTime: String(d.createdTime || (/* @__PURE__ */ new Date()).toISOString()),
+		modifiedTime: String(d.modifiedTime || (/* @__PURE__ */ new Date()).toISOString())
+	}));
+}
+async function renameDriveFile(accessToken, fileId, newName) {
+	const resp = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?fields=id,name,mimeType,size,webViewLink,thumbnailLink,createdTime,modifiedTime`, {
+		method: "PATCH",
+		headers: buildAuthHeaders(accessToken, { "Content-Type": "application/json" }),
+		body: JSON.stringify({ name: newName.slice(0, 180) })
+	});
+	if (resp.status === 401) throw new Error("DRIVE_AUTH_EXPIRED");
+	if (!resp.ok) throw new Error("Could not rename file in Google Drive.");
+	const d = await resp.json();
+	return {
+		id: String(d.id || fileId),
+		name: String(d.name || newName),
+		mimeType: String(d.mimeType || "video/mp4"),
+		size: Number(d.size || 0),
+		webViewLink: String(d.webViewLink || ""),
+		thumbnailLink: String(d.thumbnailLink || ""),
+		createdTime: String(d.createdTime || (/* @__PURE__ */ new Date()).toISOString()),
+		modifiedTime: String(d.modifiedTime || (/* @__PURE__ */ new Date()).toISOString())
+	};
+}
+async function updateDriveFileContent(accessToken, fileId, file, newName) {
+	const metadata = { mimeType: file.type || "application/octet-stream" };
+	if (newName?.trim()) metadata.name = newName.trim().slice(0, 180);
+	const form = new FormData();
+	form.append("metadata", new Blob([JSON.stringify(metadata)], { type: "application/json" }));
+	form.append("file", file);
+	const resp = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(fileId)}?uploadType=multipart&fields=id,name,mimeType,size,webViewLink,thumbnailLink,createdTime,modifiedTime`, {
+		method: "PATCH",
+		headers: buildAuthHeaders(accessToken),
+		body: form
+	});
+	if (resp.status === 401) throw new Error("DRIVE_AUTH_EXPIRED");
+	if (!resp.ok) throw new Error("Could not update edited file in Google Drive.");
+	const d = await resp.json();
+	return {
+		id: String(d.id || fileId),
+		name: String(d.name || file.name),
+		mimeType: String(d.mimeType || file.type || "application/octet-stream"),
+		size: Number(d.size || file.size || 0),
+		webViewLink: String(d.webViewLink || ""),
+		thumbnailLink: String(d.thumbnailLink || ""),
+		createdTime: String(d.createdTime || (/* @__PURE__ */ new Date()).toISOString()),
+		modifiedTime: String(d.modifiedTime || (/* @__PURE__ */ new Date()).toISOString())
+	};
+}
+async function deleteDriveFile(accessToken, fileId) {
+	const resp = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}`, {
+		method: "DELETE",
+		headers: buildAuthHeaders(accessToken)
+	});
+	if (resp.status === 401) throw new Error("DRIVE_AUTH_EXPIRED");
+	if (!resp.ok && resp.status !== 404) throw new Error("Could not delete file from Google Drive.");
+}
+async function downloadDriveFileBlob(accessToken, fileId) {
+	const resp = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`, { headers: buildAuthHeaders(accessToken) });
+	if (resp.status === 401) throw new Error("DRIVE_AUTH_EXPIRED");
+	if (!resp.ok) throw new Error("Could not download file from Google Drive.");
+	return resp.blob();
+}
+// src/lib/api.ts
+var STORAGE_KEY = "socialpost_api_base_url";
+function isCapacitorNativeOrigin() {
+	if (typeof window === "undefined") return false;
+	const host = window.location.hostname;
+	const proto = window.location.protocol;
+	if (proto === "capacitor:" || proto === "ionic:") return true;
+	if (host === "localhost" && !window.location.port) return true;
+	return false;
+}
+function getApiBaseUrl() {
+	if (typeof window !== "undefined") try {
+		const saved = window.localStorage.getItem(STORAGE_KEY)?.trim();
+		if (saved) return saved.replace(/\/+$/, "");
+	} catch {}
+	return "";
+}
+function setApiBaseUrl(rawUrl) {
+	const trimmed = rawUrl.trim().replace(/\/+$/, "");
+	if (!trimmed) {
+		try {
+			window.localStorage.removeItem(STORAGE_KEY);
+		} catch {}
+		return {
+			ok: true,
+			normalized: ""
+		};
+	}
+	try {
+		const parsed = new URL(trimmed);
+		if (parsed.protocol !== "https:" && parsed.hostname !== "localhost") return {
+			ok: false,
+			error: "Server URL must start with https://",
+			normalized: ""
+		};
+		const clean = `${parsed.origin}${parsed.pathname}`.replace(/\/+$/, "");
+		window.localStorage.setItem(STORAGE_KEY, clean);
+		return {
+			ok: true,
+			normalized: clean
+		};
+	} catch {
+		return {
+			ok: false,
+			error: "Enter a valid URL (for example: https://your-server.com)",
+			normalized: ""
+		};
+	}
+}
+function isStandaloneWithoutBackend() {
+	return isCapacitorNativeOrigin() && !getApiBaseUrl();
+}
+function apiUrl(path) {
+	const base = getApiBaseUrl();
+	const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+	return base ? `${base}${normalizedPath}` : normalizedPath;
+}
 // node_modules/react/cjs/react-jsx-runtime.production.js
 /**
 * @license React
@@ -50361,19 +51397,31 @@ var ErrorBoundary = class extends import_react.Component {
 	}
 };
 // src/components/WelcomeScreen.tsx
-var HIGHLIGHTS = [
-	"Connect authorized Facebook, Instagram & TikTok accounts",
-	"Select & validate product videos from your phone",
-	"Generate English, Urdu & Roman Urdu captions",
-	"Publish to every selected page in one tap"
-];
-function WelcomeScreen({ branding, signingIn, authError, onGoogleSignIn, onContinueGuest }) {
+function WelcomeScreen({ branding, signingIn, authError, authNotice, onClearMessages, onGoogleSignIn, onEmailSignIn, onEmailSignUp, onPasswordReset }) {
+	const [mode, setMode] = import_react.useState("signin");
+	const [fullName, setFullName] = import_react.useState("");
+	const [email, setEmail] = import_react.useState("");
+	const [password, setPassword] = import_react.useState("");
+	const [showPassword, setShowPassword] = import_react.useState(false);
+	const handleModeSwitch = (nextMode) => {
+		setMode(nextMode);
+		onClearMessages();
+	};
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+		if (!email.trim() || !password) return;
+		if (mode === "signup") await onEmailSignUp(fullName.trim(), email.trim(), password);
+		else await onEmailSignIn(email.trim(), password);
+	};
+	const handleForgot = async () => {
+		await onPasswordReset(email.trim());
+	};
 	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: "min-h-screen bg-white flex flex-col justify-center px-5 py-10",
+		className: "min-h-screen bg-white flex flex-col justify-center px-4 sm:px-6 py-8",
 		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "mx-auto w-full max-w-4xl grid grid-cols-1 lg:grid-cols-2 gap-10 items-center",
+			className: "mx-auto w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "rounded-3xl p-8 sm:p-10 flex flex-col items-center justify-center text-center",
+				className: "rounded-3xl p-7 sm:p-10 flex flex-col items-center justify-center text-center",
 				style: { background: `linear-gradient(160deg, ${branding.lavenderColor} 0%, #FFFFFF 55%, ${branding.lavenderColor} 100%)` },
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx(AppHeroLockup, {
@@ -50392,57 +51440,171 @@ function WelcomeScreen({ branding, signingIn, authError, onGoogleSignIn, onConti
 						] }) : branding.appName
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "mt-3 max-w-xs text-sm sm:text-base text-[#17152B]/75 leading-relaxed",
-						children: "Post your product videos on Facebook, Instagram & TikTok with one click!"
+						className: "mt-3 max-w-sm text-sm sm:text-base text-[#17152B]/75 leading-relaxed",
+						children: "Edit & post your product videos and images to Facebook, Instagram & TikTok with Google Drive backup."
 					})
 				]
 			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex flex-col gap-6 px-1 sm:px-4",
+				className: "rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm space-y-5",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 						className: "font-display text-2xl font-bold text-[#17152B]",
-						children: branding.bannerTitle
+						children: mode === "signup" ? "Create Account" : "Welcome Back"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "mt-2 text-sm text-[#17152B]/70 leading-relaxed",
-						children: branding.bannerSubtitle
+						className: "mt-1 text-xs sm:text-sm text-[#17152B]/65",
+						children: mode === "signup" ? "Sign up to enter your dashboard, edit videos, and save media to Google Drive." : "Sign in to access your dashboard, connect social accounts, and manage media."
 					})] }),
-					/* @__PURE__ */ import_jsx_runtime.jsx("ul", {
-						className: "space-y-3",
-						children: HIGHLIGHTS.map((item) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
-							className: "flex items-center gap-3 text-sm font-medium text-[#17152B]",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, {
-								className: "h-5 w-5 shrink-0",
-								style: { color: branding.primaryColor }
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: item })]
-						}, item))
-					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-start gap-3 rounded-2xl bg-[#F5F3FF] p-4 text-xs text-[#17152B]/80",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
-							className: "h-5 w-5 shrink-0 mt-0.5",
-							style: { color: branding.primaryColor }
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "Official Meta & TikTok OAuth authorization only. You never enter your social media passwords into this app." })]
+						className: "flex items-center gap-5 border-b border-slate-100",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => handleModeSwitch("signin"),
+							className: `pb-2.5 text-sm font-semibold border-b-2 transition-colors ${mode === "signin" ? "border-[#6D28D9] text-[#6D28D9]" : "border-transparent text-[#17152B]/55 hover:text-[#17152B]"}`,
+							children: "Sign In"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => handleModeSwitch("signup"),
+							className: `pb-2.5 text-sm font-semibold border-b-2 transition-colors ${mode === "signup" ? "border-[#6D28D9] text-[#6D28D9]" : "border-transparent text-[#17152B]/55 hover:text-[#17152B]"}`,
+							children: "Sign Up"
+						})]
 					}),
 					authError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						role: "alert",
-						className: "rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700",
+						className: "rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs sm:text-sm text-red-700 leading-relaxed",
 						children: authError
 					}),
+					authNotice && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs sm:text-sm text-emerald-800 leading-relaxed",
+						children: authNotice
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: onGoogleSignIn,
+						disabled: signingIn,
+						className: "min-h-[50px] w-full rounded-xl border border-[#747775]/40 bg-white px-5 py-2.5 text-sm font-semibold text-[#1F1F1F] shadow-sm transition-colors hover:bg-slate-50 flex items-center justify-center gap-3 disabled:opacity-60",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
+							viewBox: "0 0 48 48",
+							className: "h-5 w-5 shrink-0",
+							"aria-hidden": "true",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+									fill: "#EA4335",
+									d: "M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+									fill: "#4285F4",
+									d: "M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+									fill: "#FBBC05",
+									d: "M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("path", {
+									fill: "#34A853",
+									d: "M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Sign in with Google" })]
+					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-col gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-							type: "button",
-							onClick: onGoogleSignIn,
-							disabled: signingIn,
-							style: { backgroundColor: branding.primaryColor },
-							className: "min-h-[52px] w-full rounded-2xl px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-transform active:scale-[0.98] hover:opacity-95 flex items-center justify-center gap-2 disabled:opacity-60",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: signingIn ? "Signing in..." : "Get Started with Google" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "h-4 w-4" })]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							onClick: onContinueGuest,
-							className: "min-h-[48px] w-full rounded-2xl bg-[#F5F3FF] px-6 py-3 text-sm font-semibold text-[#17152B] transition-colors hover:bg-[#EDE9FE]",
-							children: "Explore Dashboard & Setup Guide"
-						})]
+						className: "relative flex items-center py-0.5",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "flex-1 border-t border-slate-200" }),
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "px-3 text-[11px] font-semibold uppercase tracking-wider text-[#17152B]/45",
+								children: "Or use email"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "flex-1 border-t border-slate-200" })
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+						onSubmit: (e) => void handleSubmit(e),
+						className: "space-y-3.5",
+						children: [
+							mode === "signup" && /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								className: "block space-y-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-xs font-semibold text-[#17152B]/80",
+									children: "Full Name"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "text",
+									value: fullName,
+									onChange: (e) => setFullName(e.target.value),
+									maxLength: 80,
+									autoComplete: "name",
+									placeholder: "Enter your name",
+									className: "min-h-[46px] w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-[#17152B] focus:border-[#6D28D9] focus:outline-none"
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								className: "block space-y-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-xs font-semibold text-[#17152B]/80",
+									children: "Email Address"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "email",
+									required: true,
+									value: email,
+									onChange: (e) => setEmail(e.target.value),
+									autoComplete: "email",
+									placeholder: "you@gmail.com",
+									className: "min-h-[46px] w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-[#17152B] focus:border-[#6D28D9] focus:outline-none"
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								className: "block space-y-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center justify-between",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-xs font-semibold text-[#17152B]/80",
+										children: "Password"
+									}), mode === "signin" && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => void handleForgot(),
+										disabled: signingIn,
+										className: "text-xs font-semibold hover:underline",
+										style: { color: branding.primaryColor },
+										children: "Forgot password?"
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "relative",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: showPassword ? "text" : "password",
+										required: true,
+										minLength: 6,
+										value: password,
+										onChange: (e) => setPassword(e.target.value),
+										autoComplete: mode === "signup" ? "new-password" : "current-password",
+										placeholder: "Minimum 6 characters",
+										className: "min-h-[46px] w-full rounded-xl border border-slate-200 bg-white pl-3.5 pr-11 text-sm text-[#17152B] focus:border-[#6D28D9] focus:outline-none"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										"aria-label": showPassword ? "Hide password" : "Show password",
+										onClick: () => setShowPassword((prev) => !prev),
+										className: "absolute right-2 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-lg text-[#17152B]/55 hover:text-[#17152B]",
+										children: showPassword ? /* @__PURE__ */ import_jsx_runtime.jsx(EyeOff, { className: "h-4 w-4" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Eye, { className: "h-4 w-4" })
+									})]
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "submit",
+								disabled: signingIn,
+								style: { backgroundColor: branding.primaryColor },
+								className: "min-h-[50px] w-full rounded-2xl px-6 py-3 text-sm font-semibold text-white shadow-sm transition-transform active:scale-[0.98] hover:opacity-95 flex items-center justify-center gap-2 disabled:opacity-60",
+								children: [
+									signingIn ? /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "h-4 w-4 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Mail, { className: "h-4 w-4" }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: signingIn ? mode === "signup" ? "Creating Account..." : "Signing In..." : mode === "signup" ? "Sign Up & Open Dashboard" : "Sign In" }),
+									!signingIn && /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "h-4 w-4" })
+								]
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-start gap-2.5 rounded-2xl bg-[#F5F3FF]/70 p-3.5 text-[11px] text-[#17152B]/75",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
+							className: "h-4 w-4 shrink-0 mt-0.5",
+							style: { color: branding.primaryColor }
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "Signing in with Google connects your own Google Drive to store, rename, edit, and delete only the videos and images uploaded through this app." })]
 					})
 				]
 			})]
@@ -50796,9 +51958,8 @@ function AccountsView({ branding, metaConfig, accounts, availableAccounts, onRef
 				const prov = event.data?.provider === "tiktok" ? "TikTok" : event.data?.provider === "instagram" ? "Instagram" : "Facebook / Meta";
 				setConnectingProvider(null);
 				setError(null);
-				setInfoMsg(`${prov} login verified. Select the accounts below to connect them.`);
+				setInfoMsg(`${prov} login verified! Your account(s) have been automatically configured and connected.`);
 				onRefreshAccounts();
-				setPickerOpen(true);
 			} else if (event.data?.type === "OAUTH_AUTH_ERROR") {
 				stopPolling();
 				popupRef.current = null;
@@ -50812,14 +51973,24 @@ function AccountsView({ branding, metaConfig, accounts, availableAccounts, onRef
 			stopPolling();
 		};
 	}, [onRefreshAccounts]);
+	const standaloneNoBackend = isStandaloneWithoutBackend();
 	const handleConnect = async (provider, forceSwitch = switchAccountMode) => {
 		setError(null);
 		setInfoMsg(null);
+		if (standaloneNoBackend) {
+			setError(`To connect ${provider === "tiktok" ? "TikTok" : provider === "instagram" ? "Instagram" : "Facebook"} accounts from this mobile app, add your live HTTPS Backend Server URL in Settings > Backend Server Connection.`);
+			return;
+		}
 		setConnectingProvider(provider);
 		try {
 			const switchParam = forceSwitch ? "switch=1" : "";
 			const endpoint = provider === "tiktok" ? `/api/tiktok/auth/url${switchParam ? `?${switchParam}` : ""}` : `/api/meta/auth/url?provider=${provider}${switchParam ? `&${switchParam}` : ""}`;
-			const resp = await fetch(endpoint, { credentials: "include" });
+			const resp = await fetch(apiUrl(endpoint), { credentials: "include" });
+			if (!(resp.headers.get("content-type") || "").includes("application/json")) {
+				setConnectingProvider(null);
+				setError(`Backend server did not return a valid ${provider} login link (HTTP ${resp.status}). Open Settings > Backend Server Connection and verify your live HTTPS server URL.`);
+				return;
+			}
 			const data = await resp.json().catch(() => ({}));
 			if (!resp.ok || !data.url) {
 				setConnectingProvider(null);
@@ -50831,7 +52002,7 @@ function AccountsView({ branding, metaConfig, accounts, availableAccounts, onRef
 			const popup = window.open(data.url, `${provider}_oauth_popup`, "width=600,height=720");
 			if (!popup) {
 				setConnectingProvider(null);
-				setError("Popup window was blocked. Please allow popups to connect your account.");
+				setError("Popup window was blocked. Please allow popups in your browser or app settings to connect your account.");
 				return;
 			}
 			popupRef.current = popup;
@@ -50845,7 +52016,7 @@ function AccountsView({ branding, metaConfig, accounts, availableAccounts, onRef
 			}, 600);
 		} catch (err) {
 			setConnectingProvider(null);
-			setError(err instanceof Error ? err.message : "Unable to start OAuth connection.");
+			setError(err instanceof Error ? `Unable to reach backend server: ${err.message}` : "Unable to start OAuth connection.");
 		}
 	};
 	const handleToggleAvailable = async (acc) => {
@@ -50935,7 +52106,29 @@ function AccountsView({ branding, metaConfig, accounts, availableAccounts, onRef
 					children: "Choose & Connect"
 				})]
 			}),
-			metaConfig && !metaConfig.configured && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+			standaloneNoBackend && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "rounded-3xl border border-amber-200 bg-amber-50/90 p-5 sm:p-6 space-y-3",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-start gap-3",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "h-6 w-6 shrink-0 text-amber-700" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+						className: "font-display text-base font-bold text-[#17152B]",
+						children: "Backend Server URL Needed for Mobile App"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "mt-1 text-sm text-[#17152B]/75",
+						children: "Both Users and Admins can connect any Facebook, Instagram, or TikTok account once this APK points to your live HTTPS SocialPost Pro server."
+					})] })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex flex-wrap gap-3 pt-1",
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => onNavigate("settings"),
+						style: { backgroundColor: branding.primaryColor },
+						className: "min-h-[44px] rounded-xl px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95",
+						children: "Open Settings & Set Server URL"
+					})
+				})]
+			}),
+			!standaloneNoBackend && metaConfig && !metaConfig.configured && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "rounded-3xl border border-amber-200 bg-amber-50/80 p-5 sm:p-6 space-y-3",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-start gap-3",
@@ -51570,6 +52763,7 @@ async function extractVideoMetadata(file) {
 			height: info.height
 		});
 		return {
+			mediaType: "video",
 			...info,
 			aspectRatio,
 			...validation
@@ -51578,10 +52772,1355 @@ async function extractVideoMetadata(file) {
 		URL.revokeObjectURL(objectUrl);
 	}
 }
+async function extractImageMetadata(file) {
+	const objectUrl = URL.createObjectURL(file);
+	try {
+		const info = await new Promise((resolve) => {
+			const img = new Image();
+			img.onload = () => {
+				let thumbnailUrl = "";
+				try {
+					const canvas = document.createElement("canvas");
+					const maxW = 480;
+					const scale = img.naturalWidth > maxW ? maxW / img.naturalWidth : 1;
+					canvas.width = Math.max(1, Math.round((img.naturalWidth || 320) * scale));
+					canvas.height = Math.max(1, Math.round((img.naturalHeight || 320) * scale));
+					const ctx = canvas.getContext("2d");
+					if (ctx) {
+						ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+						thumbnailUrl = canvas.toDataURL("image/jpeg", .72);
+						if (thumbnailUrl.length > 14e4) thumbnailUrl = canvas.toDataURL("image/jpeg", .45);
+					}
+				} catch {
+					thumbnailUrl = "";
+				}
+				resolve({
+					width: img.naturalWidth || 0,
+					height: img.naturalHeight || 0,
+					thumbnailUrl
+				});
+			};
+			img.onerror = () => resolve({
+				width: 0,
+				height: 0,
+				thumbnailUrl: ""
+			});
+			img.src = objectUrl;
+		});
+		const aspectRatio = computeAspectRatio(info.width, info.height);
+		return {
+			mediaType: "image",
+			durationSec: 0,
+			width: info.width,
+			height: info.height,
+			aspectRatio,
+			thumbnailUrl: info.thumbnailUrl,
+			fbValid: true,
+			igValid: true,
+			ttValid: true,
+			validationNote: "Product image ready for Google Drive backup & social sharing."
+		};
+	} finally {
+		URL.revokeObjectURL(objectUrl);
+	}
+}
+async function extractMediaMetadata(file) {
+	if (file.type.startsWith("image/")) return extractImageMetadata(file);
+	return extractVideoMetadata(file);
+}
+// src/components/MediaEditorModal.tsx
+var FILTER_MAP = {
+	original: "",
+	warm: "sepia(0.28) saturate(1.22) brightness(1.04)",
+	cool: "hue-rotate(18deg) saturate(1.08) brightness(1.02)",
+	vivid: "saturate(1.48) contrast(1.12)",
+	moody: "contrast(1.22) saturate(0.75) brightness(0.9)",
+	bw: "grayscale(1) contrast(1.15)",
+	sunset: "sepia(0.35) hue-rotate(-14deg) saturate(1.4)",
+	crisp: "contrast(1.18) saturate(1.15) brightness(1.06)"
+};
+var EFFECT_LABEL = [
+	{
+		id: "none",
+		label: "None"
+	},
+	{
+		id: "cinema",
+		label: "Cinema Bars"
+	},
+	{
+		id: "vignette",
+		label: "Vignette"
+	},
+	{
+		id: "vintage",
+		label: "Vintage"
+	},
+	{
+		id: "glow",
+		label: "Soft Glow"
+	},
+	{
+		id: "dreamy",
+		label: "Dreamy"
+	},
+	{
+		id: "mono",
+		label: "Noir"
+	}
+];
+var STICKERS = [
+	"NEW",
+	"SALE",
+	"50% OFF",
+	"HOT",
+	"FREE DELIVERY",
+	"LIMITED",
+	"🔥",
+	"⭐",
+	"🛒",
+	"💯",
+	"✅",
+	"🎉"
+];
+var TOOL_TABS = [
+	{
+		id: "edit",
+		label: "Edit",
+		icon: Scissors
+	},
+	{
+		id: "audio",
+		label: "Audio",
+		icon: Music
+	},
+	{
+		id: "text",
+		label: "Text",
+		icon: Type
+	},
+	{
+		id: "effects",
+		label: "Effects",
+		icon: Sparkles
+	},
+	{
+		id: "overlay",
+		label: "Overlay",
+		icon: Image$1
+	},
+	{
+		id: "captions",
+		label: "Captions",
+		icon: Captions
+	},
+	{
+		id: "filters",
+		label: "Filters",
+		icon: Palette
+	},
+	{
+		id: "adjust",
+		label: "Adjust",
+		icon: SlidersHorizontal
+	},
+	{
+		id: "stickers",
+		label: "Stickers",
+		icon: Sticker
+	},
+	{
+		id: "ratio",
+		label: "Aspect ratio",
+		icon: Contrast
+	},
+	{
+		id: "background",
+		label: "Background",
+		icon: Grid3x3
+	}
+];
+function computeCanvasSize(ratio, natW, natH, maxSide = 720) {
+	const safeW = natW || 720;
+	const safeH = natH || 1280;
+	let aspect = safeW / safeH;
+	if (ratio === "9:16") aspect = 9 / 16;
+	else if (ratio === "1:1") aspect = 1;
+	else if (ratio === "4:5") aspect = .8;
+	else if (ratio === "16:9") aspect = 16 / 9;
+	if (aspect >= 1) {
+		const width = Math.min(maxSide, Math.max(360, safeW));
+		return {
+			width: Math.round(width / 2) * 2,
+			height: Math.round(width / aspect / 2) * 2
+		};
+	}
+	const height = Math.min(Math.round(maxSide * 1.4), Math.max(480, safeH));
+	return {
+		width: Math.round(height * aspect / 2) * 2,
+		height: Math.round(height / 2) * 2
+	};
+}
+function MediaEditorModal({ file, primaryColor = "#6D28D9", title, onCancel, onSkip, onComplete }) {
+	const isImage = file.type.startsWith("image/");
+	const mediaUrl = import_react.useMemo(() => URL.createObjectURL(file), [file]);
+	const canvasRef = import_react.useRef(null);
+	const videoRef = import_react.useRef(null);
+	const imageRef = import_react.useRef(null);
+	const overlayImgRef = import_react.useRef(null);
+	const overlayInputRef = import_react.useRef(null);
+	const audioInputRef = import_react.useRef(null);
+	const audioElRef = import_react.useRef(null);
+	const rafRef = import_react.useRef(null);
+	const dragLayerIdRef = import_react.useRef(null);
+	const [activeTab, setActiveTab] = import_react.useState("edit");
+	const [natSize, setNatSize] = import_react.useState({
+		width: 720,
+		height: 1280
+	});
+	const [duration, setDuration] = import_react.useState(0);
+	const [currentTime, setCurrentTime] = import_react.useState(0);
+	const [isPlaying, setIsPlaying] = import_react.useState(false);
+	const [trimStart, setTrimStart] = import_react.useState(0);
+	const [trimEnd, setTrimEnd] = import_react.useState(0);
+	const [speed, setSpeed] = import_react.useState(1);
+	const [rotation, setRotation] = import_react.useState(0);
+	const [flipH, setFlipH] = import_react.useState(false);
+	const [flipV, setFlipV] = import_react.useState(false);
+	const [videoVolume, setVideoVolume] = import_react.useState(100);
+	const [muted, setMuted] = import_react.useState(false);
+	const [audioFile, setAudioFile] = import_react.useState(null);
+	const [audioUrl, setAudioUrl] = import_react.useState(null);
+	const [audioVolume, setAudioVolume] = import_react.useState(80);
+	const [filter, setFilter] = import_react.useState("original");
+	const [effect, setEffect] = import_react.useState("none");
+	const [brightness, setBrightness] = import_react.useState(100);
+	const [contrast, setContrast] = import_react.useState(100);
+	const [saturation, setSaturation] = import_react.useState(100);
+	const [blur, setBlur] = import_react.useState(0);
+	const [aspectRatio, setAspectRatio] = import_react.useState("original");
+	const [fitMode, setFitMode] = import_react.useState("contain");
+	const [bgMode, setBgMode] = import_react.useState("blur");
+	const [bgColor, setBgColor] = import_react.useState("#111115");
+	const [layers, setLayers] = import_react.useState([]);
+	const [selectedLayerId, setSelectedLayerId] = import_react.useState(null);
+	const [newText, setNewText] = import_react.useState("");
+	const [newTextColor, setNewTextColor] = import_react.useState("#FFFFFF");
+	const [newTextStyle, setNewTextStyle] = import_react.useState("box");
+	const [captionText, setCaptionText] = import_react.useState("");
+	const [overlayUrl, setOverlayUrl] = import_react.useState(null);
+	const [overlayScale, setOverlayScale] = import_react.useState(22);
+	const [overlayOpacity, setOverlayOpacity] = import_react.useState(90);
+	const [overlayPos, setOverlayPos] = import_react.useState("tr");
+	const [exporting, setExporting] = import_react.useState(false);
+	const [exportProgress, setExportProgress] = import_react.useState(0);
+	const [exportError, setExportError] = import_react.useState(null);
+	import_react.useEffect(() => {
+		return () => {
+			URL.revokeObjectURL(mediaUrl);
+		};
+	}, [mediaUrl]);
+	import_react.useEffect(() => {
+		return () => {
+			if (audioUrl) URL.revokeObjectURL(audioUrl);
+		};
+	}, [audioUrl]);
+	import_react.useEffect(() => {
+		return () => {
+			if (overlayUrl) URL.revokeObjectURL(overlayUrl);
+		};
+	}, [overlayUrl]);
+	import_react.useEffect(() => {
+		if (videoRef.current) {
+			videoRef.current.volume = muted ? 0 : Math.min(1, videoVolume / 100);
+			videoRef.current.muted = muted;
+			videoRef.current.playbackRate = speed;
+		}
+	}, [
+		muted,
+		videoVolume,
+		speed
+	]);
+	import_react.useEffect(() => {
+		if (audioElRef.current) audioElRef.current.volume = Math.min(1, audioVolume / 100);
+	}, [audioVolume]);
+	const buildFilterString = import_react.useCallback(() => {
+		const parts = [];
+		if (FILTER_MAP[filter]) parts.push(FILTER_MAP[filter]);
+		if (effect === "vintage") parts.push("sepia(0.45) contrast(0.92)");
+		if (effect === "glow") parts.push("brightness(1.1) saturate(1.18)");
+		if (effect === "dreamy") parts.push("contrast(0.9) brightness(1.08) blur(0.6px)");
+		if (effect === "mono") parts.push("grayscale(1) contrast(1.35) brightness(0.94)");
+		parts.push(`brightness(${brightness}%)`);
+		parts.push(`contrast(${contrast}%)`);
+		parts.push(`saturate(${saturation}%)`);
+		if (blur > 0) parts.push(`blur(${blur}px)`);
+		return parts.join(" ");
+	}, [
+		filter,
+		effect,
+		brightness,
+		contrast,
+		saturation,
+		blur
+	]);
+	const drawFrame = import_react.useCallback(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		const source = isImage ? imageRef.current : videoRef.current;
+		if (!source) return;
+		if (!isImage && source.readyState < 2) return;
+		if (isImage && !source.complete) return;
+		const srcW = isImage ? source.naturalWidth || natSize.width : source.videoWidth || natSize.width;
+		const srcH = isImage ? source.naturalHeight || natSize.height : source.videoHeight || natSize.height;
+		const swapped = rotation % 180 !== 0;
+		const effectiveSrcW = swapped ? srcH : srcW;
+		const effectiveSrcH = swapped ? srcW : srcH;
+		const { width: cw, height: ch } = computeCanvasSize(aspectRatio, effectiveSrcW, effectiveSrcH, 720);
+		if (canvas.width !== cw || canvas.height !== ch) {
+			canvas.width = cw;
+			canvas.height = ch;
+		}
+		ctx.save();
+		ctx.clearRect(0, 0, cw, ch);
+		if (bgMode === "blur") {
+			ctx.save();
+			ctx.filter = "blur(22px) brightness(0.65)";
+			const bgScale = Math.max(cw / effectiveSrcW, ch / effectiveSrcH) * 1.15;
+			ctx.translate(cw / 2, ch / 2);
+			ctx.rotate(rotation * Math.PI / 180);
+			ctx.scale(flipH ? -bgScale : bgScale, flipV ? -bgScale : bgScale);
+			ctx.drawImage(source, -srcW / 2, -srcH / 2, srcW, srcH);
+			ctx.restore();
+		} else {
+			ctx.fillStyle = bgColor;
+			ctx.fillRect(0, 0, cw, ch);
+		}
+		ctx.save();
+		ctx.filter = buildFilterString() || "none";
+		const scale = fitMode === "cover" ? Math.max(cw / effectiveSrcW, ch / effectiveSrcH) : Math.min(cw / effectiveSrcW, ch / effectiveSrcH);
+		ctx.translate(cw / 2, ch / 2);
+		ctx.rotate(rotation * Math.PI / 180);
+		ctx.scale(flipH ? -scale : scale, flipV ? -scale : scale);
+		ctx.drawImage(source, -srcW / 2, -srcH / 2, srcW, srcH);
+		ctx.restore();
+		if (effect === "vignette") {
+			const grad = ctx.createRadialGradient(cw / 2, ch / 2, Math.min(cw, ch) * .32, cw / 2, ch / 2, Math.max(cw, ch) * .7);
+			grad.addColorStop(0, "rgba(0,0,0,0)");
+			grad.addColorStop(1, "rgba(0,0,0,0.62)");
+			ctx.fillStyle = grad;
+			ctx.fillRect(0, 0, cw, ch);
+		} else if (effect === "cinema") {
+			const barH = Math.round(ch * .1);
+			ctx.fillStyle = "#000000";
+			ctx.fillRect(0, 0, cw, barH);
+			ctx.fillRect(0, ch - barH, cw, barH);
+		} else if (effect === "glow") {
+			ctx.fillStyle = "rgba(255, 240, 210, 0.08)";
+			ctx.fillRect(0, 0, cw, ch);
+		}
+		const ov = overlayImgRef.current;
+		if (overlayUrl && ov && ov.complete && ov.naturalWidth > 0) {
+			ctx.save();
+			ctx.globalAlpha = overlayOpacity / 100;
+			const drawW = cw * overlayScale / 100;
+			const drawH = drawW * ov.naturalHeight / ov.naturalWidth;
+			const pad = Math.round(cw * .04);
+			let ox = cw - drawW - pad;
+			let oy = pad;
+			if (overlayPos === "tl") {
+				ox = pad;
+				oy = pad;
+			} else if (overlayPos === "bl") {
+				ox = pad;
+				oy = ch - drawH - pad;
+			} else if (overlayPos === "br") {
+				ox = cw - drawW - pad;
+				oy = ch - drawH - pad;
+			} else if (overlayPos === "center") {
+				ox = (cw - drawW) / 2;
+				oy = (ch - drawH) / 2;
+			}
+			ctx.drawImage(ov, ox, oy, drawW, drawH);
+			ctx.restore();
+		}
+		for (const layer of layers) {
+			const fontSize = Math.max(18, Math.round(layer.size / 720 * cw));
+			const lx = layer.x * cw;
+			const ly = layer.y * ch;
+			ctx.save();
+			ctx.font = `${layer.isCaption ? "700" : "800"} ${fontSize}px system-ui, -apple-system, sans-serif`;
+			ctx.textAlign = "center";
+			ctx.textBaseline = "middle";
+			const maxWidth = cw * .88;
+			const metrics = ctx.measureText(layer.text);
+			const boxW = Math.min(maxWidth, metrics.width) + fontSize * .8;
+			const boxH = fontSize * 1.48;
+			if (layer.style === "box") {
+				ctx.fillStyle = layer.isCaption ? "rgba(0,0,0,0.72)" : "rgba(109,40,217,0.88)";
+				const r = Math.min(18, boxH / 2);
+				const bx = lx - boxW / 2;
+				const by = ly - boxH / 2;
+				ctx.beginPath();
+				ctx.roundRect(bx, by, boxW, boxH, r);
+				ctx.fill();
+			} else if (layer.style === "shadow") {
+				ctx.shadowColor = "rgba(0,0,0,0.85)";
+				ctx.shadowBlur = 10;
+				ctx.shadowOffsetY = 2;
+			}
+			ctx.fillStyle = layer.color;
+			ctx.fillText(layer.text, lx, ly, maxWidth);
+			ctx.restore();
+		}
+		ctx.restore();
+	}, [
+		isImage,
+		natSize,
+		rotation,
+		aspectRatio,
+		bgMode,
+		bgColor,
+		fitMode,
+		flipH,
+		flipV,
+		buildFilterString,
+		effect,
+		overlayUrl,
+		overlayOpacity,
+		overlayScale,
+		overlayPos,
+		layers
+	]);
+	import_react.useEffect(() => {
+		const tick = () => {
+			drawFrame();
+			const v = videoRef.current;
+			if (v && !v.paused && !v.ended) {
+				setCurrentTime(v.currentTime);
+				if (trimEnd > 0 && v.currentTime >= trimEnd && !exporting) v.currentTime = trimStart;
+			}
+			rafRef.current = requestAnimationFrame(tick);
+		};
+		rafRef.current = requestAnimationFrame(tick);
+		return () => {
+			if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+		};
+	}, [
+		drawFrame,
+		trimStart,
+		trimEnd,
+		exporting
+	]);
+	const togglePlay = () => {
+		if (isImage || !videoRef.current) return;
+		const v = videoRef.current;
+		if (v.paused) {
+			if (v.currentTime < trimStart || trimEnd > 0 && v.currentTime >= trimEnd) v.currentTime = trimStart;
+			v.play();
+			if (audioElRef.current) {
+				audioElRef.current.currentTime = Math.max(0, v.currentTime - trimStart);
+				audioElRef.current.play().catch(() => {});
+			}
+			setIsPlaying(true);
+		} else {
+			v.pause();
+			audioElRef.current?.pause();
+			setIsPlaying(false);
+		}
+	};
+	const addTextLayer = (text, isCaption = false) => {
+		const clean = text.trim();
+		if (!clean) return;
+		const id = `layer_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+		setLayers((prev) => [...prev, {
+			id,
+			text: clean,
+			x: .5,
+			y: isCaption ? .84 : .25 + prev.length % 3 * .14,
+			size: isCaption ? 30 : 38,
+			color: isCaption ? "#FFFFFF" : newTextColor,
+			style: isCaption ? "box" : newTextStyle,
+			isCaption
+		}]);
+		setSelectedLayerId(id);
+	};
+	const handleCanvasPointerDown = (e) => {
+		const canvas = canvasRef.current;
+		if (!canvas || layers.length === 0) return;
+		const rect = canvas.getBoundingClientRect();
+		const nx = (e.clientX - rect.left) / rect.width;
+		const ny = (e.clientY - rect.top) / rect.height;
+		let closest = null;
+		for (const l of layers) {
+			const dist = Math.hypot(l.x - nx, l.y - ny);
+			if (dist < .18 && (!closest || dist < closest.dist)) closest = {
+				id: l.id,
+				dist
+			};
+		}
+		if (closest) {
+			dragLayerIdRef.current = closest.id;
+			setSelectedLayerId(closest.id);
+			e.target.setPointerCapture(e.pointerId);
+		}
+	};
+	const handleCanvasPointerMove = (e) => {
+		if (!dragLayerIdRef.current || !canvasRef.current) return;
+		const rect = canvasRef.current.getBoundingClientRect();
+		const nx = Math.max(.08, Math.min(.92, (e.clientX - rect.left) / rect.width));
+		const ny = Math.max(.08, Math.min(.92, (e.clientY - rect.top) / rect.height));
+		setLayers((prev) => prev.map((l) => l.id === dragLayerIdRef.current ? {
+			...l,
+			x: nx,
+			y: ny
+		} : l));
+	};
+	const handleCanvasPointerUp = () => {
+		dragLayerIdRef.current = null;
+	};
+	const handleOverlayFile = (f) => {
+		if (!f) return;
+		const url = URL.createObjectURL(f);
+		setOverlayUrl((prev) => {
+			if (prev) URL.revokeObjectURL(prev);
+			return url;
+		});
+	};
+	const handleAudioFile = (f) => {
+		if (!f) return;
+		const url = URL.createObjectURL(f);
+		setAudioFile(f);
+		setAudioUrl((prev) => {
+			if (prev) URL.revokeObjectURL(prev);
+			return url;
+		});
+	};
+	const handleResetEdits = () => {
+		setTrimStart(0);
+		setTrimEnd(duration);
+		setSpeed(1);
+		setRotation(0);
+		setFlipH(false);
+		setFlipV(false);
+		setFilter("original");
+		setEffect("none");
+		setBrightness(100);
+		setContrast(100);
+		setSaturation(100);
+		setBlur(0);
+		setAspectRatio("original");
+		setFitMode("contain");
+		setLayers([]);
+		setSelectedLayerId(null);
+		setOverlayUrl(null);
+		setAudioFile(null);
+		setAudioUrl(null);
+		setMuted(false);
+		setVideoVolume(100);
+	};
+	const handleExport = async () => {
+		setExportError(null);
+		setExporting(true);
+		setExportProgress(5);
+		const canvas = canvasRef.current;
+		if (!canvas) {
+			setExporting(false);
+			return;
+		}
+		const baseName = file.name.replace(/\.[^.]+$/, "") || "socialpost-media";
+		try {
+			if (isImage) {
+				drawFrame();
+				setExportProgress(60);
+				const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", .92));
+				if (!blob) throw new Error("Could not export edited image.");
+				setExportProgress(100);
+				onComplete(new File([blob], `${baseName}_edited.jpg`, { type: "image/jpeg" }));
+				return;
+			}
+			const video = videoRef.current;
+			if (!video) throw new Error("Video element unavailable.");
+			if (typeof MediaRecorder === "undefined" || !("captureStream" in canvas)) throw new Error("Your browser does not support in-app video rendering. Tap \"Skip Editing\" to upload the original video.");
+			video.pause();
+			setIsPlaying(false);
+			audioElRef.current?.pause();
+			const startSec = Math.max(0, trimStart);
+			const endSec = trimEnd > startSec ? trimEnd : video.duration || duration || 10;
+			const totalExportSec = Math.max(.5, endSec - startSec);
+			const tracks = [...canvas.captureStream(30).getVideoTracks()];
+			try {
+				const audioCtx = new AudioContext();
+				const dest = audioCtx.createMediaStreamDestination();
+				if (!muted && videoVolume > 0 && "captureStream" in video) {
+					const vidStream = video.captureStream();
+					if (vidStream.getAudioTracks().length > 0) {
+						const vidSrc = audioCtx.createMediaStreamSource(new MediaStream(vidStream.getAudioTracks()));
+						const vidGain = audioCtx.createGain();
+						vidGain.gain.value = videoVolume / 100;
+						vidSrc.connect(vidGain).connect(dest);
+					}
+				}
+				if (audioElRef.current && audioUrl) {
+					const musicSrc = audioCtx.createMediaElementSource(audioElRef.current);
+					const musicGain = audioCtx.createGain();
+					musicGain.gain.value = audioVolume / 100;
+					musicSrc.connect(musicGain).connect(dest);
+				}
+				for (const t of dest.stream.getAudioTracks()) tracks.push(t);
+			} catch {}
+			const mixed = new MediaStream(tracks);
+			const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus") ? "video/webm;codecs=vp9,opus" : MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus") ? "video/webm;codecs=vp8,opus" : "video/webm";
+			const recorder = new MediaRecorder(mixed, {
+				mimeType,
+				videoBitsPerSecond: 28e5
+			});
+			const chunks = [];
+			recorder.ondataavailable = (ev) => {
+				if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+			};
+			const donePromise = new Promise((resolve, reject) => {
+				recorder.onstop = () => resolve(new Blob(chunks, { type: "video/webm" }));
+				recorder.onerror = () => reject(/* @__PURE__ */ new Error("Video export failed."));
+			});
+			video.currentTime = startSec;
+			await new Promise((resolve) => {
+				const onSeeked = () => {
+					video.removeEventListener("seeked", onSeeked);
+					resolve();
+				};
+				video.addEventListener("seeked", onSeeked);
+				setTimeout(resolve, 600);
+			});
+			recorder.start(250);
+			video.playbackRate = speed;
+			video.play();
+			if (audioElRef.current && audioUrl) {
+				audioElRef.current.currentTime = 0;
+				audioElRef.current.play().catch(() => {});
+			}
+			await new Promise((resolve) => {
+				const checker = window.setInterval(() => {
+					const elapsed = Math.max(0, video.currentTime - startSec);
+					setExportProgress(Math.min(98, Math.round(elapsed / totalExportSec * 100)));
+					if (video.ended || video.currentTime >= endSec) {
+						window.clearInterval(checker);
+						resolve();
+					}
+				}, 120);
+			});
+			video.pause();
+			audioElRef.current?.pause();
+			recorder.stop();
+			const blob = await donePromise;
+			setExportProgress(100);
+			onComplete(new File([blob], `${baseName}_edited.webm`, { type: "video/webm" }));
+		} catch (err) {
+			setExportError(err instanceof Error ? err.message : "Editing export failed. Tap Skip Editing to upload original.");
+			setExporting(false);
+		}
+	};
+	const selectedLayer = layers.find((l) => l.id === selectedLayerId) || null;
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		className: "fixed inset-0 z-50 bg-[#0F0F12] text-white flex flex-col overflow-hidden",
+		children: [
+			isImage ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+				ref: imageRef,
+				src: mediaUrl,
+				alt: "",
+				className: "hidden",
+				onLoad: (e) => {
+					const img = e.currentTarget;
+					setNatSize({
+						width: img.naturalWidth,
+						height: img.naturalHeight
+					});
+					drawFrame();
+				}
+			}) : /* @__PURE__ */ import_jsx_runtime.jsx("video", {
+				ref: videoRef,
+				src: mediaUrl,
+				playsInline: true,
+				crossOrigin: "anonymous",
+				className: "hidden",
+				onLoadedMetadata: (e) => {
+					const v = e.currentTarget;
+					setNatSize({
+						width: v.videoWidth || 720,
+						height: v.videoHeight || 1280
+					});
+					setDuration(v.duration || 0);
+					setTrimEnd(v.duration || 0);
+					drawFrame();
+				},
+				onEnded: () => {
+					setIsPlaying(false);
+					audioElRef.current?.pause();
+				}
+			}),
+			overlayUrl && /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+				ref: overlayImgRef,
+				src: overlayUrl,
+				alt: "",
+				className: "hidden",
+				onLoad: () => drawFrame()
+			}),
+			audioUrl && /* @__PURE__ */ import_jsx_runtime.jsx("audio", {
+				ref: audioElRef,
+				src: audioUrl,
+				loop: true,
+				className: "hidden"
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("header", {
+				className: "h-14 shrink-0 border-b border-white/10 px-3 sm:px-4 flex items-center justify-between gap-2 bg-[#16161A]",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: onCancel,
+						disabled: exporting,
+						className: "min-h-[38px] min-w-[38px] rounded-xl bg-white/10 hover:bg-white/15 flex items-center justify-center",
+						"aria-label": "Close editor",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "h-5 w-5" })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "min-w-0 text-center",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "truncate text-xs sm:text-sm font-bold",
+							children: title || (isImage ? "Edit Image" : "Edit Video")
+						})
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							disabled: exporting,
+							onClick: () => onSkip(file),
+							className: "min-h-[36px] rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 px-2.5 sm:px-3.5 text-xs font-semibold flex items-center gap-1 whitespace-nowrap",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(SkipForward, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Skip" })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							disabled: exporting,
+							onClick: () => void handleExport(),
+							style: { backgroundColor: primaryColor },
+							className: "min-h-[36px] rounded-xl px-3 sm:px-4 text-xs font-bold text-white hover:opacity-95 flex items-center gap-1.5 whitespace-nowrap disabled:opacity-60",
+							children: exporting ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [exportProgress, "%"] })] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Export" })] })
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "relative flex-1 min-h-0 flex flex-col items-center justify-center p-3 sm:p-4 bg-[#0B0B0E]",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("canvas", {
+						ref: canvasRef,
+						onPointerDown: handleCanvasPointerDown,
+						onPointerMove: handleCanvasPointerMove,
+						onPointerUp: handleCanvasPointerUp,
+						className: "max-h-full max-w-full rounded-xl shadow-2xl touch-none"
+					}),
+					layers.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "mt-1.5 text-[11px] text-white/50",
+						children: "Drag text or stickers on preview to reposition"
+					}),
+					exportError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "mt-2 max-w-md rounded-xl bg-red-500/20 border border-red-400/40 px-3 py-2 text-xs text-red-200 text-center",
+						children: exportError
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "shrink-0 border-t border-white/10 bg-[#141418] px-3 py-2 space-y-1.5",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center justify-between gap-2 text-xs",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center gap-2",
+						children: [!isImage && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: togglePlay,
+							className: "flex h-8 w-8 items-center justify-center rounded-full bg-white/15 hover:bg-white/25",
+							children: isPlaying ? /* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "h-4 w-4" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "h-4 w-4 ml-0.5" })
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "tabular-nums text-white/75 font-medium",
+							children: isImage ? "Photo Frame" : `${formatDuration(currentTime)} / ${formatDuration(duration)}`
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => setActiveTab("text"),
+						className: "flex items-center gap-1 rounded-lg bg-white/10 hover:bg-white/20 px-2.5 py-1 text-[11px] font-semibold text-white/90",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "h-3 w-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Add text" })]
+					})]
+				}), !isImage && duration > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "relative h-6 rounded-lg bg-white/10 overflow-hidden flex items-center",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "absolute top-0 bottom-0 bg-[#6D28D9]/45 border-x-2 border-white",
+							style: {
+								left: `${trimStart / duration * 100}%`,
+								right: `${Math.max(0, 100 - trimEnd / duration * 100)}%`
+							}
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "absolute top-0 bottom-0 w-0.5 bg-white shadow",
+							style: { left: `${Math.min(100, currentTime / duration * 100)}%` }
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+							type: "range",
+							min: 0,
+							max: duration,
+							step: .1,
+							value: currentTime,
+							onChange: (e) => {
+								const t = Number(e.target.value);
+								setCurrentTime(t);
+								if (videoRef.current) videoRef.current.currentTime = t;
+							},
+							"aria-label": "Timeline playhead",
+							className: "absolute inset-0 w-full opacity-0 cursor-pointer"
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "shrink-0 bg-[#1A1A1F] border-t border-white/10 px-3 sm:px-4 py-3 max-h-[34vh] overflow-y-auto",
+				children: [
+					activeTab === "edit" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-3",
+						children: [
+							!isImage && duration > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "grid grid-cols-2 gap-3 text-xs",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: "space-y-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "text-white/70 tabular-nums",
+										children: ["Trim Start: ", formatDuration(trimStart)]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "range",
+										min: 0,
+										max: Math.max(0, trimEnd - .5),
+										step: .1,
+										value: trimStart,
+										onChange: (e) => setTrimStart(Number(e.target.value)),
+										className: "w-full accent-[#6D28D9]"
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: "space-y-1",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "text-white/70 tabular-nums",
+										children: ["Trim End: ", formatDuration(trimEnd)]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "range",
+										min: Math.min(duration, trimStart + .5),
+										max: duration,
+										step: .1,
+										value: trimEnd,
+										onChange: (e) => setTrimEnd(Number(e.target.value)),
+										className: "w-full accent-[#6D28D9]"
+									})]
+								})]
+							}),
+							!isImage && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center gap-1.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-xs text-white/60 mr-1",
+									children: "Speed:"
+								}), [
+									.5,
+									.75,
+									1,
+									1.25,
+									1.5,
+									2
+								].map((sp) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => setSpeed(sp),
+									className: `rounded-lg px-2.5 py-1.5 text-xs font-semibold ${speed === sp ? "bg-[#6D28D9] text-white" : "bg-white/10 text-white/80"}`,
+									children: [sp, "x"]
+								}, sp))]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap gap-2",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => setRotation((r) => (r + 90) % 360),
+										className: "min-h-[38px] rounded-xl bg-white/10 px-3 text-xs font-semibold flex items-center gap-1.5",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCw, { className: "h-4 w-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Rotate 90°" })]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => setFlipH((v) => !v),
+										className: `min-h-[38px] rounded-xl px-3 text-xs font-semibold flex items-center gap-1.5 ${flipH ? "bg-[#6D28D9]" : "bg-white/10"}`,
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(FlipHorizontal, { className: "h-4 w-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Flip H" })]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => setFlipV((v) => !v),
+										className: `min-h-[38px] rounded-xl px-3 text-xs font-semibold flex items-center gap-1.5 ${flipV ? "bg-[#6D28D9]" : "bg-white/10"}`,
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(FlipVertical, { className: "h-4 w-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Flip V" })]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: handleResetEdits,
+										className: "min-h-[38px] rounded-xl bg-white/10 px-3 text-xs font-semibold flex items-center gap-1.5 text-amber-300",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "h-4 w-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Reset All" })]
+									})
+								]
+							})
+						]
+					}),
+					activeTab === "audio" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-3 text-xs",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-3",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => setMuted((m) => !m),
+									className: "min-h-[38px] rounded-xl bg-white/10 px-3 font-semibold flex items-center gap-1.5",
+									children: [muted ? /* @__PURE__ */ import_jsx_runtime.jsx(VolumeX, { className: "h-4 w-4 text-red-400" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Volume2, { className: "h-4 w-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: muted ? "Muted" : "Video Audio" })]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "range",
+									min: 0,
+									max: 100,
+									value: muted ? 0 : videoVolume,
+									onChange: (e) => {
+										setMuted(false);
+										setVideoVolume(Number(e.target.value));
+									},
+									className: "flex-1 accent-[#6D28D9]"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "w-9 text-right tabular-nums",
+									children: [muted ? 0 : videoVolume, "%"]
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center gap-2",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									ref: audioInputRef,
+									type: "file",
+									accept: "audio/*",
+									className: "hidden",
+									onChange: (e) => handleAudioFile(e.target.files?.[0])
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => audioInputRef.current?.click(),
+									className: "min-h-[38px] rounded-xl bg-[#6D28D9] px-3.5 font-semibold flex items-center gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Music, { className: "h-4 w-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: audioFile ? "Change Music" : "Add Background Music" })]
+								}),
+								audioFile && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "truncate max-w-[160px] text-white/75",
+										children: audioFile.name
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "range",
+										min: 0,
+										max: 100,
+										value: audioVolume,
+										onChange: (e) => setAudioVolume(Number(e.target.value)),
+										className: "w-24 accent-[#6D28D9]"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => {
+											setAudioFile(null);
+											setAudioUrl(null);
+										},
+										className: "rounded-lg bg-red-500/20 px-2 py-1 text-red-300",
+										children: "Remove"
+									})
+								] })
+							]
+						})]
+					}),
+					activeTab === "text" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-3 text-xs",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex gap-2",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "text",
+									value: newText,
+									onChange: (e) => setNewText(e.target.value),
+									placeholder: "Type text to add on video...",
+									className: "min-h-[40px] flex-1 rounded-xl bg-white/10 border border-white/15 px-3 text-sm text-white placeholder:text-white/40"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "color",
+									value: newTextColor,
+									onChange: (e) => setNewTextColor(e.target.value),
+									className: "h-10 w-10 rounded-lg bg-transparent border border-white/20 cursor-pointer",
+									"aria-label": "Text color"
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => {
+										addTextLayer(newText, false);
+										setNewText("");
+									},
+									className: "min-h-[40px] rounded-xl bg-[#6D28D9] px-4 font-bold",
+									children: "Add"
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center gap-2",
+							children: [[
+								"plain",
+								"box",
+								"shadow"
+							].map((st) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => setNewTextStyle(st),
+								className: `rounded-lg px-3 py-1.5 capitalize font-semibold ${newTextStyle === st ? "bg-[#6D28D9]" : "bg-white/10"}`,
+								children: st
+							}, st)), selectedLayer && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								className: "flex items-center gap-1.5 ml-auto",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "text-white/60",
+									children: "Size"
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "range",
+									min: 20,
+									max: 88,
+									value: selectedLayer.size,
+									onChange: (e) => setLayers((prev) => prev.map((l) => l.id === selectedLayer.id ? {
+										...l,
+										size: Number(e.target.value)
+									} : l)),
+									className: "w-24 accent-[#6D28D9]"
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => {
+									setLayers((prev) => prev.filter((l) => l.id !== selectedLayer.id));
+									setSelectedLayerId(null);
+								},
+								className: "min-h-[34px] rounded-lg bg-red-500/20 px-2.5 text-red-300 flex items-center gap-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Delete" })]
+							})] })]
+						})]
+					}),
+					activeTab === "effects" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "flex gap-2 overflow-x-auto pb-1",
+						children: EFFECT_LABEL.map((ef) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => setEffect(ef.id),
+							className: `shrink-0 min-h-[44px] rounded-xl px-4 text-xs font-semibold border ${effect === ef.id ? "border-[#8B5CF6] bg-[#6D28D9] text-white" : "border-white/15 bg-white/5 text-white/80"}`,
+							children: ef.label
+						}, ef.id))
+					}),
+					activeTab === "overlay" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-3 text-xs",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center gap-2",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									ref: overlayInputRef,
+									type: "file",
+									accept: "image/*",
+									className: "hidden",
+									onChange: (e) => handleOverlayFile(e.target.files?.[0])
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => overlayInputRef.current?.click(),
+									className: "min-h-[38px] rounded-xl bg-[#6D28D9] px-3.5 font-semibold flex items-center gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Image$1, { className: "h-4 w-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: overlayUrl ? "Change Logo / Overlay" : "Add Logo / Image Overlay" })]
+								}),
+								overlayUrl && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setOverlayUrl(null),
+									className: "min-h-[38px] rounded-xl bg-red-500/20 px-3 text-red-300 font-semibold",
+									children: "Remove"
+								})
+							]
+						}), overlayUrl && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center gap-3",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: "flex items-center gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-white/65",
+										children: "Size"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "range",
+										min: 10,
+										max: 55,
+										value: overlayScale,
+										onChange: (e) => setOverlayScale(Number(e.target.value)),
+										className: "w-24 accent-[#6D28D9]"
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+									className: "flex items-center gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-white/65",
+										children: "Opacity"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "range",
+										min: 20,
+										max: 100,
+										value: overlayOpacity,
+										onChange: (e) => setOverlayOpacity(Number(e.target.value)),
+										className: "w-24 accent-[#6D28D9]"
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "flex gap-1",
+									children: [
+										"tl",
+										"tr",
+										"center",
+										"bl",
+										"br"
+									].map((pos) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => setOverlayPos(pos),
+										className: `rounded-lg px-2 py-1 uppercase font-semibold ${overlayPos === pos ? "bg-[#6D28D9]" : "bg-white/10"}`,
+										children: pos
+									}, pos))
+								})
+							]
+						})]
+					}),
+					activeTab === "captions" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-2.5 text-xs",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex gap-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "text",
+								value: captionText,
+								onChange: (e) => setCaptionText(e.target.value),
+								placeholder: "e.g., Order Now on WhatsApp • Rs. 2,999",
+								className: "min-h-[40px] flex-1 rounded-xl bg-white/10 border border-white/15 px-3 text-sm text-white placeholder:text-white/40"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => {
+									addTextLayer(captionText, true);
+									setCaptionText("");
+								},
+								className: "min-h-[40px] rounded-xl bg-[#6D28D9] px-4 font-bold",
+								children: "Add Caption"
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-white/55",
+							children: "Adds a bold lower-third caption bar directly onto your exported video or image."
+						})]
+					}),
+					activeTab === "filters" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "flex gap-2 overflow-x-auto pb-1",
+						children: Object.keys(FILTER_MAP).map((fKey) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => setFilter(fKey),
+							className: `shrink-0 min-h-[44px] rounded-xl px-4 text-xs font-semibold capitalize border ${filter === fKey ? "border-[#8B5CF6] bg-[#6D28D9] text-white" : "border-white/15 bg-white/5 text-white/80"}`,
+							children: fKey
+						}, fKey))
+					}),
+					activeTab === "adjust" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								className: "space-y-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "text-white/70 tabular-nums",
+									children: [
+										"Brightness ",
+										brightness,
+										"%"
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "range",
+									min: 50,
+									max: 160,
+									value: brightness,
+									onChange: (e) => setBrightness(Number(e.target.value)),
+									className: "w-full accent-[#6D28D9]"
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								className: "space-y-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "text-white/70 tabular-nums",
+									children: [
+										"Contrast ",
+										contrast,
+										"%"
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "range",
+									min: 50,
+									max: 170,
+									value: contrast,
+									onChange: (e) => setContrast(Number(e.target.value)),
+									className: "w-full accent-[#6D28D9]"
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								className: "space-y-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "text-white/70 tabular-nums",
+									children: [
+										"Saturation ",
+										saturation,
+										"%"
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "range",
+									min: 0,
+									max: 200,
+									value: saturation,
+									onChange: (e) => setSaturation(Number(e.target.value)),
+									className: "w-full accent-[#6D28D9]"
+								})]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+								className: "space-y-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "text-white/70 tabular-nums",
+									children: [
+										"Blur ",
+										blur,
+										"px"
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "range",
+									min: 0,
+									max: 8,
+									step: .5,
+									value: blur,
+									onChange: (e) => setBlur(Number(e.target.value)),
+									className: "w-full accent-[#6D28D9]"
+								})]
+							})
+						]
+					}),
+					activeTab === "stickers" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "flex flex-wrap gap-2",
+						children: STICKERS.map((st) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => addTextLayer(st, false),
+							className: "min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 px-3 text-xs font-bold",
+							children: st
+						}, st))
+					}),
+					activeTab === "ratio" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "flex gap-2 overflow-x-auto pb-1",
+						children: [
+							{
+								id: "original",
+								label: "Original"
+							},
+							{
+								id: "9:16",
+								label: "9:16 Reels/TikTok"
+							},
+							{
+								id: "1:1",
+								label: "1:1 Square"
+							},
+							{
+								id: "4:5",
+								label: "4:5 IG Feed"
+							},
+							{
+								id: "16:9",
+								label: "16:9 Landscape"
+							}
+						].map((opt) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => setAspectRatio(opt.id),
+							className: `shrink-0 min-h-[42px] rounded-xl px-4 text-xs font-semibold border ${aspectRatio === opt.id ? "border-[#8B5CF6] bg-[#6D28D9] text-white" : "border-white/15 bg-white/5 text-white/80"}`,
+							children: opt.label
+						}, opt.id))
+					}),
+					activeTab === "background" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-wrap items-center gap-2.5 text-xs",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => setFitMode("contain"),
+								className: `min-h-[38px] rounded-xl px-3.5 font-semibold ${fitMode === "contain" ? "bg-[#6D28D9]" : "bg-white/10"}`,
+								children: "Fit Frame"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => setFitMode("cover"),
+								className: `min-h-[38px] rounded-xl px-3.5 font-semibold ${fitMode === "cover" ? "bg-[#6D28D9]" : "bg-white/10"}`,
+								children: "Fill / Crop"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => setBgMode("blur"),
+								className: `min-h-[38px] rounded-xl px-3.5 font-semibold ${bgMode === "blur" ? "bg-[#6D28D9]" : "bg-white/10"}`,
+								children: "Blur BG"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => setBgMode("color"),
+								className: `min-h-[38px] rounded-xl px-3.5 font-semibold ${bgMode === "color" ? "bg-[#6D28D9]" : "bg-white/10"}`,
+								children: "Solid Color"
+							}),
+							bgMode === "color" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-1.5",
+								children: [[
+									"#111115",
+									"#FFFFFF",
+									"#6D28D9",
+									"#1877F2",
+									"#E11D48",
+									"#10B981"
+								].map((c) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: () => setBgColor(c),
+									className: `h-7 w-7 rounded-full border-2 ${bgColor === c ? "border-white scale-110" : "border-white/25"}`,
+									style: { backgroundColor: c },
+									"aria-label": `Background color ${c}`
+								}, c)), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+									type: "color",
+									value: bgColor,
+									onChange: (e) => setBgColor(e.target.value),
+									className: "h-7 w-7 rounded cursor-pointer bg-transparent",
+									"aria-label": "Custom background color"
+								})]
+							})
+						]
+					})
+				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("nav", {
+				"aria-label": "Editor tools",
+				className: "shrink-0 bg-[#121216] border-t border-white/10 px-2 py-2 flex items-center gap-1 overflow-x-auto pb-safe",
+				children: TOOL_TABS.map((tool) => {
+					const Icon = tool.icon;
+					const active = activeTab === tool.id;
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => setActiveTab(tool.id),
+						className: `shrink-0 min-w-[66px] rounded-xl px-2 py-1.5 flex flex-col items-center gap-1 transition-colors ${active ? "text-white bg-white/10" : "text-white/60 hover:text-white"}`,
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
+							className: "h-5 w-5",
+							style: active ? { color: "#A78BFA" } : void 0
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-[10px] font-medium whitespace-nowrap",
+							children: tool.label
+						})]
+					}, tool.id);
+				})
+			})
+		]
+	});
+}
 // src/components/VideoLibraryView.tsx
-function VideoLibraryView({ branding, videos, onAddVideo, onRenameVideo, onDeleteVideo, onSelectForPost, getAuthHeader }) {
+function VideoLibraryView({ branding, videos, driveToken, onConnectDrive, onDriveAuthExpired, onAddVideo, onUpdateVideo, onRenameVideo, onDeleteVideo, onSelectForPost, getAuthHeader }) {
 	const fileInputRef = import_react.useRef(null);
 	const [uploading, setUploading] = import_react.useState(false);
+	const [uploadStatus, setUploadStatus] = import_react.useState(null);
 	const [uploadError, setUploadError] = import_react.useState(null);
 	const [previewVideo, setPreviewVideo] = import_react.useState(null);
 	const [editingId, setEditingId] = import_react.useState(null);
@@ -51590,50 +54129,264 @@ function VideoLibraryView({ branding, videos, onAddVideo, onRenameVideo, onDelet
 	const [vcTitle, setVcTitle] = import_react.useState("");
 	const [importingVc, setImportingVc] = import_react.useState(false);
 	const [vcMessage, setVcMessage] = import_react.useState(null);
-	const handleFilesSelected = async (files) => {
+	const [syncingDrive, setSyncingDrive] = import_react.useState(false);
+	const [editorState, setEditorState] = import_react.useState(null);
+	const [deleteConfirmAsset, setDeleteConfirmAsset] = import_react.useState(null);
+	const [overwriteConfirmState, setOverwriteConfirmState] = import_react.useState(null);
+	const handleFilesSelected = (files) => {
 		if (!files || files.length === 0) return;
 		setUploadError(null);
+		const [first, ...rest] = Array.from(files);
+		setEditorState({
+			file: first,
+			remainingQueue: rest
+		});
+		if (fileInputRef.current) fileInputRef.current.value = "";
+	};
+	const uploadSingleMediaFile = async (file) => {
+		setUploadError(null);
 		setUploading(true);
+		const isImage = file.type.startsWith("image/");
 		try {
-			const authHeaders = await getAuthHeader();
-			for (const file of Array.from(files)) {
-				const meta = await extractVideoMetadata(file);
+			setUploadStatus(`Processing ${isImage ? "image" : "video"}...`);
+			const meta = await extractMediaMetadata(file);
+			const baseTitle = file.name.replace(/\.[^.]+$/, "").slice(0, 120) || (isImage ? "Product Image" : "Product Video");
+			let driveFileId = "";
+			let driveWebViewLink = "";
+			if (driveToken) try {
+				setUploadStatus("Saving to your Google Drive...");
+				const driveRes = await uploadMediaToDrive(driveToken, file, baseTitle);
+				driveFileId = driveRes.id;
+				driveWebViewLink = driveRes.webViewLink;
+			} catch (err) {
+				if (err instanceof Error && err.message === "DRIVE_AUTH_EXPIRED") {
+					onDriveAuthExpired();
+					setUploadError("Google Drive session expired. Tap \"Connect Google Drive\" to save future uploads to Drive.");
+				} else setUploadError(err instanceof Error ? `Google Drive upload warning: ${err.message}` : "Could not save to Google Drive right now.");
+			}
+			let serverVideoId = "";
+			let streamUrl = "";
+			if (!isStandaloneWithoutBackend()) {
+				setUploadStatus("Preparing media for social publishing...");
+				const authHeaders = await getAuthHeader();
 				const formData = new FormData();
 				formData.append("video", file);
-				const resp = await fetch("/api/videos/upload", {
+				const resp = await fetch(apiUrl("/api/videos/upload"), {
 					method: "POST",
 					headers: authHeaders,
 					body: formData
 				});
-				const data = await resp.json().catch(() => ({}));
-				if (!resp.ok || !data.serverVideoId) throw new Error(data.error || `Failed to upload ${file.name}`);
-				const baseTitle = file.name.replace(/\.[^.]+$/, "").slice(0, 120) || "Product Video";
-				await onAddVideo({
-					id: `vid_${data.serverVideoId.replace(/[^a-zA-Z0-9_-]/g, "")}`,
-					title: baseTitle,
-					filename: file.name.slice(0, 200),
-					mimeType: file.type || "video/mp4",
-					fileSizeBytes: file.size,
-					durationSec: meta.durationSec,
-					width: meta.width,
-					height: meta.height,
-					aspectRatio: meta.aspectRatio,
-					thumbnailUrl: meta.thumbnailUrl,
-					serverVideoId: data.serverVideoId,
-					streamUrl: data.streamUrl || `/api/videos/${data.serverVideoId}/stream`,
-					source: "upload",
-					fbValid: meta.fbValid,
-					igValid: meta.igValid,
-					ttValid: meta.ttValid,
-					validationNote: meta.validationNote,
-					createdAt: (/* @__PURE__ */ new Date()).toISOString()
-				});
+				const ct = resp.headers.get("content-type") || "";
+				if (resp.ok && ct.includes("application/json")) {
+					const data = await resp.json();
+					if (data.serverVideoId) {
+						serverVideoId = data.serverVideoId;
+						streamUrl = data.streamUrl ? apiUrl(data.streamUrl) : apiUrl(`/api/videos/${data.serverVideoId}/stream`);
+					}
+				} else if (!driveFileId) throw new Error(`Upload failed (HTTP ${resp.status}). Connect Google Drive or set Backend Server URL in Settings.`);
 			}
+			if (!serverVideoId && !driveFileId) throw new Error("Connect Google Drive or configure your Backend Server URL in Settings to save uploads.");
+			const asset = {
+				id: `vid_${(serverVideoId || driveFileId || String(Date.now())).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 60)}`,
+				title: baseTitle,
+				filename: file.name.slice(0, 200),
+				mimeType: file.type || (isImage ? "image/jpeg" : "video/mp4"),
+				fileSizeBytes: file.size,
+				durationSec: meta.durationSec,
+				width: meta.width,
+				height: meta.height,
+				aspectRatio: meta.aspectRatio,
+				thumbnailUrl: meta.thumbnailUrl,
+				serverVideoId,
+				streamUrl,
+				source: "upload",
+				fbValid: meta.fbValid,
+				igValid: meta.igValid,
+				ttValid: meta.ttValid,
+				validationNote: driveFileId ? `${meta.validationNote} Saved to Google Drive.` : meta.validationNote,
+				mediaType: isImage ? "image" : "video",
+				driveFileId,
+				driveWebViewLink,
+				createdAt: (/* @__PURE__ */ new Date()).toISOString()
+			};
+			await onAddVideo(asset);
+			setVcMessage(driveFileId ? `"${asset.title}" saved to your Google Drive & Library!` : `"${asset.title}" added to your Library!`);
 		} catch (err) {
-			setUploadError(err instanceof Error ? err.message : "Video upload failed.");
+			setUploadError(err instanceof Error ? err.message : "Upload failed.");
 		} finally {
 			setUploading(false);
-			if (fileInputRef.current) fileInputRef.current.value = "";
+			setUploadStatus(null);
+		}
+	};
+	const handleEditorComplete = async (finalFile) => {
+		const state = editorState;
+		setEditorState(null);
+		if (!state) return;
+		if (state.existingAsset) {
+			setOverwriteConfirmState({
+				asset: state.existingAsset,
+				editedFile: finalFile
+			});
+			return;
+		}
+		await uploadSingleMediaFile(finalFile);
+		if (state.remainingQueue && state.remainingQueue.length > 0) {
+			const [next, ...rest] = state.remainingQueue;
+			setEditorState({
+				file: next,
+				remainingQueue: rest
+			});
+		}
+	};
+	const handleConfirmOverwrite = async () => {
+		if (!overwriteConfirmState) return;
+		const { asset, editedFile } = overwriteConfirmState;
+		setOverwriteConfirmState(null);
+		setUploading(true);
+		setUploadError(null);
+		setUploadStatus("Saving edited media...");
+		try {
+			const meta = await extractMediaMetadata(editedFile);
+			let nextDriveFileId = asset.driveFileId || "";
+			let nextDriveLink = asset.driveWebViewLink || "";
+			if (asset.driveFileId && driveToken) try {
+				const updated = await updateDriveFileContent(driveToken, asset.driveFileId, editedFile, asset.title);
+				nextDriveFileId = updated.id;
+				nextDriveLink = updated.webViewLink || nextDriveLink;
+			} catch (err) {
+				if (err instanceof Error && err.message === "DRIVE_AUTH_EXPIRED") {
+					onDriveAuthExpired();
+					throw new Error("Google Drive session expired. Please reconnect Google Drive and try again.");
+				}
+				throw err;
+			}
+			else if (!asset.driveFileId && driveToken) try {
+				const created = await uploadMediaToDrive(driveToken, editedFile, asset.title);
+				nextDriveFileId = created.id;
+				nextDriveLink = created.webViewLink;
+			} catch {}
+			let nextServerId = asset.serverVideoId;
+			let nextStreamUrl = asset.streamUrl;
+			if (!isStandaloneWithoutBackend()) {
+				const authHeaders = await getAuthHeader();
+				const formData = new FormData();
+				formData.append("video", editedFile);
+				const resp = await fetch(apiUrl("/api/videos/upload"), {
+					method: "POST",
+					headers: authHeaders,
+					body: formData
+				});
+				if (resp.ok) {
+					const data = await resp.json();
+					if (data.serverVideoId) {
+						nextServerId = data.serverVideoId;
+						nextStreamUrl = data.streamUrl ? apiUrl(data.streamUrl) : apiUrl(`/api/videos/${data.serverVideoId}/stream`);
+					}
+				}
+			}
+			await onUpdateVideo({
+				...asset,
+				filename: editedFile.name.slice(0, 200),
+				mimeType: editedFile.type || asset.mimeType,
+				fileSizeBytes: editedFile.size,
+				durationSec: meta.durationSec || asset.durationSec,
+				width: meta.width || asset.width,
+				height: meta.height || asset.height,
+				aspectRatio: meta.aspectRatio || asset.aspectRatio,
+				thumbnailUrl: meta.thumbnailUrl || asset.thumbnailUrl,
+				serverVideoId: nextServerId,
+				streamUrl: nextStreamUrl,
+				driveFileId: nextDriveFileId,
+				driveWebViewLink: nextDriveLink,
+				validationNote: nextDriveFileId ? `Edited & updated in Google Drive.` : meta.validationNote
+			});
+			setVcMessage(`"${asset.title}" updated successfully!`);
+		} catch (err) {
+			setUploadError(err instanceof Error ? err.message : "Could not update edited file.");
+		} finally {
+			setUploading(false);
+			setUploadStatus(null);
+		}
+	};
+	const handleOpenEditExisting = async (asset) => {
+		setUploadError(null);
+		setUploadStatus("Loading media into editor...");
+		try {
+			let blob = null;
+			if (asset.streamUrl) {
+				const r = await fetch(asset.streamUrl);
+				if (r.ok) blob = await r.blob();
+			}
+			if (!blob && asset.driveFileId && driveToken) blob = await downloadDriveFileBlob(driveToken, asset.driveFileId);
+			if (!blob) {
+				if (asset.driveFileId && !driveToken) {
+					setUploadError("Please tap \"Connect Google Drive\" first to load this file for editing.");
+					return;
+				}
+				throw new Error("Could not load original file bytes for editing.");
+			}
+			const f = new File([blob], asset.filename || `${asset.title}.mp4`, { type: blob.type || asset.mimeType || "video/mp4" });
+			setEditorState({
+				file: f,
+				existingAsset: asset
+			});
+		} catch (err) {
+			if (err instanceof Error && err.message === "DRIVE_AUTH_EXPIRED") {
+				onDriveAuthExpired();
+				setUploadError("Google Drive session expired. Reconnect Google Drive and try again.");
+			} else setUploadError(err instanceof Error ? err.message : "Could not open editor.");
+		} finally {
+			setUploadStatus(null);
+		}
+	};
+	const handleSyncFromDrive = async () => {
+		let token = driveToken;
+		if (!token) {
+			token = await onConnectDrive();
+			if (!token) return;
+		}
+		setSyncingDrive(true);
+		setUploadError(null);
+		try {
+			const files = await listAppDriveFiles(token);
+			const existingDriveIds = new Set(videos.map((v) => v.driveFileId).filter(Boolean));
+			let addedCount = 0;
+			for (const f of files) {
+				if (existingDriveIds.has(f.id)) continue;
+				const isImg = f.mimeType.startsWith("image/");
+				await onAddVideo({
+					id: `vid_${f.id.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 60)}`,
+					title: f.name.replace(/\.[^.]+$/, "").slice(0, 120) || "Drive Media",
+					filename: f.name.slice(0, 200),
+					mimeType: f.mimeType,
+					fileSizeBytes: f.size,
+					durationSec: 0,
+					width: 0,
+					height: 0,
+					aspectRatio: "Unknown",
+					thumbnailUrl: f.thumbnailLink || "",
+					serverVideoId: "",
+					streamUrl: "",
+					source: "upload",
+					fbValid: true,
+					igValid: true,
+					ttValid: true,
+					validationNote: "Synced from your Google Drive.",
+					mediaType: isImg ? "image" : "video",
+					driveFileId: f.id,
+					driveWebViewLink: f.webViewLink,
+					createdAt: f.createdTime
+				});
+				addedCount += 1;
+			}
+			setVcMessage(addedCount > 0 ? `Synced ${addedCount} new file(s) from Google Drive.` : `Google Drive is up to date (${files.length} file(s) found).`);
+		} catch (err) {
+			if (err instanceof Error && err.message === "DRIVE_AUTH_EXPIRED") {
+				onDriveAuthExpired();
+				setUploadError("Google Drive session expired. Please reconnect Google Drive.");
+			} else setUploadError(err instanceof Error ? err.message : "Google Drive sync failed.");
+		} finally {
+			setSyncingDrive(false);
 		}
 	};
 	const handleVideoCraftImport = async (e) => {
@@ -51647,7 +54400,7 @@ function VideoLibraryView({ branding, videos, onAddVideo, onRenameVideo, onDelet
 		setImportingVc(true);
 		try {
 			const authHeaders = await getAuthHeader();
-			const resp = await fetch("/api/integrations/videocraft/import", {
+			const resp = await fetch(apiUrl("/api/integrations/videocraft/import"), {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -51672,12 +54425,13 @@ function VideoLibraryView({ branding, videos, onAddVideo, onRenameVideo, onDelet
 				aspectRatio: "9:16",
 				thumbnailUrl: "",
 				serverVideoId: data.serverVideoId,
-				streamUrl: data.streamUrl || `/api/videos/${data.serverVideoId}/stream`,
+				streamUrl: data.streamUrl ? apiUrl(data.streamUrl) : apiUrl(`/api/videos/${data.serverVideoId}/stream`),
 				source: "videocraft",
 				fbValid: true,
 				igValid: true,
 				ttValid: true,
 				validationNote: "Imported from VideoCraft AI. Preview before publishing.",
+				mediaType: "video",
 				createdAt: (/* @__PURE__ */ new Date()).toISOString()
 			});
 			setVcUrl("");
@@ -51697,18 +54451,18 @@ function VideoLibraryView({ branding, videos, onAddVideo, onRenameVideo, onDelet
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
 						className: "font-display text-2xl font-bold text-[#17152B]",
-						children: "Video Library"
+						children: "Media & Drive Library"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "mt-1 text-sm text-[#17152B]/70",
-						children: "Upload product videos, check Facebook, Instagram & TikTok compatibility, and reuse clips anytime."
+						children: "Upload & edit videos or images, auto-save to your Google Drive, and rename, edit, or delete anytime."
 					})] }),
 					/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						ref: fileInputRef,
 						type: "file",
-						accept: "video/mp4,video/quicktime,video/webm,video/x-m4v,video/3gpp,video/*",
+						accept: "video/*,image/jpeg,image/png,image/webp",
 						multiple: true,
 						className: "hidden",
-						onChange: (e) => void handleFilesSelected(e.target.files)
+						onChange: (e) => handleFilesSelected(e.target.files)
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex flex-wrap gap-2",
@@ -51718,16 +54472,51 @@ function VideoLibraryView({ branding, videos, onAddVideo, onRenameVideo, onDelet
 							onClick: () => fileInputRef.current?.click(),
 							style: { backgroundColor: branding.primaryColor },
 							className: "min-h-[46px] rounded-2xl px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-60 flex items-center gap-2 whitespace-nowrap",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "h-4 w-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: uploading ? "Uploading..." : "Upload Video" })]
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, { className: "h-4 w-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: uploading ? "Saving..." : "Upload & Edit" })]
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							disabled: uploading,
 							onClick: () => fileInputRef.current?.click(),
 							className: "min-h-[46px] rounded-2xl bg-[#F5F3FF] px-4 py-2.5 text-sm font-semibold text-[#17152B] hover:bg-[#EDE9FE] flex items-center gap-2 whitespace-nowrap",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Smartphone, { className: "h-4 w-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Phone Gallery" })]
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Smartphone, { className: "h-4 w-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Gallery" })]
 						})]
 					})
 				]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: `rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${driveToken ? "border-emerald-200 bg-emerald-50/70" : "border-indigo-200 bg-[#F5F3FF]"}`,
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-start gap-3",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Cloud, {
+						className: `h-5 w-5 shrink-0 mt-0.5 ${driveToken ? "text-emerald-700" : ""}`,
+						style: !driveToken ? { color: branding.primaryColor } : void 0
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-sm font-bold text-[#17152B]",
+						children: driveToken ? "Google Drive Connected" : "Connect Google Drive for Auto-Backup"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "text-xs text-[#17152B]/70",
+						children: driveToken ? "All uploaded videos & images are automatically saved in your \"SocialPost Pro Media\" Drive folder." : "Sign in with Google to save, sync, rename, edit, and delete uploaded media in your own Gmail Google Drive."
+					})] })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "flex flex-wrap gap-2 shrink-0",
+					children: driveToken ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						disabled: syncingDrive,
+						onClick: () => void handleSyncFromDrive(),
+						className: "min-h-[40px] rounded-xl border border-emerald-300 bg-white px-4 text-xs font-semibold text-emerald-800 hover:bg-emerald-50 flex items-center gap-1.5",
+						children: [syncingDrive ? /* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Cloud, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: syncingDrive ? "Syncing..." : "Sync Drive" })]
+					}) : /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						type: "button",
+						onClick: () => void onConnectDrive(),
+						style: { backgroundColor: branding.primaryColor },
+						className: "min-h-[40px] rounded-xl px-4 text-xs font-semibold text-white hover:opacity-95",
+						children: "Connect Google Drive"
+					})
+				})]
+			}),
+			uploadStatus && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+				className: "rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm text-indigo-800 flex items-center gap-2",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "h-4 w-4 animate-spin shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: uploadStatus })]
 			}),
 			uploadError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 				role: "alert",
@@ -51754,11 +54543,11 @@ function VideoLibraryView({ branding, videos, onAddVideo, onRenameVideo, onDelet
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "text-sm font-bold text-[#17152B]",
-						children: "Tap to browse files or drag multiple MP4 / MOV product videos here"
+						children: "Tap to pick Videos or Images (opens CapCut-style Editor with Skip option)"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "text-xs text-[#17152B]/65",
-						children: "Automatic validation for duration, resolution, aspect ratio, and file size (up to 500 MB)"
+						children: "MP4, MOV, WebM, JPG, PNG, WebP · Auto-saved to Google Drive & ready for FB, IG & TikTok"
 					})
 				]
 			}),
@@ -51772,123 +54561,146 @@ function VideoLibraryView({ branding, videos, onAddVideo, onRenameVideo, onDelet
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "mt-1 text-xs text-[#17152B]/65",
-						children: "Upload a video from your device or import directly from VideoCraft AI below."
+						children: "Upload a video or image above, edit it or skip editing, and it will be saved right here and in your Google Drive."
 					})
 				]
 			}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4",
-				children: videos.map((video) => /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-					className: "rounded-3xl border border-slate-200 bg-white overflow-hidden flex flex-col",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: () => setPreviewVideo(video),
-						className: "relative aspect-[4/3] w-full bg-[#17152B] overflow-hidden group",
-						children: [
-							video.thumbnailUrl ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-								src: video.thumbnailUrl,
-								alt: video.title,
-								referrerPolicy: "no-referrer",
-								className: "h-full w-full object-cover opacity-95 transition-transform group-hover:scale-105"
-							}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "flex h-full w-full items-center justify-center bg-[#F5F3FF]",
-								children: /* @__PURE__ */ import_jsx_runtime.jsx(Film, {
-									className: "h-10 w-10",
-									style: { color: branding.primaryColor }
-								})
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent flex items-center justify-center",
-								children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-[#17152B] shadow",
-									children: /* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "h-5 w-5 ml-0.5" })
-								})
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "absolute bottom-2.5 right-2.5 rounded-lg bg-black/75 px-2 py-0.5 text-xs font-semibold text-white tabular-nums",
-								children: formatDuration(video.durationSec)
-							})
-						]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "p-4 flex flex-col flex-1 gap-2",
-						children: [
-							editingId === video.id ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									type: "text",
-									value: editingTitle,
-									onChange: (e) => setEditingTitle(e.target.value),
-									maxLength: 120,
-									className: "min-h-[40px] flex-1 rounded-xl border border-slate-300 px-3 text-sm"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => {
-										if (editingTitle.trim()) onRenameVideo(video.id, editingTitle.trim());
-										setEditingId(null);
-									},
-									style: { backgroundColor: branding.primaryColor },
-									className: "min-h-[40px] rounded-xl px-3 text-xs font-semibold text-white",
-									children: "Save"
-								})]
-							}) : /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-								className: "truncate text-sm font-bold text-[#17152B]",
-								children: video.title
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-xs text-[#17152B]/65 tabular-nums",
-								children: [
-									video.width > 0 ? `${video.width}×${video.height}` : "Unknown res",
-									" ·",
-									" ",
-									video.aspectRatio,
-									" · ",
-									formatBytes(video.fileSizeBytes)
-								]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-1.5 text-xs",
-								children: [video.fbValid && video.igValid && video.ttValid !== false ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "inline-flex items-center gap-1 text-emerald-700 font-medium",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-3.5 w-3.5" }), "FB, IG & TT Ready"]
-								}) : /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "inline-flex items-center gap-1 text-amber-700 font-medium",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "h-3.5 w-3.5" }), video.fbValid ? "FB Ready · Check IG/TT" : "Check Video Specs"]
-								}), video.source === "videocraft" && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "text-[#17152B]/55",
-									children: "· VideoCraft AI"
-								})]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "mt-auto pt-2 flex items-center gap-2",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-										type: "button",
-										onClick: () => onSelectForPost(video),
-										style: { backgroundColor: branding.primaryColor },
-										className: "min-h-[42px] flex-1 rounded-xl px-3 py-2 text-xs font-semibold text-white hover:opacity-95 flex items-center justify-center gap-1.5",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Send, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Use for Post" })]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										"aria-label": "Rename video",
-										onClick: () => {
-											setEditingId(video.id);
-											setEditingTitle(video.title);
-										},
-										className: "min-h-[42px] min-w-[42px] rounded-xl bg-[#F5F3FF] flex items-center justify-center text-[#17152B]/80 hover:bg-[#EDE9FE]",
-										children: /* @__PURE__ */ import_jsx_runtime.jsx(Pencil, { className: "h-4 w-4" })
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-										type: "button",
-										"aria-label": "Delete video",
-										onClick: () => void onDeleteVideo(video),
-										className: "min-h-[42px] min-w-[42px] rounded-xl bg-[#F5F3FF] flex items-center justify-center text-red-600 hover:bg-red-50",
-										children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-4 w-4" })
+				children: videos.map((video) => {
+					const isImg = video.mediaType === "image" || video.mimeType.startsWith("image/");
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+						className: "rounded-3xl border border-slate-200 bg-white overflow-hidden flex flex-col",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => setPreviewVideo(video),
+							className: "relative aspect-[4/3] w-full bg-[#17152B] overflow-hidden group",
+							children: [
+								video.thumbnailUrl ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+									src: video.thumbnailUrl,
+									alt: video.title,
+									referrerPolicy: "no-referrer",
+									className: "h-full w-full object-cover opacity-95 transition-transform group-hover:scale-105"
+								}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "flex h-full w-full items-center justify-center bg-[#F5F3FF]",
+									children: isImg ? /* @__PURE__ */ import_jsx_runtime.jsx(Image$1, {
+										className: "h-10 w-10",
+										style: { color: branding.primaryColor }
+									}) : /* @__PURE__ */ import_jsx_runtime.jsx(Film, {
+										className: "h-10 w-10",
+										style: { color: branding.primaryColor }
 									})
-								]
-							})
-						]
-					})]
-				}, video.id))
+								}),
+								!isImg && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent flex items-center justify-center",
+									children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-[#17152B] shadow",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "h-5 w-5 ml-0.5" })
+									})
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: "absolute bottom-2.5 right-2.5 rounded-lg bg-black/75 px-2 py-0.5 text-xs font-semibold text-white tabular-nums",
+									children: isImg ? "Image" : formatDuration(video.durationSec)
+								})
+							]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "p-4 flex flex-col flex-1 gap-2",
+							children: [
+								editingId === video.id ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										type: "text",
+										value: editingTitle,
+										onChange: (e) => setEditingTitle(e.target.value),
+										maxLength: 120,
+										className: "min-h-[40px] flex-1 rounded-xl border border-slate-300 px-3 text-sm"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => {
+											if (editingTitle.trim()) onRenameVideo(video.id, editingTitle.trim());
+											setEditingId(null);
+										},
+										style: { backgroundColor: branding.primaryColor },
+										className: "min-h-[40px] rounded-xl px-3 text-xs font-semibold text-white",
+										children: "Save"
+									})]
+								}) : /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+									className: "truncate text-sm font-bold text-[#17152B]",
+									children: video.title
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+									className: "text-xs text-[#17152B]/65 tabular-nums",
+									children: [
+										video.width > 0 ? `${video.width}×${video.height}` : isImg ? "Image" : "Video",
+										" ·",
+										" ",
+										video.aspectRatio,
+										" · ",
+										formatBytes(video.fileSizeBytes)
+									]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-wrap items-center gap-2 text-xs",
+									children: [video.fbValid && video.igValid && video.ttValid !== false ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "inline-flex items-center gap-1 text-emerald-700 font-medium",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-3.5 w-3.5" }), "Ready"]
+									}) : /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "inline-flex items-center gap-1 text-amber-700 font-medium",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "h-3.5 w-3.5" }), "Check Specs"]
+									}), video.driveFileId && /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+										href: video.driveWebViewLink || `https://drive.google.com/file/d/${video.driveFileId}/view`,
+										target: "_blank",
+										rel: "noreferrer",
+										className: "inline-flex items-center gap-1 text-[#4F46E5] font-semibold hover:underline",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx(Cloud, { className: "h-3.5 w-3.5" }),
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Drive" }),
+											/* @__PURE__ */ import_jsx_runtime.jsx(ExternalLink, { className: "h-3 w-3" })
+										]
+									})]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "mt-auto pt-2 flex items-center gap-1.5",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+											type: "button",
+											onClick: () => onSelectForPost(video),
+											style: { backgroundColor: branding.primaryColor },
+											className: "min-h-[40px] flex-1 rounded-xl px-2.5 py-2 text-xs font-semibold text-white hover:opacity-95 flex items-center justify-center gap-1",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Send, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Share" })]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											"aria-label": "Edit media",
+											title: "Edit in studio",
+											onClick: () => void handleOpenEditExisting(video),
+											className: "min-h-[40px] min-w-[38px] rounded-xl bg-[#F5F3FF] flex items-center justify-center text-[#17152B]/80 hover:bg-[#EDE9FE]",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(Scissors, { className: "h-4 w-4" })
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											"aria-label": "Rename media",
+											title: "Rename",
+											onClick: () => {
+												setEditingId(video.id);
+												setEditingTitle(video.title);
+											},
+											className: "min-h-[40px] min-w-[38px] rounded-xl bg-[#F5F3FF] flex items-center justify-center text-[#17152B]/80 hover:bg-[#EDE9FE]",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(Pencil, { className: "h-4 w-4" })
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											"aria-label": "Delete media",
+											title: "Delete",
+											onClick: () => setDeleteConfirmAsset(video),
+											className: "min-h-[40px] min-w-[38px] rounded-xl bg-[#F5F3FF] flex items-center justify-center text-red-600 hover:bg-red-50",
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-4 w-4" })
+										})
+									]
+								})
+							]
+						})]
+					}, video.id);
+				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 				className: "rounded-3xl border border-slate-200 bg-[#F5F3FF]/60 p-5 sm:p-6 space-y-4",
@@ -51901,17 +54713,9 @@ function VideoLibraryView({ branding, videos, onAddVideo, onRenameVideo, onDelet
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 						className: "font-display text-base font-bold text-[#17152B]",
 						children: "VideoCraft AI Product Video Maker Integration"
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "mt-0.5 text-xs sm:text-sm text-[#17152B]/70",
-						children: [
-							"Import finished product videos from VideoCraft AI via HTTPS export URL or connect its webhook to",
-							" ",
-							/* @__PURE__ */ import_jsx_runtime.jsx("code", {
-								className: "rounded bg-white px-1.5 py-0.5 text-xs",
-								children: "POST /api/integrations/videocraft/import"
-							}),
-							"."
-						]
+						children: "Import finished product videos from VideoCraft AI via HTTPS export URL."
 					})] })]
 				}), /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 					onSubmit: (e) => void handleVideoCraftImport(e),
@@ -51961,7 +54765,11 @@ function VideoLibraryView({ branding, videos, onAddVideo, onRenameVideo, onDelet
 								children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "h-5 w-5" })
 							})]
 						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("video", {
+						previewVideo.mediaType === "image" || previewVideo.mimeType.startsWith("image/") ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+							src: previewVideo.streamUrl || previewVideo.thumbnailUrl,
+							alt: previewVideo.title,
+							className: "w-full max-h-[60vh] rounded-2xl object-contain bg-black"
+						}) : /* @__PURE__ */ import_jsx_runtime.jsx("video", {
 							src: previewVideo.streamUrl,
 							controls: true,
 							playsInline: true,
@@ -51979,10 +54787,111 @@ function VideoLibraryView({ branding, videos, onAddVideo, onRenameVideo, onDelet
 							},
 							style: { backgroundColor: branding.primaryColor },
 							className: "min-h-[48px] w-full rounded-2xl text-sm font-semibold text-white",
-							children: "Publish This Video"
+							children: "Publish This Media"
 						})
 					]
 				})
+			}),
+			deleteConfirmAsset && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4",
+				onClick: () => setDeleteConfirmAsset(null),
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					role: "dialog",
+					"aria-modal": "true",
+					className: "w-full max-w-md rounded-3xl bg-white p-6 space-y-4 shadow-xl",
+					onClick: (e) => e.stopPropagation(),
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
+							className: "font-display text-lg font-bold text-[#17152B]",
+							children: [
+								"Delete “",
+								deleteConfirmAsset.title,
+								"”?"
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-sm text-[#17152B]/75",
+							children: deleteConfirmAsset.driveFileId ? "This will permanently delete the file from your app library and your Google Drive folder." : "This will permanently remove the file from your app library."
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex gap-3 pt-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => setDeleteConfirmAsset(null),
+								className: "min-h-[44px] flex-1 rounded-xl bg-[#F5F3FF] text-sm font-semibold text-[#17152B]",
+								children: "Cancel"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => {
+									const target = deleteConfirmAsset;
+									setDeleteConfirmAsset(null);
+									onDeleteVideo(target);
+								},
+								className: "min-h-[44px] flex-1 rounded-xl bg-red-600 text-sm font-semibold text-white hover:bg-red-700",
+								children: "Delete"
+							})]
+						})
+					]
+				})
+			}),
+			overwriteConfirmState && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4",
+				onClick: () => setOverwriteConfirmState(null),
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					role: "dialog",
+					"aria-modal": "true",
+					className: "w-full max-w-md rounded-3xl bg-white p-6 space-y-4 shadow-xl",
+					onClick: (e) => e.stopPropagation(),
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
+							className: "font-display text-lg font-bold text-[#17152B]",
+							children: [
+								"Replace “",
+								overwriteConfirmState.asset.title,
+								"”?"
+							]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-sm text-[#17152B]/75",
+							children: overwriteConfirmState.asset.driveFileId ? "Saving your edits will overwrite the existing file in your Google Drive and app library." : "Saving your edits will replace the media file in your app library."
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex gap-3 pt-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => setOverwriteConfirmState(null),
+								className: "min-h-[44px] flex-1 rounded-xl bg-[#F5F3FF] text-sm font-semibold text-[#17152B]",
+								children: "Cancel"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: () => void handleConfirmOverwrite(),
+								style: { backgroundColor: branding.primaryColor },
+								className: "min-h-[44px] flex-1 rounded-xl text-sm font-semibold text-white",
+								children: "Save Changes"
+							})]
+						})
+					]
+				})
+			}),
+			editorState && /* @__PURE__ */ import_jsx_runtime.jsx(MediaEditorModal, {
+				file: editorState.file,
+				primaryColor: branding.primaryColor,
+				title: editorState.existingAsset ? `Edit: ${editorState.existingAsset.title}` : void 0,
+				onCancel: () => setEditorState(null),
+				onSkip: (origFile) => {
+					const state = editorState;
+					setEditorState(null);
+					if (!state.existingAsset) uploadSingleMediaFile(origFile).then(() => {
+						if (state.remainingQueue && state.remainingQueue.length > 0) {
+							const [next, ...rest] = state.remainingQueue;
+							setEditorState({
+								file: next,
+								remainingQueue: rest
+							});
+						}
+					});
+				},
+				onComplete: (finalFile) => void handleEditorComplete(finalFile)
 			})
 		]
 	});
@@ -51998,7 +54907,7 @@ var COMMON_TIMEZONES = [
 	"Asia/Riyadh",
 	"Asia/Kolkata"
 ];
-function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, initialVideo, initialDraft, onAddVideo, onSavePost, onNavigate, getAuthHeader }) {
+function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, initialVideo, initialDraft, driveToken, onDriveAuthExpired, onAddVideo, onSavePost, onNavigate, getAuthHeader }) {
 	const fileInputRef = import_react.useRef(null);
 	const detectedTz = import_react.useMemo(() => {
 		try {
@@ -52011,6 +54920,8 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 	const [selectedVideo, setSelectedVideo] = import_react.useState(initialVideo || (initialDraft?.videoId ? videos.find((v) => v.id === initialDraft.videoId) || null : null));
 	const [showLibraryPicker, setShowLibraryPicker] = import_react.useState(false);
 	const [uploadingVideo, setUploadingVideo] = import_react.useState(false);
+	const [editorFile, setEditorFile] = import_react.useState(null);
+	const [lastLocalFile, setLastLocalFile] = import_react.useState(null);
 	const [productName, setProductName] = import_react.useState(initialDraft?.productName || "");
 	const [captionCommon, setCaptionCommon] = import_react.useState(initialDraft?.captionCommon || settings.defaultCaption || "");
 	const [productDescription, setProductDescription] = import_react.useState(initialDraft?.productDescription || "");
@@ -52057,7 +54968,7 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 		}
 		const timer = window.setInterval(async () => {
 			try {
-				const resp = await fetch(`/api/jobs/${encodeURIComponent(activeJob.id)}`, { credentials: "include" });
+				const resp = await fetch(apiUrl(`/api/jobs/${encodeURIComponent(activeJob.id)}`), { credentials: "include" });
 				if (!resp.ok) return;
 				const data = await resp.json();
 				setActiveJob(data.job);
@@ -52074,36 +54985,72 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 		activeJob?.id,
 		activeJob?.status
 	]);
+	const handlePickRawFile = (file) => {
+		if (!file) return;
+		setError(null);
+		setEditorFile(file);
+		if (fileInputRef.current) fileInputRef.current.value = "";
+	};
 	const handleVideoFileSelect = async (file) => {
 		if (!file) return;
 		setError(null);
+		setToast(null);
 		setUploadingVideo(true);
+		setLastLocalFile(file);
 		try {
-			const meta = await extractVideoMetadata(file);
-			const formData = new FormData();
-			formData.append("video", file);
-			const authHeaders = await getAuthHeader();
-			const resp = await fetch("/api/videos/upload", {
-				method: "POST",
-				headers: authHeaders,
-				body: formData
-			});
-			const data = await resp.json().catch(() => ({}));
-			if (!resp.ok || !data.serverVideoId) throw new Error(data.error || "Could not upload selected video.");
+			const meta = await extractMediaMetadata(file);
+			const isImage = meta.mediaType === "image";
+			const baseTitle = file.name.replace(/\.[^.]+$/, "").slice(0, 120) || (isImage ? "Product Image" : "Product Video");
+			let driveFileId = "";
+			let driveWebViewLink = "";
+			if (driveToken) try {
+				const uploaded = await uploadMediaToDrive(driveToken, file, baseTitle);
+				driveFileId = uploaded.id;
+				driveWebViewLink = uploaded.webViewLink;
+			} catch (err) {
+				if (err instanceof Error && err.message === "DRIVE_AUTH_EXPIRED") {
+					onDriveAuthExpired?.();
+					setToast("Google Drive session expired — reconnect in Library to resume Drive backups.");
+				}
+			}
+			let serverVideoId = "";
+			let streamUrl = "";
+			let backendError = "";
+			if (!isStandaloneWithoutBackend()) try {
+				const formData = new FormData();
+				formData.append("video", file);
+				const authHeaders = await getAuthHeader();
+				const resp = await fetch(apiUrl("/api/videos/upload"), {
+					method: "POST",
+					headers: authHeaders,
+					body: formData
+				});
+				const data = await resp.json().catch(() => ({}));
+				if (resp.ok && data.serverVideoId) {
+					serverVideoId = data.serverVideoId;
+					streamUrl = data.streamUrl ? apiUrl(data.streamUrl) : apiUrl(`/api/videos/${data.serverVideoId}/stream`);
+				} else backendError = data.error || "Could not upload media to backend server.";
+			} catch (err) {
+				backendError = err instanceof Error ? err.message : "Backend server unreachable.";
+			}
+			if (!serverVideoId && !driveFileId) throw new Error(backendError || "Could not upload selected media file.");
 			const asset = {
-				id: `vid_${data.serverVideoId.replace(/[^a-zA-Z0-9_-]/g, "")}`,
-				title: file.name.replace(/\.[^.]+$/, "").slice(0, 120) || "Product Video",
+				id: serverVideoId ? `vid_${serverVideoId.replace(/[^a-zA-Z0-9_-]/g, "")}` : `drv_${driveFileId.replace(/[^a-zA-Z0-9_-]/g, "")}`,
+				title: baseTitle,
 				filename: file.name.slice(0, 200),
-				mimeType: file.type || "video/mp4",
+				mimeType: file.type || (isImage ? "image/jpeg" : "video/mp4"),
 				fileSizeBytes: file.size,
 				durationSec: meta.durationSec,
 				width: meta.width,
 				height: meta.height,
 				aspectRatio: meta.aspectRatio,
 				thumbnailUrl: meta.thumbnailUrl,
-				serverVideoId: data.serverVideoId,
-				streamUrl: data.streamUrl || `/api/videos/${data.serverVideoId}/stream`,
+				serverVideoId,
+				streamUrl: streamUrl || URL.createObjectURL(file),
 				source: "upload",
+				mediaType: isImage ? "image" : "video",
+				driveFileId,
+				driveWebViewLink,
 				fbValid: meta.fbValid,
 				igValid: meta.igValid,
 				ttValid: meta.ttValid,
@@ -52113,8 +55060,9 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 			await onAddVideo(asset);
 			setSelectedVideo(asset);
 			if (!productName) setProductName(asset.title);
+			if (driveFileId) setToast(serverVideoId ? `${isImage ? "Image" : "Video"} saved to Google Drive and ready to publish.` : `${isImage ? "Image" : "Video"} saved to your Google Drive.`);
 		} catch (err) {
-			setError(err instanceof Error ? err.message : "Failed to load video.");
+			setError(err instanceof Error ? err.message : "Failed to load media.");
 		} finally {
 			setUploadingVideo(false);
 			if (fileInputRef.current) fileInputRef.current.value = "";
@@ -52129,7 +55077,7 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 		}
 		setGeneratingAi(true);
 		try {
-			const resp = await fetch("/api/ai/generate-caption", {
+			const resp = await fetch(apiUrl("/api/ai/generate-caption"), {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({
@@ -52276,7 +55224,7 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 		try {
 			const authHeaders = await getAuthHeader();
 			const scheduledIso = scheduleEnabled ? (/* @__PURE__ */ new Date(`${scheduleDate}T${scheduleTime}:00`)).toISOString() : void 0;
-			const resp = await fetch("/api/publish", {
+			const resp = await fetch(apiUrl("/api/publish"), {
 				method: "POST",
 				credentials: "include",
 				headers: {
@@ -52314,7 +55262,7 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 		if (!activeJob) return;
 		setError(null);
 		try {
-			const resp = await fetch("/api/publish/retry", {
+			const resp = await fetch(apiUrl("/api/publish/retry"), {
 				method: "POST",
 				credentials: "include",
 				headers: { "Content-Type": "application/json" },
@@ -52533,7 +55481,12 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "rounded-3xl border border-slate-200 bg-white overflow-hidden",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsx("video", {
+				children: [selectedVideo.mediaType === "image" || selectedVideo.mimeType.startsWith("image/") ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+					src: selectedVideo.streamUrl || selectedVideo.thumbnailUrl,
+					alt: selectedVideo.title,
+					referrerPolicy: "no-referrer",
+					className: "w-full max-h-[420px] bg-black object-contain"
+				}) : /* @__PURE__ */ import_jsx_runtime.jsx("video", {
 					src: selectedVideo.streamUrl,
 					poster: selectedVideo.thumbnailUrl || void 0,
 					controls: true,
@@ -52691,13 +55644,18 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 						/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 							ref: fileInputRef,
 							type: "file",
-							accept: "video/mp4,video/quicktime,video/webm,video/x-m4v,video/3gpp,video/*",
+							accept: "video/mp4,video/quicktime,video/webm,video/x-m4v,video/3gpp,video/*,image/jpeg,image/png,image/webp",
 							className: "hidden",
-							onChange: (e) => void handleVideoFileSelect(e.target.files?.[0])
+							onChange: (e) => handlePickRawFile(e.target.files?.[0])
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "rounded-3xl border border-slate-200 bg-white overflow-hidden",
-							children: selectedVideo ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("video", {
+							children: selectedVideo ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [selectedVideo.mediaType === "image" || selectedVideo.mimeType.startsWith("image/") ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+								src: selectedVideo.streamUrl || selectedVideo.thumbnailUrl,
+								alt: selectedVideo.title,
+								referrerPolicy: "no-referrer",
+								className: "w-full max-h-[380px] bg-black object-contain"
+							}) : /* @__PURE__ */ import_jsx_runtime.jsx("video", {
 								src: selectedVideo.streamUrl,
 								poster: selectedVideo.thumbnailUrl || void 0,
 								controls: true,
@@ -52706,9 +55664,9 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "p-4 space-y-3",
 								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "flex items-start justify-between gap-2",
-										children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "min-w-0",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 												className: "truncate text-sm font-bold text-[#17152B]",
@@ -52716,7 +55674,7 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 											}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 												className: "mt-0.5 text-xs text-[#17152B]/65 tabular-nums",
 												children: [
-													formatDuration(selectedVideo.durationSec),
+													selectedVideo.mediaType === "image" ? "Image" : formatDuration(selectedVideo.durationSec),
 													" ·",
 													" ",
 													selectedVideo.width > 0 ? `${selectedVideo.width}×${selectedVideo.height}` : "Unknown res",
@@ -52727,25 +55685,40 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 													formatBytes(selectedVideo.fileSizeBytes)
 												]
 											})]
-										})
+										}), selectedVideo.driveFileId && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Cloud, { className: "h-3 w-3" }), "Drive"]
+										})]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: `text-xs font-medium ${selectedVideo.fbValid && selectedVideo.igValid && selectedVideo.ttValid !== false ? "text-emerald-700" : "text-amber-700"}`,
 										children: selectedVideo.validationNote
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex gap-2",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-											type: "button",
-											onClick: () => fileInputRef.current?.click(),
-											className: "min-h-[42px] flex-1 rounded-xl bg-[#F5F3FF] px-3 text-xs font-semibold text-[#17152B]",
-											children: "Replace Video"
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-											type: "button",
-											onClick: () => setSelectedVideo(null),
-											className: "min-h-[42px] rounded-xl bg-red-50 px-3 text-xs font-semibold text-red-700 flex items-center gap-1",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Remove" })]
-										})]
+										className: "flex flex-wrap gap-2",
+										children: [
+											lastLocalFile && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+												type: "button",
+												onClick: () => setEditorFile(lastLocalFile),
+												className: "min-h-[42px] rounded-xl bg-[#17152B] px-3 text-xs font-semibold text-white flex items-center gap-1.5",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Scissors, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Edit" })]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+												type: "button",
+												onClick: () => fileInputRef.current?.click(),
+												className: "min-h-[42px] flex-1 rounded-xl bg-[#F5F3FF] px-3 text-xs font-semibold text-[#17152B]",
+												children: "Replace Media"
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+												type: "button",
+												onClick: () => {
+													setSelectedVideo(null);
+													setLastLocalFile(null);
+												},
+												className: "min-h-[42px] rounded-xl bg-red-50 px-3 text-xs font-semibold text-red-700 flex items-center gap-1",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Remove" })]
+											})
+										]
 									})
 								]
 							})] }) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -52761,10 +55734,10 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 										className: "font-display text-base font-bold text-[#17152B]",
-										children: "Select Product Video"
+										children: "Select Product Video or Image"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: "mt-1 text-xs text-[#17152B]/65",
-										children: "MP4 or MOV recommended for Facebook, Instagram Reels, and TikTok."
+										children: "Edit before uploading (or skip editing). Auto-saved to your Google Drive when signed in with Google."
 									})] }),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5",
@@ -53222,6 +56195,20 @@ function CreatePostWizard({ branding, settings, accounts, videos, metaConfig, in
 						}, v.id))
 					})]
 				})
+			}),
+			editorFile && /* @__PURE__ */ import_jsx_runtime.jsx(MediaEditorModal, {
+				file: editorFile,
+				primaryColor: branding.primaryColor,
+				title: "Edit Before Upload",
+				onCancel: () => setEditorFile(null),
+				onSkip: (originalFile) => {
+					setEditorFile(null);
+					handleVideoFileSelect(originalFile);
+				},
+				onComplete: (finalFile) => {
+					setEditorFile(null);
+					handleVideoFileSelect(finalFile);
+				}
 			})
 		]
 	});
@@ -53524,23 +56511,69 @@ function MyPostsView({ branding, posts, onEditDraft, onDeletePost, onRetryJob, i
 	});
 }
 // src/components/SettingsView.tsx
-function SettingsView({ branding, settings, accounts, userEmail, isAdmin, isSignedIn, onSaveSettings, onNavigate, onSignIn, onLogout, getAuthHeader }) {
+function SettingsView({ branding, settings, accounts, userEmail, isAdmin, isSignedIn, onSaveSettings, onNavigate, onSignIn, onLogout, onBackendUrlUpdated, getAuthHeader }) {
 	const [form, setForm] = import_react.useState(settings);
 	const [saving, setSaving] = import_react.useState(false);
 	const [savedMsg, setSavedMsg] = import_react.useState(null);
 	const [storage, setStorage] = import_react.useState(null);
+	const [storageUnavailable, setStorageUnavailable] = import_react.useState(false);
+	const [serverUrlInput, setServerUrlInput] = import_react.useState(() => getApiBaseUrl());
+	const [serverStatus, setServerStatus] = import_react.useState(null);
 	import_react.useEffect(() => {
 		setForm(settings);
 	}, [settings]);
+	const fetchStorage = async () => {
+		if (isStandaloneWithoutBackend()) {
+			setStorage(null);
+			setStorageUnavailable(true);
+			return;
+		}
+		setStorageUnavailable(false);
+		try {
+			const headers = await getAuthHeader();
+			const resp = await fetch(apiUrl("/api/storage/summary"), { headers });
+			const ct = resp.headers.get("content-type") || "";
+			if (resp.ok && ct.includes("application/json")) setStorage(await resp.json());
+			else {
+				setStorage(null);
+				setStorageUnavailable(true);
+			}
+		} catch {
+			setStorage(null);
+			setStorageUnavailable(true);
+		}
+	};
 	import_react.useEffect(() => {
-		(async () => {
-			try {
-				const headers = await getAuthHeader();
-				const resp = await fetch("/api/storage/summary", { headers });
-				if (resp.ok) setStorage(await resp.json());
-			} catch {}
-		})();
+		fetchStorage();
 	}, [getAuthHeader]);
+	const handleSaveServerUrl = (e) => {
+		e.preventDefault();
+		const res = setApiBaseUrl(serverUrlInput);
+		if (!res.ok) {
+			setServerStatus({
+				type: "error",
+				text: res.error || "Invalid server URL."
+			});
+			return;
+		}
+		setServerUrlInput(res.normalized);
+		setServerStatus({
+			type: "ok",
+			text: res.normalized ? `Connected server URL saved: ${res.normalized}` : "Custom server URL cleared. Using default app origin."
+		});
+		onBackendUrlUpdated?.();
+		fetchStorage();
+	};
+	const handleClearServerUrl = () => {
+		setApiBaseUrl("");
+		setServerUrlInput("");
+		setServerStatus({
+			type: "ok",
+			text: "Custom server URL cleared. Using default app origin."
+		});
+		onBackendUrlUpdated?.();
+		fetchStorage();
+	};
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		setSaving(true);
@@ -53593,7 +56626,7 @@ function SettingsView({ branding, settings, accounts, userEmail, isAdmin, isSign
 					onClick: onSignIn,
 					style: { backgroundColor: branding.primaryColor },
 					className: "min-h-[44px] self-start rounded-xl px-5 text-sm font-semibold text-white",
-					children: "Sign in with Google"
+					children: "Sign In"
 				})]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("form", {
@@ -53736,6 +56769,62 @@ function SettingsView({ branding, settings, accounts, userEmail, isAdmin, isSign
 				]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				className: "rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-start gap-3",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
+						style: {
+							backgroundColor: branding.lavenderColor,
+							color: branding.primaryColor
+						},
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Server, { className: "h-5 w-5" })
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+						className: "font-display text-base font-bold text-[#17152B]",
+						children: "Backend Server Connection"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+						className: "mt-0.5 text-xs text-[#17152B]/70",
+						children: "Needed when using the standalone Android APK so Facebook, Instagram, and TikTok OAuth login and video publishing reach your live HTTPS server."
+					})] })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+					onSubmit: handleSaveServerUrl,
+					className: "space-y-3",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
+							className: "block space-y-1",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-xs font-semibold text-[#17152B]/80",
+								children: "Live Server URL (HTTPS)"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+								type: "url",
+								value: serverUrlInput,
+								onChange: (e) => setServerUrlInput(e.target.value),
+								placeholder: "https://your-published-app.run.app",
+								className: "min-h-[46px] w-full rounded-xl border border-slate-200 px-3.5 text-sm"
+							})]
+						}),
+						serverStatus && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: `rounded-xl px-3.5 py-2 text-xs font-medium ${serverStatus.type === "ok" ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-700"}`,
+							children: serverStatus.text
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap gap-2.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "submit",
+								style: { backgroundColor: branding.primaryColor },
+								className: "min-h-[44px] rounded-xl px-5 text-sm font-semibold text-white hover:opacity-95",
+								children: "Save Server URL"
+							}), serverUrlInput && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								type: "button",
+								onClick: handleClearServerUrl,
+								className: "min-h-[44px] rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-[#17152B]/80 hover:bg-slate-50",
+								children: "Clear"
+							})]
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 				className: "rounded-3xl border border-slate-200 bg-white p-5 space-y-3",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -53750,7 +56839,7 @@ function SettingsView({ branding, settings, accounts, userEmail, isAdmin, isSign
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "text-sm text-[#17152B]/75 tabular-nums",
-						children: storage ? `${storage.videoCount} videos uploaded · ${formatBytes(storage.totalBytes)} used of ${formatBytes(storage.quotaBytes)}` : "Loading storage usage..."
+						children: storage ? `${storage.videoCount} videos uploaded · ${formatBytes(storage.totalBytes)} used of ${formatBytes(storage.quotaBytes)}` : storageUnavailable ? "Connect a live backend server above to view server storage usage." : "Loading storage usage..."
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "h-2.5 w-full overflow-hidden rounded-full bg-[#F5F3FF]",
@@ -53782,7 +56871,7 @@ function SettingsView({ branding, settings, accounts, userEmail, isAdmin, isSign
 						style: { color: branding.primaryColor }
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "font-display text-sm font-bold text-[#17152B]",
-						children: "Meta Setup Guide"
+						children: "Meta & TikTok Setup Guide"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "mt-0.5 text-xs text-[#17152B]/70",
 						children: "Step-by-step Developer App, OAuth redirect URLs, permissions, and deployment."
@@ -53817,7 +56906,7 @@ function AdminPanelView({ branding, isAdmin, onSaveBranding, getAuthHeader }) {
 		setErr(null);
 		try {
 			const headers = await getAuthHeader();
-			const resp = await fetch("/api/admin/overview", { headers });
+			const resp = await fetch(apiUrl("/api/admin/overview"), { headers });
 			if (!resp.ok) {
 				const data = await resp.json().catch(() => ({}));
 				throw new Error(data.error || "Could not load admin overview.");
@@ -53867,7 +56956,7 @@ function AdminPanelView({ branding, isAdmin, onSaveBranding, getAuthHeader }) {
 	const handleRetryJob = async (jobId) => {
 		try {
 			const headers = await getAuthHeader();
-			if ((await fetch(`/api/admin/jobs/${encodeURIComponent(jobId)}/retry`, {
+			if ((await fetch(apiUrl(`/api/admin/jobs/${encodeURIComponent(jobId)}/retry`), {
 				method: "POST",
 				headers
 			})).ok) await loadOverview();
@@ -54497,12 +57586,33 @@ var BOTTOM_NAV_ITEMS = [
 function sanitizeDocId(raw) {
 	return raw.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 120) || "item_1";
 }
+function formatFirebaseAuthError(err) {
+	switch (typeof err === "object" && err !== null && "code" in err ? String(err.code) : "") {
+		case "auth/unauthorized-domain": return "Google Sign-In popup is blocked on this app domain (auth/unauthorized-domain). Please sign in with Email & Password above (works directly inside the APK), or add \"localhost\" in Firebase Console > Authentication > Settings > Authorized domains.";
+		case "auth/operation-not-allowed": return "Email/Password sign-in is not enabled yet in Firebase Console > Authentication > Sign-in method. Please enable it and try again.";
+		case "auth/email-already-in-use": return "An account with this email already exists. Switch to Sign In or use Forgot password.";
+		case "auth/invalid-credential":
+		case "auth/wrong-password":
+		case "auth/user-not-found": return "Invalid email or password. Please check your details or tap Sign Up to create an account.";
+		case "auth/weak-password": return "Password is too weak. Please use at least 6 characters.";
+		case "auth/invalid-email": return "Please enter a valid email address.";
+		case "auth/popup-blocked": return "Sign-in popup was blocked. Please allow popups or use Email & Password sign-in above.";
+		case "auth/popup-closed-by-user": return "Google sign-in popup was closed before completing.";
+		case "auth/too-many-requests": return "Too many attempts. Please wait a moment and try again.";
+		case "auth/network-request-failed": return "Network error. Please check your internet connection and try again.";
+		default: return err instanceof Error ? err.message : "Authentication failed. Please try again.";
+	}
+}
 function AppInner() {
 	const [authReady, setAuthReady] = import_react.useState(false);
 	const [user, setUser] = import_react.useState(null);
 	const [showWelcome, setShowWelcome] = import_react.useState(true);
 	const [signingIn, setSigningIn] = import_react.useState(false);
 	const [authError, setAuthError] = import_react.useState(null);
+	const [authNotice, setAuthNotice] = import_react.useState(null);
+	const [verifyBannerDismissed, setVerifyBannerDismissed] = import_react.useState(false);
+	const [verifyBusy, setVerifyBusy] = import_react.useState(false);
+	const [verifyMessage, setVerifyMessage] = import_react.useState(null);
 	const [activeTab, setActiveTab] = import_react.useState("home");
 	const [branding, setBranding] = import_react.useState(DEFAULT_BRANDING);
 	const [settings, setSettings] = import_react.useState(DEFAULT_SETTINGS);
@@ -54515,7 +57625,13 @@ function AppInner() {
 	const [createInitialDraft, setCreateInitialDraft] = import_react.useState(null);
 	const [createKey, setCreateKey] = import_react.useState(1);
 	const [selectedPostForView, setSelectedPostForView] = import_react.useState(null);
-	const isAdmin = Boolean(user && user.emailVerified && user.email === "waqasfromus@gmail.com");
+	const [driveToken, setDriveToken] = import_react.useState(() => getDriveAccessToken());
+	const initialRoutedUidRef = import_react.useRef(null);
+	const isAdmin = Boolean(user && user.emailVerified && user.email?.toLowerCase() === "lessforall.online@gmail.com".toLowerCase());
+	const routeAfterLogin = import_react.useCallback((signedInUser) => {
+		if (signedInUser.emailVerified && signedInUser.email?.toLowerCase() === "lessforall.online@gmail.com".toLowerCase()) setActiveTab("admin");
+		else setActiveTab("home");
+	}, []);
 	import_react.useEffect(() => {
 		const root = document.documentElement;
 		root.style.setProperty("--brand-primary", branding.primaryColor);
@@ -54532,15 +57648,22 @@ function AppInner() {
 		}
 	}, []);
 	const loadMetaConfig = import_react.useCallback(async () => {
+		if (isStandaloneWithoutBackend()) {
+			setMetaConfig(null);
+			return;
+		}
 		try {
-			const resp = await fetch("/api/meta/config", { credentials: "include" });
-			if (resp.ok) setMetaConfig(await resp.json());
+			const resp = await fetch(apiUrl("/api/meta/config"), { credentials: "include" });
+			const ct = resp.headers.get("content-type") || "";
+			if (resp.ok && ct.includes("application/json")) setMetaConfig(await resp.json());
 		} catch {}
 	}, []);
 	const loadMetaAccounts = import_react.useCallback(async () => {
+		if (isStandaloneWithoutBackend()) return;
 		try {
-			const resp = await fetch("/api/meta/accounts", { credentials: "include" });
-			if (resp.ok) {
+			const resp = await fetch(apiUrl("/api/meta/accounts"), { credentials: "include" });
+			const ct = resp.headers.get("content-type") || "";
+			if (resp.ok && ct.includes("application/json")) {
 				const data = await resp.json();
 				setAccounts(Array.isArray(data.accounts) ? data.accounts : []);
 				setAvailableAccounts(Array.isArray(data.availableAccounts) ? data.availableAccounts : []);
@@ -54552,18 +57675,15 @@ function AppInner() {
 		loadMetaAccounts();
 		(async () => {
 			try {
-				const snap = await getDoc(Ye(db, "appConfig", "branding"));
-				if (snap.exists()) {
-					const d = snap.data();
-					setBranding({
-						appName: typeof d.appName === "string" ? d.appName : DEFAULT_BRANDING.appName,
-						bannerTitle: typeof d.bannerTitle === "string" ? d.bannerTitle : DEFAULT_BRANDING.bannerTitle,
-						bannerSubtitle: typeof d.bannerSubtitle === "string" ? d.bannerSubtitle : DEFAULT_BRANDING.bannerSubtitle,
-						primaryColor: typeof d.primaryColor === "string" ? d.primaryColor : DEFAULT_BRANDING.primaryColor,
-						secondaryColor: typeof d.secondaryColor === "string" ? d.secondaryColor : DEFAULT_BRANDING.secondaryColor,
-						lavenderColor: typeof d.lavenderColor === "string" ? d.lavenderColor : DEFAULT_BRANDING.lavenderColor
-					});
-				}
+				const d = await getInitialBranding();
+				if (d) setBranding({
+					appName: typeof d.appName === "string" ? d.appName : DEFAULT_BRANDING.appName,
+					bannerTitle: typeof d.bannerTitle === "string" ? d.bannerTitle : DEFAULT_BRANDING.bannerTitle,
+					bannerSubtitle: typeof d.bannerSubtitle === "string" ? d.bannerSubtitle : DEFAULT_BRANDING.bannerSubtitle,
+					primaryColor: typeof d.primaryColor === "string" ? d.primaryColor : DEFAULT_BRANDING.primaryColor,
+					secondaryColor: typeof d.secondaryColor === "string" ? d.secondaryColor : DEFAULT_BRANDING.secondaryColor,
+					lavenderColor: typeof d.lavenderColor === "string" ? d.lavenderColor : DEFAULT_BRANDING.lavenderColor
+				});
 			} catch {}
 		})();
 	}, [loadMetaAccounts, loadMetaConfig]);
@@ -54573,14 +57693,19 @@ function AppInner() {
 			setAuthReady(true);
 			if (nextUser) {
 				setShowWelcome(false);
+				if (initialRoutedUidRef.current !== nextUser.uid) {
+					initialRoutedUidRef.current = nextUser.uid;
+					routeAfterLogin(nextUser);
+				}
 				await loadUserData(nextUser);
 			} else {
+				initialRoutedUidRef.current = null;
 				setVideos([]);
 				setPosts([]);
 				setSettings(DEFAULT_SETTINGS);
 			}
 		});
-	}, []);
+	}, [routeAfterLogin]);
 	const loadUserData = async (currentUser) => {
 		const uid = currentUser.uid;
 		try {
@@ -54623,9 +57748,18 @@ function AppInner() {
 					displayName: currentUser.displayName || "Creator",
 					photoURL: currentUser.photoURL || ""
 				});
-			}
+			} else setSettings({
+				...DEFAULT_SETTINGS,
+				displayName: currentUser.displayName || "Creator",
+				photoURL: currentUser.photoURL || ""
+			});
 		} catch (err) {
-			handleFirestoreError(err, OperationType.GET, `users/${uid}`);
+			if (currentUser.emailVerified) handleFirestoreError(err, OperationType.GET, `users/${uid}`);
+			else setSettings({
+				...DEFAULT_SETTINGS,
+				displayName: currentUser.displayName || "Creator",
+				photoURL: currentUser.photoURL || ""
+			});
 		}
 		try {
 			const loadedVideos = (await getDocs(query(collection(db, "users", uid, "videos"), orderBy("createdAt", "desc"), limit(50)))).docs.map((docSnap) => {
@@ -54643,8 +57777,11 @@ function AppInner() {
 					aspectRatio: typeof d.aspectRatio === "string" ? d.aspectRatio : "Unknown",
 					thumbnailUrl: typeof d.thumbnailUrl === "string" ? d.thumbnailUrl : "",
 					serverVideoId,
-					streamUrl: serverVideoId ? `/api/videos/${serverVideoId}/stream` : "",
+					streamUrl: serverVideoId ? apiUrl(`/api/videos/${serverVideoId}/stream`) : "",
 					source: d.source === "videocraft" ? "videocraft" : "upload",
+					mediaType: d.mediaType === "image" ? "image" : "video",
+					driveFileId: typeof d.driveFileId === "string" ? d.driveFileId : "",
+					driveWebViewLink: typeof d.driveWebViewLink === "string" ? d.driveWebViewLink : "",
 					fbValid: Boolean(d.fbValid),
 					igValid: Boolean(d.igValid),
 					ttValid: d.ttValid !== false,
@@ -54699,33 +57836,158 @@ function AppInner() {
 			handleFirestoreError(err, OperationType.LIST, `users/${uid}/posts`);
 		}
 	};
+	const handleClearAuthMessages = () => {
+		setAuthError(null);
+		setAuthNotice(null);
+	};
 	const handleGoogleSignIn = async () => {
 		setAuthError(null);
+		setAuthNotice(null);
 		setSigningIn(true);
 		try {
-			await signInWithPopup(auth, googleProvider);
+			const result = await signInWithPopup(auth, googleProvider);
+			const credential = GoogleAuthProvider.credentialFromResult(result);
+			if (credential?.accessToken) {
+				setDriveAccessToken(credential.accessToken);
+				setDriveToken(credential.accessToken);
+			}
+			initialRoutedUidRef.current = result.user.uid;
+			setVerifyBannerDismissed(false);
 			setShowWelcome(false);
+			routeAfterLogin(result.user);
 		} catch (err) {
-			setAuthError(err instanceof Error ? err.message : "Google sign-in was canceled or blocked.");
+			setAuthError(formatFirebaseAuthError(err));
 		} finally {
 			setSigningIn(false);
 		}
 	};
+	const handleDriveAuthExpired = import_react.useCallback(() => {
+		clearDriveAccessToken();
+		setDriveToken(null);
+	}, []);
+	const handleConnectDrive = import_react.useCallback(async () => {
+		try {
+			const result = await signInWithPopup(auth, googleProvider);
+			const credential = GoogleAuthProvider.credentialFromResult(result);
+			if (credential?.accessToken) {
+				setDriveAccessToken(credential.accessToken);
+				setDriveToken(credential.accessToken);
+				return credential.accessToken;
+			}
+			return null;
+		} catch (err) {
+			setAuthError(formatFirebaseAuthError(err));
+			return null;
+		}
+	}, []);
+	const handleEmailSignIn = async (email, password) => {
+		setAuthError(null);
+		setAuthNotice(null);
+		setSigningIn(true);
+		try {
+			const cred = await signInWithEmailAndPassword(auth, email, password);
+			initialRoutedUidRef.current = cred.user.uid;
+			setVerifyBannerDismissed(false);
+			setShowWelcome(false);
+			routeAfterLogin(cred.user);
+		} catch (err) {
+			setAuthError(formatFirebaseAuthError(err));
+		} finally {
+			setSigningIn(false);
+		}
+	};
+	const handleEmailSignUp = async (name, email, password) => {
+		setAuthError(null);
+		setAuthNotice(null);
+		setSigningIn(true);
+		try {
+			const cred = await createUserWithEmailAndPassword(auth, email, password);
+			if (name) await updateProfile(cred.user, { displayName: name });
+			try {
+				await sendEmailVerification(cred.user);
+			} catch {}
+			initialRoutedUidRef.current = cred.user.uid;
+			setVerifyBannerDismissed(false);
+			setVerifyMessage("Verification link sent to your email. Verify to enable cloud sync & admin access.");
+			setShowWelcome(false);
+			routeAfterLogin(cred.user);
+		} catch (err) {
+			setAuthError(formatFirebaseAuthError(err));
+		} finally {
+			setSigningIn(false);
+		}
+	};
+	const handlePasswordReset = async (email) => {
+		setAuthError(null);
+		setAuthNotice(null);
+		if (!email) {
+			setAuthError("Please enter your email address first, then tap \"Forgot password?\".");
+			return;
+		}
+		setSigningIn(true);
+		try {
+			await sendPasswordResetEmail(auth, email);
+			setAuthNotice("Password reset link sent to your email address. Check your inbox or spam folder.");
+		} catch (err) {
+			setAuthError(formatFirebaseAuthError(err));
+		} finally {
+			setSigningIn(false);
+		}
+	};
+	const handleResendVerification = async () => {
+		if (!auth.currentUser) return;
+		setVerifyBusy(true);
+		setVerifyMessage(null);
+		try {
+			await sendEmailVerification(auth.currentUser);
+			setVerifyMessage("Verification email resent! Please check your inbox.");
+		} catch (err) {
+			setVerifyMessage(formatFirebaseAuthError(err));
+		} finally {
+			setVerifyBusy(false);
+		}
+	};
+	const handleRefreshVerification = async () => {
+		if (!auth.currentUser) return;
+		setVerifyBusy(true);
+		setVerifyMessage(null);
+		try {
+			await reload(auth.currentUser);
+			if (auth.currentUser.emailVerified) {
+				await auth.currentUser.getIdToken(true);
+				setUser(auth.currentUser);
+				await loadUserData(auth.currentUser);
+				routeAfterLogin(auth.currentUser);
+				setVerifyMessage("Email verified! Cloud sync is now active.");
+			} else setVerifyMessage("Email not verified yet. Open the link in your inbox and tap Refresh again.");
+		} catch (err) {
+			setVerifyMessage(formatFirebaseAuthError(err));
+		} finally {
+			setVerifyBusy(false);
+		}
+	};
 	const handleLogout = async () => {
 		try {
-			await fetch("/api/auth/logout", {
+			if (!isStandaloneWithoutBackend()) await fetch(apiUrl("/api/auth/logout"), {
 				method: "POST",
 				credentials: "include"
 			});
 		} catch {}
 		await signOut(auth);
+		clearDriveAccessToken();
+		resetDriveFolderCache();
+		setDriveToken(null);
+		initialRoutedUidRef.current = null;
 		setAccounts([]);
 		setAvailableAccounts([]);
+		setAuthError(null);
+		setAuthNotice(null);
+		setVerifyMessage(null);
 		setShowWelcome(true);
 		setActiveTab("home");
 	};
 	const handleDisconnectAccount = async (accountId) => {
-		const resp = await fetch("/api/meta/accounts/disconnect", {
+		const resp = await fetch(apiUrl("/api/meta/accounts/disconnect"), {
 			method: "POST",
 			credentials: "include",
 			headers: { "Content-Type": "application/json" },
@@ -54738,7 +58000,7 @@ function AppInner() {
 		}
 	};
 	const handleToggleAccountConnection = async (accountId, action) => {
-		const resp = await fetch("/api/meta/accounts/select", {
+		const resp = await fetch(apiUrl("/api/meta/accounts/select"), {
 			method: "POST",
 			credentials: "include",
 			headers: { "Content-Type": "application/json" },
@@ -54754,7 +58016,7 @@ function AppInner() {
 		}
 	};
 	const handleConnectAllAccounts = async (accountIds) => {
-		const resp = await fetch("/api/meta/accounts/select", {
+		const resp = await fetch(apiUrl("/api/meta/accounts/select"), {
 			method: "POST",
 			credentials: "include",
 			headers: { "Content-Type": "application/json" },
@@ -54784,6 +58046,9 @@ function AppInner() {
 					thumbnailUrl: video.thumbnailUrl.slice(0, 15e4),
 					serverVideoId: video.serverVideoId.slice(0, 128),
 					source: video.source,
+					mediaType: video.mediaType === "image" ? "image" : "video",
+					driveFileId: (video.driveFileId || "").slice(0, 200),
+					driveWebViewLink: (video.driveWebViewLink || "").slice(0, 500),
 					fbValid: video.fbValid,
 					igValid: video.igValid,
 					ttValid: video.ttValid !== false,
@@ -54796,11 +58061,47 @@ function AppInner() {
 			}
 		}
 	};
+	const handleUpdateVideo = async (video) => {
+		setVideos((prev) => prev.map((v) => v.id === video.id ? video : v));
+		if (user && user.emailVerified) {
+			const safeId = sanitizeDocId(video.id);
+			try {
+				await updateDoc(Ye(db, "users", user.uid, "videos", safeId), {
+					title: video.title.slice(0, 120),
+					filename: video.filename.slice(0, 200),
+					mimeType: video.mimeType.slice(0, 64),
+					fileSizeBytes: video.fileSizeBytes,
+					durationSec: video.durationSec,
+					width: video.width,
+					height: video.height,
+					aspectRatio: video.aspectRatio.slice(0, 24),
+					thumbnailUrl: video.thumbnailUrl.slice(0, 15e4),
+					serverVideoId: video.serverVideoId.slice(0, 128),
+					mediaType: video.mediaType === "image" ? "image" : "video",
+					driveFileId: (video.driveFileId || "").slice(0, 200),
+					driveWebViewLink: (video.driveWebViewLink || "").slice(0, 500),
+					fbValid: video.fbValid,
+					igValid: video.igValid,
+					ttValid: video.ttValid !== false,
+					validationNote: video.validationNote.slice(0, 300),
+					updatedAt: serverTimestamp()
+				});
+			} catch (err) {
+				handleFirestoreError(err, OperationType.UPDATE, `users/${user.uid}/videos/${safeId}`);
+			}
+		}
+	};
 	const handleRenameVideo = async (videoId, newTitle) => {
+		const target = videos.find((v) => v.id === videoId);
 		setVideos((prev) => prev.map((v) => v.id === videoId ? {
 			...v,
 			title: newTitle
 		} : v));
+		if (target?.driveFileId && driveToken) try {
+			await renameDriveFile(driveToken, target.driveFileId, newTitle);
+		} catch (err) {
+			if (err instanceof Error && err.message === "DRIVE_AUTH_EXPIRED") handleDriveAuthExpired();
+		}
 		if (user && user.emailVerified) {
 			const safeId = sanitizeDocId(videoId);
 			try {
@@ -54815,9 +58116,14 @@ function AppInner() {
 	};
 	const handleDeleteVideo = async (video) => {
 		setVideos((prev) => prev.filter((v) => v.id !== video.id));
-		if (video.serverVideoId) {
+		if (video.driveFileId && driveToken) try {
+			await deleteDriveFile(driveToken, video.driveFileId);
+		} catch (err) {
+			if (err instanceof Error && err.message === "DRIVE_AUTH_EXPIRED") handleDriveAuthExpired();
+		}
+		if (video.serverVideoId && !isStandaloneWithoutBackend()) {
 			const headers = await getAuthHeader();
-			fetch(`/api/videos/${encodeURIComponent(video.serverVideoId)}`, {
+			fetch(apiUrl(`/api/videos/${encodeURIComponent(video.serverVideoId)}`), {
 				method: "DELETE",
 				headers
 			});
@@ -54903,7 +58209,7 @@ function AppInner() {
 	};
 	const handleRetryJob = async (post) => {
 		if (!post.jobId) return;
-		await fetch("/api/publish/retry", {
+		await fetch(apiUrl("/api/publish/retry"), {
 			method: "POST",
 			credentials: "include",
 			headers: { "Content-Type": "application/json" },
@@ -54970,12 +58276,16 @@ function AppInner() {
 			})]
 		})
 	});
-	if (showWelcome && !user) return /* @__PURE__ */ import_jsx_runtime.jsx(WelcomeScreen, {
+	if (showWelcome || !user) return /* @__PURE__ */ import_jsx_runtime.jsx(WelcomeScreen, {
 		branding,
 		signingIn,
 		authError,
+		authNotice,
+		onClearMessages: handleClearAuthMessages,
 		onGoogleSignIn: () => void handleGoogleSignIn(),
-		onContinueGuest: () => setShowWelcome(false)
+		onEmailSignIn: handleEmailSignIn,
+		onEmailSignUp: handleEmailSignUp,
+		onPasswordReset: handlePasswordReset
 	});
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "min-h-screen bg-white text-[#17152B] flex",
@@ -55059,10 +58369,10 @@ function AppInner() {
 						})]
 					}) : /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
-						onClick: () => void handleGoogleSignIn(),
+						onClick: () => setShowWelcome(true),
 						style: { backgroundColor: branding.primaryColor },
 						className: "min-h-[44px] w-full rounded-xl text-xs font-semibold text-white",
-						children: "Sign in with Google"
+						children: "Sign In"
 					})
 				})
 			]
@@ -55096,6 +58406,48 @@ function AppInner() {
 				/* @__PURE__ */ import_jsx_runtime.jsxs("main", {
 					className: "mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 lg:px-8 pt-5 pb-24 lg:pb-10",
 					children: [
+						user && !user.emailVerified && !verifyBannerDismissed && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "mb-5 rounded-2xl border border-amber-200 bg-amber-50/90 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-start gap-2.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "h-5 w-5 shrink-0 text-amber-700 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "space-y-0.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-sm font-semibold text-[#17152B]",
+										children: "Verify your email to enable cloud sync & admin access"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs text-[#17152B]/75",
+										children: verifyMessage || `We sent a verification link to ${user.email}. Click it, then tap Refresh Status.`
+									})]
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center gap-2 shrink-0",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										disabled: verifyBusy,
+										onClick: () => void handleResendVerification(),
+										className: "min-h-[38px] rounded-xl border border-amber-300 bg-white px-3 text-xs font-semibold text-[#17152B] hover:bg-amber-100 disabled:opacity-60",
+										children: "Resend Email"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										disabled: verifyBusy,
+										onClick: () => void handleRefreshVerification(),
+										style: { backgroundColor: branding.primaryColor },
+										className: "min-h-[38px] rounded-xl px-3 text-xs font-semibold text-white flex items-center gap-1.5 disabled:opacity-60",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: `h-3.5 w-3.5 ${verifyBusy ? "animate-spin" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Refresh Status" })]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										"aria-label": "Dismiss reminder",
+										onClick: () => setVerifyBannerDismissed(true),
+										className: "min-h-[38px] min-w-[34px] rounded-xl text-[#17152B]/60 hover:bg-amber-100 flex items-center justify-center",
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(X$1, { className: "h-4 w-4" })
+									})
+								]
+							})]
+						}),
 						activeTab === "home" && /* @__PURE__ */ import_jsx_runtime.jsx(HomeView, {
 							branding,
 							accounts,
@@ -55123,7 +58475,11 @@ function AppInner() {
 						activeTab === "videos" && /* @__PURE__ */ import_jsx_runtime.jsx(VideoLibraryView, {
 							branding,
 							videos,
+							driveToken,
+							onConnectDrive: handleConnectDrive,
+							onDriveAuthExpired: handleDriveAuthExpired,
 							onAddVideo: handleAddVideo,
+							onUpdateVideo: handleUpdateVideo,
 							onRenameVideo: handleRenameVideo,
 							onDeleteVideo: handleDeleteVideo,
 							onSelectForPost: (video) => openCreatePost(video, null),
@@ -55137,6 +58493,8 @@ function AppInner() {
 							metaConfig,
 							initialVideo: createInitialVideo,
 							initialDraft: createInitialDraft,
+							driveToken,
+							onDriveAuthExpired: handleDriveAuthExpired,
 							onAddVideo: handleAddVideo,
 							onSavePost: handleSavePost,
 							onNavigate: setActiveTab,
@@ -55159,8 +58517,12 @@ function AppInner() {
 							isSignedIn: Boolean(user),
 							onSaveSettings: handleSaveSettings,
 							onNavigate: setActiveTab,
-							onSignIn: () => void handleGoogleSignIn(),
+							onSignIn: () => setShowWelcome(true),
 							onLogout: () => void handleLogout(),
+							onBackendUrlUpdated: () => {
+								loadMetaConfig();
+								loadMetaAccounts();
+							},
 							getAuthHeader
 						}),
 						activeTab === "setup" && /* @__PURE__ */ import_jsx_runtime.jsx(SetupGuideView, {

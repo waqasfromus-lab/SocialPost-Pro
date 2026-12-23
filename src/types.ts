@@ -99,6 +99,9 @@ export interface VideoAsset {
   igValid: boolean;
   ttValid?: boolean;
   validationNote: string;
+  mediaType?: 'video' | 'image';
+  driveFileId?: string;
+  driveWebViewLink?: string;
   createdAt: string;
 }
 
@@ -173,7 +176,7 @@ export interface PublishJobView {
   updatedAt: string;
 }
 
-export const ADMIN_EMAIL = 'waqasfromus@gmail.com';
+export const ADMIN_EMAIL = 'lessforall.online@gmail.com';
 export const DEV_CALLBACK_URL =
   'https://ais-dev-cqjjpfmtueue2roae4djun-1025995852454.asia-east1.run.app/auth/callback';
 export const SHARED_CALLBACK_URL =

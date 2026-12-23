@@ -38,7 +38,7 @@ import {
 
 dotenv.config();
 
-const ADMIN_EMAIL = 'waqasfromus@gmail.com';
+const ADMIN_EMAIL = 'lessforall.online@gmail.com';
 const UPLOADS_DIR = path.resolve('uploads');
 if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
@@ -158,6 +158,9 @@ const ALLOWED_VIDEO_MIMES = new Set([
   'video/x-m4v',
   'video/3gpp',
   'video/mpeg',
+  'image/jpeg',
+  'image/png',
+  'image/webp',
 ]);
 
 const upload = multer({
@@ -165,7 +168,11 @@ const upload = multer({
     destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),
     filename: (_req, file, cb) => {
       const ext = path.extname(file.originalname || '').toLowerCase();
-      const safeExt = /^\.(mp4|mov|webm|m4v|3gp|mpeg|mpg)$/.test(ext) ? ext : '.mp4';
+      const safeExt = /^\.(mp4|mov|webm|m4v|3gp|mpeg|mpg|jpg|jpeg|png|webp)$/.test(ext)
+        ? ext
+        : file.mimetype.startsWith('image/')
+          ? '.png'
+          : '.mp4';
       cb(null, `${crypto.randomUUID()}${safeExt}`);
     },
   }),
@@ -174,7 +181,7 @@ const upload = multer({
     if (ALLOWED_VIDEO_MIMES.has(file.mimetype)) {
       cb(null, true);
     } else {
-      cb(new Error('Unsupported video format. Please upload MP4, MOV, WebM, M4V, or 3GP.'));
+      cb(new Error('Unsupported format. Please upload MP4, MOV, WebM, M4V, 3GP, JPG, PNG, or WebP.'));
     }
   },
 });
@@ -393,9 +400,8 @@ app.get(['/auth/tiktok/callback', '/auth/tiktok/callback/'], async (req: Request
       authTag: encToken.authTag,
     };
     availableMap.set(ttAccountId, storedTikTok);
-    if (connectedMap.has(ttAccountId)) {
-      connectedMap.set(ttAccountId, storedTikTok);
-    }
+    // Automatically connect authorized TikTok account right after login
+    connectedMap.set(ttAccountId, storedTikTok);
 
     const sessionId = existingSession?.id || crypto.randomBytes(32).toString('hex');
     const encDummyUser = existingSession
@@ -614,9 +620,8 @@ app.get(['/auth/callback', '/auth/callback/'], async (req: Request, res: Respons
         authTag: encPageToken.authTag,
       };
       availableMap.set(fbAccountId, storedFb);
-      if (connectedMap.has(fbAccountId)) {
-        connectedMap.set(fbAccountId, storedFb);
-      }
+      // Automatically connect authorized Facebook Page right after login
+      connectedMap.set(fbAccountId, storedFb);
 
       const ig = page.instagram_business_account;
       if (ig && ig.id) {
@@ -637,9 +642,8 @@ app.get(['/auth/callback', '/auth/callback/'], async (req: Request, res: Respons
           authTag: encPageToken.authTag,
         };
         availableMap.set(igAccountId, storedIg);
-        if (connectedMap.has(igAccountId)) {
-          connectedMap.set(igAccountId, storedIg);
-        }
+        // Automatically connect linked Instagram Professional account right after login
+        connectedMap.set(igAccountId, storedIg);
       }
     }
 
@@ -1282,7 +1286,7 @@ app.get('/api/storage/summary', async (req: Request, res: Response) => {
 // 11. Protected Admin Endpoints (cryptographically verifies Firebase ID token)
 app.get('/api/admin/overview', async (req: Request, res: Response) => {
   const user = await verifyFirebaseBearerToken(req);
-  if (!user || !user.emailVerified || user.email !== ADMIN_EMAIL) {
+  if (!user || !user.emailVerified || user.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
     res.status(403).json({ error: 'Administrator verification required.' });
     return;
   }
@@ -1313,7 +1317,7 @@ app.get('/api/admin/overview', async (req: Request, res: Response) => {
 
 app.post('/api/admin/jobs/:jobId/retry', async (req: Request, res: Response) => {
   const user = await verifyFirebaseBearerToken(req);
-  if (!user || !user.emailVerified || user.email !== ADMIN_EMAIL) {
+  if (!user || !user.emailVerified || user.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
     res.status(403).json({ error: 'Administrator verification required.' });
     return;
   }

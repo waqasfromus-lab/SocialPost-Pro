@@ -22,7 +22,7 @@ service cloud.firestore {
 
     function isAdmin() {
       return isVerified() && (
-        request.auth.token.email == 'waqasfromus@gmail.com' ||
+        request.auth.token.email == 'lessforall.online@gmail.com' ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
@@ -103,7 +103,7 @@ service cloud.firestore {
 
     function isValidVideoAsset(data, userId) {
       return data.keys().hasAll(['ownerId', 'title', 'filename', 'mimeType', 'fileSizeBytes', 'durationSec', 'width', 'height', 'aspectRatio', 'serverVideoId', 'source', 'fbValid', 'igValid', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['ownerId', 'title', 'filename', 'mimeType', 'fileSizeBytes', 'durationSec', 'width', 'height', 'aspectRatio', 'thumbnailUrl', 'serverVideoId', 'source', 'fbValid', 'igValid', 'ttValid', 'validationNote', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'filename', 'mimeType', 'fileSizeBytes', 'durationSec', 'width', 'height', 'aspectRatio', 'thumbnailUrl', 'serverVideoId', 'source', 'fbValid', 'igValid', 'ttValid', 'validationNote', 'mediaType', 'driveFileId', 'driveWebViewLink', 'createdAt', 'updatedAt'])
         && data.ownerId == userId
         && isValidId(data.ownerId)
         && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
@@ -121,6 +121,9 @@ service cloud.firestore {
         && data.igValid is bool
         && (!('ttValid' in data) || data.ttValid is bool)
         && (!('validationNote' in data) || (data.validationNote is string && data.validationNote.size() <= 300))
+        && (!('mediaType' in data) || (data.mediaType is string && data.mediaType.size() <= 16 && data.mediaType in ['video', 'image']))
+        && (!('driveFileId' in data) || (data.driveFileId is string && data.driveFileId.size() <= 200))
+        && (!('driveWebViewLink' in data) || (data.driveWebViewLink is string && data.driveWebViewLink.size() <= 500))
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -269,7 +272,7 @@ service cloud.firestore {
           && (
             isAdmin() || (
               isOwner(userId)
-              && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'fbValid', 'igValid', 'ttValid', 'validationNote', 'thumbnailUrl', 'updatedAt'])
+              && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'filename', 'mimeType', 'fileSizeBytes', 'durationSec', 'width', 'height', 'aspectRatio', 'serverVideoId', 'fbValid', 'igValid', 'ttValid', 'validationNote', 'thumbnailUrl', 'mediaType', 'driveFileId', 'driveWebViewLink', 'updatedAt'])
             )
           );
         allow delete: if isVerified() && isValidId(userId) && isValidId(videoId) && (isOwner(userId) || isAdmin());

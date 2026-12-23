@@ -3,10 +3,17 @@ import {
   BookOpen,
   HardDrive,
   LogOut,
+  Server,
   Shield,
   UserCheck,
 } from 'lucide-react';
 import { formatBytes } from '../lib/videoUtils.ts';
+import {
+  apiUrl,
+  getApiBaseUrl,
+  isStandaloneWithoutBackend,
+  setApiBaseUrl,
+} from '../lib/api.ts';
 import type {
   AppTab,
   BrandingConfig,
@@ -26,6 +33,7 @@ interface SettingsViewProps {
   onNavigate: (tab: AppTab) => void;
   onSignIn: () => void;
   onLogout: () => void;
+  onBackendUrlUpdated?: () => void;
   getAuthHeader: () => Promise<Record<string, string>>;
 }
 
@@ -40,30 +48,75 @@ export function SettingsView({
   onNavigate,
   onSignIn,
   onLogout,
+  onBackendUrlUpdated,
   getAuthHeader,
 }: SettingsViewProps) {
   const [form, setForm] = useState<UserSettings>(settings);
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
   const [storage, setStorage] = useState<{ totalBytes: number; videoCount: number; quotaBytes: number } | null>(null);
+  const [storageUnavailable, setStorageUnavailable] = useState(false);
+
+  const [serverUrlInput, setServerUrlInput] = useState(() => getApiBaseUrl());
+  const [serverStatus, setServerStatus] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
 
   useEffect(() => {
     setForm(settings);
   }, [settings]);
 
-  useEffect(() => {
-    void (async () => {
-      try {
-        const headers = await getAuthHeader();
-        const resp = await fetch('/api/storage/summary', { headers });
-        if (resp.ok) {
-          setStorage((await resp.json()) as { totalBytes: number; videoCount: number; quotaBytes: number });
-        }
-      } catch {
-        // Ignore transient fetch errors
+  const fetchStorage = async () => {
+    if (isStandaloneWithoutBackend()) {
+      setStorage(null);
+      setStorageUnavailable(true);
+      return;
+    }
+    setStorageUnavailable(false);
+    try {
+      const headers = await getAuthHeader();
+      const resp = await fetch(apiUrl('/api/storage/summary'), { headers });
+      const ct = resp.headers.get('content-type') || '';
+      if (resp.ok && ct.includes('application/json')) {
+        setStorage((await resp.json()) as { totalBytes: number; videoCount: number; quotaBytes: number });
+      } else {
+        setStorage(null);
+        setStorageUnavailable(true);
       }
-    })();
+    } catch {
+      setStorage(null);
+      setStorageUnavailable(true);
+    }
+  };
+
+  useEffect(() => {
+    void fetchStorage();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [getAuthHeader]);
+
+  const handleSaveServerUrl = (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = setApiBaseUrl(serverUrlInput);
+    if (!res.ok) {
+      setServerStatus({ type: 'error', text: res.error || 'Invalid server URL.' });
+      return;
+    }
+    setServerUrlInput(res.normalized);
+    setServerStatus({
+      type: 'ok',
+      text: res.normalized
+        ? `Connected server URL saved: ${res.normalized}`
+        : 'Custom server URL cleared. Using default app origin.',
+    });
+    onBackendUrlUpdated?.();
+    void fetchStorage();
+  };
+
+  const handleClearServerUrl = () => {
+    setApiBaseUrl('');
+    setServerUrlInput('');
+    setServerStatus({ type: 'ok', text: 'Custom server URL cleared. Using default app origin.' });
+    onBackendUrlUpdated?.();
+    void fetchStorage();
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -129,7 +182,7 @@ export function SettingsView({
             style={{ backgroundColor: branding.primaryColor }}
             className="min-h-[44px] self-start rounded-xl px-5 text-sm font-semibold text-white"
           >
-            Sign in with Google
+            Sign In
           </button>
         )}
       </section>
@@ -236,6 +289,68 @@ export function SettingsView({
         </button>
       </form>
 
+      {/* Backend Server Connection (for standalone Android APK) */}
+      <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">
+        <div className="flex items-start gap-3">
+          <div
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+            style={{ backgroundColor: branding.lavenderColor, color: branding.primaryColor }}
+          >
+            <Server className="h-5 w-5" />
+          </div>
+          <div>
+            <h2 className="font-display text-base font-bold text-[#17152B]">
+              Backend Server Connection
+            </h2>
+            <p className="mt-0.5 text-xs text-[#17152B]/70">
+              Needed when using the standalone Android APK so Facebook, Instagram, and TikTok OAuth login and video publishing reach your live HTTPS server.
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={handleSaveServerUrl} className="space-y-3">
+          <label className="block space-y-1">
+            <span className="text-xs font-semibold text-[#17152B]/80">Live Server URL (HTTPS)</span>
+            <input
+              type="url"
+              value={serverUrlInput}
+              onChange={(e) => setServerUrlInput(e.target.value)}
+              placeholder="https://your-published-app.run.app"
+              className="min-h-[46px] w-full rounded-xl border border-slate-200 px-3.5 text-sm"
+            />
+          </label>
+          {serverStatus && (
+            <p
+              className={`rounded-xl px-3.5 py-2 text-xs font-medium ${
+                serverStatus.type === 'ok'
+                  ? 'bg-emerald-50 text-emerald-800'
+                  : 'bg-red-50 text-red-700'
+              }`}
+            >
+              {serverStatus.text}
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2.5">
+            <button
+              type="submit"
+              style={{ backgroundColor: branding.primaryColor }}
+              className="min-h-[44px] rounded-xl px-5 text-sm font-semibold text-white hover:opacity-95"
+            >
+              Save Server URL
+            </button>
+            {serverUrlInput && (
+              <button
+                type="button"
+                onClick={handleClearServerUrl}
+                className="min-h-[44px] rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-[#17152B]/80 hover:bg-slate-50"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+        </form>
+      </section>
+
       {/* Storage Management */}
       <section className="rounded-3xl border border-slate-200 bg-white p-5 space-y-3">
         <div className="flex items-center gap-2.5">
@@ -245,7 +360,9 @@ export function SettingsView({
         <p className="text-sm text-[#17152B]/75 tabular-nums">
           {storage
             ? `${storage.videoCount} videos uploaded · ${formatBytes(storage.totalBytes)} used of ${formatBytes(storage.quotaBytes)}`
-            : 'Loading storage usage...'}
+            : storageUnavailable
+              ? 'Connect a live backend server above to view server storage usage.'
+              : 'Loading storage usage...'}
         </p>
         <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F5F3FF]">
           <div
@@ -277,7 +394,7 @@ export function SettingsView({
         >
           <BookOpen className="h-6 w-6 shrink-0" style={{ color: branding.primaryColor }} />
           <div>
-            <p className="font-display text-sm font-bold text-[#17152B]">Meta Setup Guide</p>
+            <p className="font-display text-sm font-bold text-[#17152B]">Meta &amp; TikTok Setup Guide</p>
             <p className="mt-0.5 text-xs text-[#17152B]/70">
               Step-by-step Developer App, OAuth redirect URLs, permissions, and deployment.
             </p>

@@ -6,6 +6,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { formatBytes } from '../lib/videoUtils.ts';
+import { apiUrl } from '../lib/api.ts';
 import type { BrandingConfig, PublishJobView } from '../types.ts';
 
 interface AdminPanelViewProps {
@@ -50,7 +51,7 @@ export function AdminPanelView({
     setErr(null);
     try {
       const headers = await getAuthHeader();
-      const resp = await fetch('/api/admin/overview', { headers });
+      const resp = await fetch(apiUrl('/api/admin/overview'), { headers });
       if (!resp.ok) {
         const data = (await resp.json().catch(() => ({}))) as { error?: string };
         throw new Error(data.error || 'Could not load admin overview.');
@@ -104,7 +105,7 @@ export function AdminPanelView({
   const handleRetryJob = async (jobId: string) => {
     try {
       const headers = await getAuthHeader();
-      const resp = await fetch(`/api/admin/jobs/${encodeURIComponent(jobId)}/retry`, {
+      const resp = await fetch(apiUrl(`/api/admin/jobs/${encodeURIComponent(jobId)}/retry`), {
         method: 'POST',
         headers,
       });

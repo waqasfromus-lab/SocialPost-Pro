@@ -237,7 +237,7 @@ export function renderOAuthCallbackHtml(
   const label =
     provider === 'tiktok' ? 'TikTok' : provider === 'instagram' ? 'Instagram' : 'Meta';
   const statusText = success
-    ? `Your ${label} login was verified. Choose the accounts you want to connect in the app.`
+    ? `Your ${label} account was verified and automatically connected! Returning to SocialPost Pro...`
     : 'Connection could not be completed. You can close this window and try again.';
 
   return `<!doctype html>

@@ -4,6 +4,7 @@ import {
   CalendarClock,
   Check,
   CheckCircle2,
+  Cloud,
   ExternalLink,
   Eye,
   Film,
@@ -11,6 +12,7 @@ import {
   Loader2,
   RefreshCw,
   Save,
+  Scissors,
   Send,
   Smartphone,
   Sparkles,
@@ -19,7 +21,10 @@ import {
   X,
 } from 'lucide-react';
 import { FacebookIcon, InstagramIcon, PlatformIcon, TikTokIcon } from './BrandIcons.tsx';
-import { extractVideoMetadata, formatBytes, formatDuration } from '../lib/videoUtils.ts';
+import { MediaEditorModal } from './MediaEditorModal.tsx';
+import { extractMediaMetadata, formatBytes, formatDuration } from '../lib/videoUtils.ts';
+import { uploadMediaToDrive } from '../lib/googleDrive.ts';
+import { apiUrl, isStandaloneWithoutBackend } from '../lib/api.ts';
 import type {
   AppTab,
   BrandingConfig,
@@ -41,6 +46,8 @@ interface CreatePostWizardProps {
   metaConfig: MetaConfigStatus | null;
   initialVideo: VideoAsset | null;
   initialDraft: SocialPostRecord | null;
+  driveToken?: string | null;
+  onDriveAuthExpired?: () => void;
   onAddVideo: (video: VideoAsset) => Promise<void>;
   onSavePost: (post: SocialPostRecord) => Promise<void>;
   onNavigate: (tab: AppTab) => void;
@@ -68,6 +75,8 @@ export function CreatePostWizard({
   metaConfig,
   initialVideo,
   initialDraft,
+  driveToken,
+  onDriveAuthExpired,
   onAddVideo,
   onSavePost,
   onNavigate,
@@ -90,6 +99,8 @@ export function CreatePostWizard({
   );
   const [showLibraryPicker, setShowLibraryPicker] = useState(false);
   const [uploadingVideo, setUploadingVideo] = useState(false);
+  const [editorFile, setEditorFile] = useState<File | null>(null);
+  const [lastLocalFile, setLastLocalFile] = useState<File | null>(null);
 
   const [productName, setProductName] = useState(initialDraft?.productName || '');
   const [captionCommon, setCaptionCommon] = useState(
@@ -163,7 +174,7 @@ export function CreatePostWizard({
 
     const timer = window.setInterval(async () => {
       try {
-        const resp = await fetch(`/api/jobs/${encodeURIComponent(activeJob.id)}`, {
+        const resp = await fetch(apiUrl(`/api/jobs/${encodeURIComponent(activeJob.id)}`), {
           credentials: 'include',
         });
         if (!resp.ok) return;
@@ -184,43 +195,95 @@ export function CreatePostWizard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, activeJob?.id, activeJob?.status]);
 
+  const handlePickRawFile = (file: File | undefined) => {
+    if (!file) return;
+    setError(null);
+    setEditorFile(file);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
   const handleVideoFileSelect = async (file: File | undefined) => {
     if (!file) return;
     setError(null);
+    setToast(null);
     setUploadingVideo(true);
+    setLastLocalFile(file);
     try {
-      const meta = await extractVideoMetadata(file);
-      const formData = new FormData();
-      formData.append('video', file);
-      const authHeaders = await getAuthHeader();
-      const resp = await fetch('/api/videos/upload', {
-        method: 'POST',
-        headers: authHeaders,
-        body: formData,
-      });
-      const data = (await resp.json().catch(() => ({}))) as {
-        serverVideoId?: string;
-        streamUrl?: string;
-        error?: string;
-      };
-      if (!resp.ok || !data.serverVideoId) {
-        throw new Error(data.error || 'Could not upload selected video.');
+      const meta = await extractMediaMetadata(file);
+      const isImage = meta.mediaType === 'image';
+      const baseTitle = file.name.replace(/\.[^.]+$/, '').slice(0, 120) || (isImage ? 'Product Image' : 'Product Video');
+
+      // 1. Save to the signed-in user's Google Drive when connected
+      let driveFileId = '';
+      let driveWebViewLink = '';
+      if (driveToken) {
+        try {
+          const uploaded = await uploadMediaToDrive(driveToken, file, baseTitle);
+          driveFileId = uploaded.id;
+          driveWebViewLink = uploaded.webViewLink;
+        } catch (err) {
+          if (err instanceof Error && err.message === 'DRIVE_AUTH_EXPIRED') {
+            onDriveAuthExpired?.();
+            setToast('Google Drive session expired — reconnect in Library to resume Drive backups.');
+          }
+        }
       }
 
+      // 2. Upload to Express backend when available (needed for social publishing)
+      let serverVideoId = '';
+      let streamUrl = '';
+      let backendError = '';
+      if (!isStandaloneWithoutBackend()) {
+        try {
+          const formData = new FormData();
+          formData.append('video', file);
+          const authHeaders = await getAuthHeader();
+          const resp = await fetch(apiUrl('/api/videos/upload'), {
+            method: 'POST',
+            headers: authHeaders,
+            body: formData,
+          });
+          const data = (await resp.json().catch(() => ({}))) as {
+            serverVideoId?: string;
+            streamUrl?: string;
+            error?: string;
+          };
+          if (resp.ok && data.serverVideoId) {
+            serverVideoId = data.serverVideoId;
+            streamUrl = data.streamUrl ? apiUrl(data.streamUrl) : apiUrl(`/api/videos/${data.serverVideoId}/stream`);
+          } else {
+            backendError = data.error || 'Could not upload media to backend server.';
+          }
+        } catch (err) {
+          backendError = err instanceof Error ? err.message : 'Backend server unreachable.';
+        }
+      }
+
+      if (!serverVideoId && !driveFileId) {
+        throw new Error(backendError || 'Could not upload selected media file.');
+      }
+
+      const assetId = serverVideoId
+        ? `vid_${serverVideoId.replace(/[^a-zA-Z0-9_-]/g, '')}`
+        : `drv_${driveFileId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
       const asset: VideoAsset = {
-        id: `vid_${data.serverVideoId.replace(/[^a-zA-Z0-9_-]/g, '')}`,
-        title: file.name.replace(/\.[^.]+$/, '').slice(0, 120) || 'Product Video',
+        id: assetId,
+        title: baseTitle,
         filename: file.name.slice(0, 200),
-        mimeType: file.type || 'video/mp4',
+        mimeType: file.type || (isImage ? 'image/jpeg' : 'video/mp4'),
         fileSizeBytes: file.size,
         durationSec: meta.durationSec,
         width: meta.width,
         height: meta.height,
         aspectRatio: meta.aspectRatio,
         thumbnailUrl: meta.thumbnailUrl,
-        serverVideoId: data.serverVideoId,
-        streamUrl: data.streamUrl || `/api/videos/${data.serverVideoId}/stream`,
+        serverVideoId,
+        streamUrl: streamUrl || URL.createObjectURL(file),
         source: 'upload',
+        mediaType: isImage ? 'image' : 'video',
+        driveFileId,
+        driveWebViewLink,
         fbValid: meta.fbValid,
         igValid: meta.igValid,
         ttValid: meta.ttValid,
@@ -230,8 +293,15 @@ export function CreatePostWizard({
       await onAddVideo(asset);
       setSelectedVideo(asset);
       if (!productName) setProductName(asset.title);
+      if (driveFileId) {
+        setToast(
+          serverVideoId
+            ? `${isImage ? 'Image' : 'Video'} saved to Google Drive and ready to publish.`
+            : `${isImage ? 'Image' : 'Video'} saved to your Google Drive.`,
+        );
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load video.');
+      setError(err instanceof Error ? err.message : 'Failed to load media.');
     } finally {
       setUploadingVideo(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -247,7 +317,7 @@ export function CreatePostWizard({
     }
     setGeneratingAi(true);
     try {
-      const resp = await fetch('/api/ai/generate-caption', {
+      const resp = await fetch(apiUrl('/api/ai/generate-caption'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -441,7 +511,7 @@ export function CreatePostWizard({
         ? new Date(`${scheduleDate}T${scheduleTime}:00`).toISOString()
         : undefined;
 
-      const resp = await fetch('/api/publish', {
+      const resp = await fetch(apiUrl('/api/publish'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json', ...authHeaders },
@@ -486,7 +556,7 @@ export function CreatePostWizard({
     if (!activeJob) return;
     setError(null);
     try {
-      const resp = await fetch('/api/publish/retry', {
+      const resp = await fetch(apiUrl('/api/publish/retry'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -726,13 +796,22 @@ export function CreatePostWizard({
         </div>
 
         <div className="rounded-3xl border border-slate-200 bg-white overflow-hidden">
-          <video
-            src={selectedVideo.streamUrl}
-            poster={selectedVideo.thumbnailUrl || undefined}
-            controls
-            playsInline
-            className="w-full max-h-[420px] bg-black"
-          />
+          {selectedVideo.mediaType === 'image' || selectedVideo.mimeType.startsWith('image/') ? (
+            <img
+              src={selectedVideo.streamUrl || selectedVideo.thumbnailUrl}
+              alt={selectedVideo.title}
+              referrerPolicy="no-referrer"
+              className="w-full max-h-[420px] bg-black object-contain"
+            />
+          ) : (
+            <video
+              src={selectedVideo.streamUrl}
+              poster={selectedVideo.thumbnailUrl || undefined}
+              controls
+              playsInline
+              className="w-full max-h-[420px] bg-black"
+            />
+          )}
 
           <div className="p-5 sm:p-6 space-y-5">
             <div>
@@ -890,21 +969,30 @@ export function CreatePostWizard({
           <input
             ref={fileInputRef}
             type="file"
-            accept="video/mp4,video/quicktime,video/webm,video/x-m4v,video/3gpp,video/*"
+            accept="video/mp4,video/quicktime,video/webm,video/x-m4v,video/3gpp,video/*,image/jpeg,image/png,image/webp"
             className="hidden"
-            onChange={(e) => void handleVideoFileSelect(e.target.files?.[0])}
+            onChange={(e) => handlePickRawFile(e.target.files?.[0])}
           />
 
           <div className="rounded-3xl border border-slate-200 bg-white overflow-hidden">
             {selectedVideo ? (
               <div>
-                <video
-                  src={selectedVideo.streamUrl}
-                  poster={selectedVideo.thumbnailUrl || undefined}
-                  controls
-                  playsInline
-                  className="w-full max-h-[380px] bg-black"
-                />
+                {selectedVideo.mediaType === 'image' || selectedVideo.mimeType.startsWith('image/') ? (
+                  <img
+                    src={selectedVideo.streamUrl || selectedVideo.thumbnailUrl}
+                    alt={selectedVideo.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full max-h-[380px] bg-black object-contain"
+                  />
+                ) : (
+                  <video
+                    src={selectedVideo.streamUrl}
+                    poster={selectedVideo.thumbnailUrl || undefined}
+                    controls
+                    playsInline
+                    className="w-full max-h-[380px] bg-black"
+                  />
+                )}
                 <div className="p-4 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -912,13 +1000,19 @@ export function CreatePostWizard({
                         {selectedVideo.title}
                       </p>
                       <p className="mt-0.5 text-xs text-[#17152B]/65 tabular-nums">
-                        {formatDuration(selectedVideo.durationSec)} ·{' '}
+                        {selectedVideo.mediaType === 'image' ? 'Image' : formatDuration(selectedVideo.durationSec)} ·{' '}
                         {selectedVideo.width > 0
                           ? `${selectedVideo.width}×${selectedVideo.height}`
                           : 'Unknown res'}{' '}
                         · {selectedVideo.aspectRatio} · {formatBytes(selectedVideo.fileSizeBytes)}
                       </p>
                     </div>
+                    {selectedVideo.driveFileId && (
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700">
+                        <Cloud className="h-3 w-3" />
+                        Drive
+                      </span>
+                    )}
                   </div>
                   <p
                     className={`text-xs font-medium ${
@@ -929,17 +1023,30 @@ export function CreatePostWizard({
                   >
                     {selectedVideo.validationNote}
                   </p>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
+                    {lastLocalFile && (
+                      <button
+                        type="button"
+                        onClick={() => setEditorFile(lastLocalFile)}
+                        className="min-h-[42px] rounded-xl bg-[#17152B] px-3 text-xs font-semibold text-white flex items-center gap-1.5"
+                      >
+                        <Scissors className="h-3.5 w-3.5" />
+                        <span>Edit</span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       className="min-h-[42px] flex-1 rounded-xl bg-[#F5F3FF] px-3 text-xs font-semibold text-[#17152B]"
                     >
-                      Replace Video
+                      Replace Media
                     </button>
                     <button
                       type="button"
-                      onClick={() => setSelectedVideo(null)}
+                      onClick={() => {
+                        setSelectedVideo(null);
+                        setLastLocalFile(null);
+                      }}
                       className="min-h-[42px] rounded-xl bg-red-50 px-3 text-xs font-semibold text-red-700 flex items-center gap-1"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -958,10 +1065,10 @@ export function CreatePostWizard({
                 </div>
                 <div>
                   <h2 className="font-display text-base font-bold text-[#17152B]">
-                    Select Product Video
+                    Select Product Video or Image
                   </h2>
                   <p className="mt-1 text-xs text-[#17152B]/65">
-                    MP4 or MOV recommended for Facebook, Instagram Reels, and TikTok.
+                    Edit before uploading (or skip editing). Auto-saved to your Google Drive when signed in with Google.
                   </p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1448,6 +1555,23 @@ export function CreatePostWizard({
             )}
           </div>
         </div>
+      )}
+
+      {editorFile && (
+        <MediaEditorModal
+          file={editorFile}
+          primaryColor={branding.primaryColor}
+          title="Edit Before Upload"
+          onCancel={() => setEditorFile(null)}
+          onSkip={(originalFile) => {
+            setEditorFile(null);
+            void handleVideoFileSelect(originalFile);
+          }}
+          onComplete={(finalFile) => {
+            setEditorFile(null);
+            void handleVideoFileSelect(finalFile);
+          }}
+        />
       )}
     </div>
   );
