@@ -7,6 +7,9 @@ on:
       - master
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -15,10 +18,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 22
+      - name: Setup Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Setup Java 21
         uses: actions/setup-java@v4
@@ -26,22 +29,11 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK 35 platform and build tools
-        run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Install project dependencies
+      - name: Install dependencies
         run: npm install --legacy-peer-deps
 
       - name: Build web app
         run: npm run build
-
-      - name: Install Capacitor Android tooling
-        run: npm install --no-save --legacy-peer-deps @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
 
       - name: Apply optional APP_SERVER_URL override
         env:
@@ -60,18 +52,39 @@ jobs:
             '
           fi
 
-      - name: Generate and sync Android project
+      - name: Ensure Capacitor Android project and sync web assets
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
 
+      - name: Configure Android SDK and accept licenses
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -z "$SDK_ROOT" ] || [ ! -d "$SDK_ROOT" ]; then
+            echo "Android SDK directory not found. Set ANDROID_HOME or ANDROID_SDK_ROOT."
+            exit 1
+          fi
+          echo "Using Android SDK at: $SDK_ROOT"
+          SDKMANAGER="$(command -v sdkmanager || find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          if [ -n "$SDKMANAGER" ]; then
+            chmod +x "$SDKMANAGER" || true
+            yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null 2>&1 || true
+            if [ ! -d "$SDK_ROOT/platforms/android-35" ] || [ ! -d "$SDK_ROOT/build-tools/35.0.0" ]; then
+              "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platforms;android-35" "build-tools;35.0.0"
+            fi
+          fi
+          echo "sdk.dir=$SDK_ROOT" > android/local.properties
+
       - name: Build Debug APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Verify APK output
+        run: ls -lh android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -81,7 +94,9 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Add download note to summary
+      - name: Add download instructions to job summary
         run: |
-          echo "### SocialPost Pro APK Build Complete" >> "$GITHUB_STEP_SUMMARY"
-          echo "Download **socialpost-pro-debug-apk** from the **Artifacts** section above, unzip it, and install \`app-debug.apk\` on your Android device." >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "### SocialPost Pro APK Build Complete"
+            echo "Download **socialpost-pro-debug-apk** from the **Artifacts** section, unzip it, and install \`app-debug.apk\` on your Android phone."
+          } >> "$GITHUB_STEP_SUMMARY"
