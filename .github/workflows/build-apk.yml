@@ -1,0 +1,87 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 35 platform and build tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Install project dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Install Capacitor Android tooling
+        run: npm install --no-save --legacy-peer-deps @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+
+      - name: Apply optional APP_SERVER_URL override
+        env:
+          APP_SERVER_URL: ${{ vars.APP_SERVER_URL }}
+        run: |
+          if [ -n "$APP_SERVER_URL" ]; then
+            node --input-type=module -e '
+              import fs from "node:fs";
+              const cfg = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
+              const cleaned = process.env.APP_SERVER_URL.trim().replace(/\/+$/, "");
+              cfg.server = cfg.server || {};
+              cfg.server.url = cleaned;
+              const host = new URL(cleaned).hostname;
+              cfg.server.allowNavigation = Array.from(new Set([host, ...(cfg.server.allowNavigation || [])]));
+              fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg, null, 2) + "\n");
+            '
+          fi
+
+      - name: Generate and sync Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: socialpost-pro-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Add download note to summary
+        run: |
+          echo "### SocialPost Pro APK Build Complete" >> "$GITHUB_STEP_SUMMARY"
+          echo "Download **socialpost-pro-debug-apk** from the **Artifacts** section above, unzip it, and install \`app-debug.apk\` on your Android device." >> "$GITHUB_STEP_SUMMARY"
