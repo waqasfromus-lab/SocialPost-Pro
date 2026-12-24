@@ -12783,6 +12783,21 @@ var UserCheck = createLucideIcon("user-check", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var User$1 = createLucideIcon("user", [["path", {
+	d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",
+	key: "975kel"
+}], ["circle", {
+	cx: "12",
+	cy: "7",
+	r: "4",
+	key: "17ys0d"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Users = createLucideIcon("users", [
 	["path", {
 		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
@@ -50855,9 +50870,11 @@ var db = initializeFirestore(app, {
 	ignoreUndefinedProperties: true
 }, firebase_applet_config_default.firestoreDatabaseId || "ai-studio-2424c0ac-9187-417c-9588-6f01ddb8dc55");
 var auth = getAuth(app);
-var googleProvider = new GoogleAuthProvider();
-googleProvider.addScope("https://www.googleapis.com/auth/drive.file");
-googleProvider.setCustomParameters({ prompt: "select_account" });
+var googleSignInProvider = new GoogleAuthProvider();
+googleSignInProvider.setCustomParameters({ prompt: "select_account" });
+var googleDriveProvider = new GoogleAuthProvider();
+googleDriveProvider.addScope("https://www.googleapis.com/auth/drive.file");
+googleDriveProvider.setCustomParameters({ prompt: "consent select_account" });
 var cachedDriveAccessToken = null;
 function setDriveAccessToken(token) {
 	cachedDriveAccessToken = token;
@@ -51397,8 +51414,9 @@ var ErrorBoundary = class extends import_react.Component {
 	}
 };
 // src/components/WelcomeScreen.tsx
-function WelcomeScreen({ branding, signingIn, authError, authErrorCode, authNotice, onClearMessages, onGoogleSignIn, onEmailSignIn, onEmailSignUp, onPasswordReset }) {
+function WelcomeScreen({ branding, signingIn, authError, authErrorCode, authNotice, savedAccounts = [], onClearMessages, onGoogleSignIn, onEmailSignIn, onEmailSignUp, onPasswordReset }) {
 	const emailInputRef = import_react.useRef(null);
+	const passwordInputRef = import_react.useRef(null);
 	const [mode, setMode] = import_react.useState("signin");
 	const [fullName, setFullName] = import_react.useState("");
 	const [email, setEmail] = import_react.useState("");
@@ -51406,9 +51424,22 @@ function WelcomeScreen({ branding, signingIn, authError, authErrorCode, authNoti
 	const [showPassword, setShowPassword] = import_react.useState(false);
 	const [copiedDomain, setCopiedDomain] = import_react.useState(false);
 	const currentHost = typeof window !== "undefined" && window.location.hostname ? window.location.hostname : "localhost";
+	const isOAuthTestingOrBlocked = Boolean(authErrorCode === "auth/popup-closed-by-user" || authErrorCode === "auth/cancelled-popup-request" || authErrorCode === "auth/user-cancelled" || authError && (authError.includes("403") || authError.includes("Testing")));
 	const handleModeSwitch = (nextMode) => {
 		setMode(nextMode);
 		onClearMessages();
+	};
+	const handleSelectSavedAccount = (targetEmail) => {
+		setMode("signin");
+		setEmail(targetEmail);
+		onClearMessages();
+		window.setTimeout(() => {
+			passwordInputRef.current?.scrollIntoView({
+				behavior: "smooth",
+				block: "center"
+			});
+			passwordInputRef.current?.focus();
+		}, 150);
 	};
 	const handleCopyDomain = async () => {
 		try {
@@ -51509,7 +51540,7 @@ function WelcomeScreen({ branding, signingIn, authError, authErrorCode, authNoti
 									children: "Set / Reset Password"
 								})]
 							}),
-							(authErrorCode === "auth/unauthorized-domain" || authErrorCode === "auth/popup-blocked" || authErrorCode === "auth/operation-not-supported-in-this-environment") && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							(authErrorCode === "auth/unauthorized-domain" || authErrorCode === "auth/popup-blocked" || authErrorCode === "auth/operation-not-supported-in-this-environment" || authErrorCode === "apk/google-webview") && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex flex-wrap gap-2",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
@@ -51522,6 +51553,22 @@ function WelcomeScreen({ branding, signingIn, authError, authErrorCode, authNoti
 									onClick: () => void handleCopyDomain(),
 									className: "min-h-[36px] rounded-lg border border-red-200 bg-white px-3 text-xs font-semibold text-[#17152B] flex items-center gap-1.5",
 									children: [copiedDomain ? /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "h-3.5 w-3.5 text-emerald-600" }) : /* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: copiedDomain ? "Copied" : `Copy "${currentHost}"` })]
+								})]
+							}),
+							isOAuthTestingOrBlocked && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap gap-2",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+									href: "https://console.cloud.google.com/auth/audience?project=reverberant-aria-tbpf3",
+									target: "_blank",
+									rel: "noreferrer",
+									style: { backgroundColor: branding.primaryColor },
+									className: "min-h-[36px] rounded-lg px-3 text-xs font-semibold text-white inline-flex items-center gap-1.5",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Open Google Cloud Audience" }), /* @__PURE__ */ import_jsx_runtime.jsx(ExternalLink, { className: "h-3.5 w-3.5" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+									type: "button",
+									onClick: handleFocusEmail,
+									className: "min-h-[36px] rounded-lg border border-red-200 bg-white px-3 text-xs font-semibold text-[#17152B]",
+									children: "Use Email & Password"
 								})]
 							}),
 							(authErrorCode === "auth/invalid-credential" || authErrorCode === "auth/wrong-password" || authErrorCode === "auth/user-not-found") && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -51581,10 +51628,38 @@ function WelcomeScreen({ branding, signingIn, authError, authErrorCode, authNoti
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "flex-1 border-t border-slate-200" }),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "px-3 text-[11px] font-semibold uppercase tracking-wider text-[#17152B]/45",
-								children: "Or use email"
+								children: "Or use Gmail & password"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "flex-1 border-t border-slate-200" })
 						]
+					}),
+					savedAccounts.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-[11px] font-semibold text-[#17152B]/65",
+							children: "Quick Switch Gmail Account"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: "flex flex-wrap gap-2",
+							children: savedAccounts.map((acc) => {
+								const selected = email.toLowerCase() === acc.email.toLowerCase();
+								return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => handleSelectSavedAccount(acc.email),
+									className: `min-h-[38px] rounded-xl border px-3 py-1.5 text-left text-xs transition-colors flex items-center gap-2 ${selected ? "border-[#6D28D9] bg-[#F5F3FF] text-[#17152B]" : "border-slate-200 bg-slate-50/70 text-[#17152B]/85 hover:bg-[#F5F3FF]/60"}`,
+									children: [
+										acc.isAdmin ? /* @__PURE__ */ import_jsx_runtime.jsx(Shield, { className: "h-3.5 w-3.5 shrink-0 text-[#6D28D9]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(User$1, { className: "h-3.5 w-3.5 shrink-0 text-[#17152B]/60" }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "max-w-[180px] truncate font-medium",
+											children: acc.email
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: `rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase ${acc.isAdmin ? "bg-[#6D28D9] text-white" : "bg-slate-200/80 text-[#17152B]/75"}`,
+											children: acc.isAdmin ? "Admin" : "User"
+										})
+									]
+								}, acc.email);
+							})
+						})]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 						onSubmit: (e) => void handleSubmit(e),
@@ -51639,6 +51714,7 @@ function WelcomeScreen({ branding, signingIn, authError, authErrorCode, authNoti
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "relative",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
+										ref: passwordInputRef,
 										type: showPassword ? "text" : "password",
 										required: true,
 										minLength: 6,
@@ -51674,7 +51750,7 @@ function WelcomeScreen({ branding, signingIn, authError, authErrorCode, authNoti
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
 							className: "h-4 w-4 shrink-0 mt-0.5",
 							style: { color: branding.primaryColor }
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "Signing in with Google connects your own Google Drive to store, rename, edit, and delete only the videos and images uploaded through this app." })]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "Sign in with Google opens your Gmail account chooser—select your admin Gmail for Admin Panel or any other Gmail for User Dashboard. Google Drive backup can be connected inside Video Library." })]
 					})
 				]
 			})]
@@ -57375,6 +57451,7 @@ var DEFAULT_SETTINGS = {
 	notifyOnFail: true,
 	defaultAccountIds: []
 };
+var ADMIN_EMAIL = "lessforall.online@gmail.com";
 var DEV_CALLBACK_URL = "https://ais-dev-cqjjpfmtueue2roae4djun-1025995852454.asia-east1.run.app/auth/callback";
 var SHARED_CALLBACK_URL = "https://ais-pre-cqjjpfmtueue2roae4djun-1025995852454.asia-east1.run.app/auth/callback";
 var TIKTOK_DEV_CALLBACK_URL = "https://ais-dev-cqjjpfmtueue2roae4djun-1025995852454.asia-east1.run.app/auth/tiktok/callback";
@@ -57656,6 +57733,32 @@ var BOTTOM_NAV_ITEMS = [
 function sanitizeDocId(raw) {
 	return raw.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 120) || "item_1";
 }
+var RECENT_ACCOUNTS_KEY = "socialpost_recent_accounts_v1";
+function loadSavedAccounts() {
+	if (typeof window === "undefined") return [];
+	try {
+		const raw = window.localStorage.getItem(RECENT_ACCOUNTS_KEY);
+		if (!raw) return [];
+		const parsed = JSON.parse(raw);
+		if (!Array.isArray(parsed)) return [];
+		return parsed.filter((item) => typeof item === "object" && item !== null && typeof item.email === "string" && item.email.includes("@")).slice(0, 6);
+	} catch {
+		return [];
+	}
+}
+function rememberAccountChoice(signedInUser) {
+	const email = signedInUser.email?.trim();
+	if (!email) return loadSavedAccounts();
+	const updated = [{
+		email,
+		displayName: signedInUser.displayName?.trim() || email.split("@")[0] || "Account",
+		isAdmin: email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
+	}, ...loadSavedAccounts().filter((item) => item.email.toLowerCase() !== email.toLowerCase())].slice(0, 6);
+	if (typeof window !== "undefined") try {
+		window.localStorage.setItem(RECENT_ACCOUNTS_KEY, JSON.stringify(updated));
+	} catch {}
+	return updated;
+}
 function getFirebaseAuthCode(err) {
 	return typeof err === "object" && err !== null && "code" in err ? String(err.code) : "";
 }
@@ -57666,27 +57769,32 @@ function getRuntimeHostname() {
 function formatFirebaseAuthError(err) {
 	const code = getFirebaseAuthCode(err);
 	const host = getRuntimeHostname();
+	const rawMsg = err instanceof Error ? err.message : "";
+	if (rawMsg.includes("access_denied") || rawMsg.includes("403")) return `Google blocked this Gmail (Error 403: access_denied) because the project's Google Auth Audience is still in "Testing" mode. Click "Open Google Cloud Audience" below to either Publish App or add ${ADMIN_EMAIL} to Test Users — or sign in right below with Email & Password.`;
 	switch (code) {
-		case "auth/unauthorized-domain": return `Google Sign-In is not authorized for "${host}" yet. Use Email & Password below right now (works directly inside the APK), or add "${host}" in Firebase Console > Authentication > Settings > Authorized domains for browser sign-in.`;
-		case "auth/operation-not-supported-in-this-environment": return "Google popup sign-in is not supported in this app view. Please sign in with Email & Password below.";
+		case "auth/unauthorized-domain": return `Google Sign-In is not authorized for "${host}" yet. Use Email & Password below (works directly inside the APK), or add "${host}" in Firebase Console > Authentication > Settings > Authorized domains.`;
+		case "auth/operation-not-supported-in-this-environment": return "Google popup sign-in is blocked in this WebView. Please sign in with Email & Password below.";
 		case "auth/operation-not-allowed": return "Email/Password sign-in is not enabled yet in Firebase Console > Authentication > Sign-in method. Please enable it and try again.";
-		case "auth/email-already-in-use": return "This email is already registered (possibly via Google Sign-In). Switch to Sign In, or tap \"Set / Reset Password\" below to create a password for Email login in the APK.";
+		case "auth/email-already-in-use": return "This email is already registered (possibly via Google Sign-In). Switch to Sign In, or tap \"Set / Reset Password\" below to create a password for Email login.";
 		case "auth/account-exists-with-different-credential": return "This email is already linked to another sign-in method. Sign in with Email & Password below, or reset your password to set one.";
 		case "auth/invalid-credential":
 		case "auth/wrong-password":
-		case "auth/user-not-found": return "Invalid email or password. If you previously signed in with Google, tap \"Forgot password?\" below to set a password for this email.";
+		case "auth/user-not-found": return "Invalid email or password. If you previously signed in with Google, tap \"Set / Reset Password\" below to set a password for this email.";
 		case "auth/weak-password": return "Password is too weak. Please use at least 6 characters.";
 		case "auth/invalid-email": return "Please enter a valid email address.";
 		case "auth/popup-blocked": return "Sign-in popup was blocked. Please allow popups or use Email & Password sign-in below.";
-		case "auth/popup-closed-by-user": return "Google sign-in popup was closed before completing.";
+		case "auth/popup-closed-by-user":
+		case "auth/cancelled-popup-request":
+		case "auth/user-cancelled": return "Google sign-in popup closed or was blocked (Error 403 Testing mode if Google showed Access Blocked). You can fix it in Google Cloud Audience below or use Email & Password.";
 		case "auth/too-many-requests": return "Too many attempts. Please wait a moment and try again.";
 		case "auth/network-request-failed": return "Network error. Please check your internet connection and try again.";
-		default: return err instanceof Error ? err.message : "Authentication failed. Please try again.";
+		default: return rawMsg || "Authentication failed. Please try again.";
 	}
 }
 function AppInner() {
 	const [authReady, setAuthReady] = import_react.useState(false);
 	const [user, setUser] = import_react.useState(null);
+	const [savedAccounts, setSavedAccounts] = import_react.useState(() => loadSavedAccounts());
 	const [showWelcome, setShowWelcome] = import_react.useState(true);
 	const [signingIn, setSigningIn] = import_react.useState(false);
 	const [authError, setAuthError] = import_react.useState(null);
@@ -57775,6 +57883,7 @@ function AppInner() {
 			setUser(nextUser);
 			setAuthReady(true);
 			if (nextUser) {
+				setSavedAccounts(rememberAccountChoice(nextUser));
 				setShowWelcome(false);
 				if (initialRoutedUidRef.current !== nextUser.uid) {
 					initialRoutedUidRef.current = nextUser.uid;
@@ -57928,14 +58037,15 @@ function AppInner() {
 		setAuthError(null);
 		setAuthErrorCode(null);
 		setAuthNotice(null);
+		if (isCapacitorNativeOrigin()) {
+			setAuthErrorCode("apk/google-webview");
+			setAuthError("Inside the Android APK, Google blocks embedded WebView popups. Sign in directly below with your Gmail & Password (tap any saved Gmail chip below, or tap \"Set / Reset Password\" once if you created this Gmail via Google). Google 1-Tap chooser works on the Web App in Chrome.");
+			return;
+		}
 		setSigningIn(true);
 		try {
-			const result = await signInWithPopup(auth, googleProvider);
-			const credential = GoogleAuthProvider.credentialFromResult(result);
-			if (credential?.accessToken) {
-				setDriveAccessToken(credential.accessToken);
-				setDriveToken(credential.accessToken);
-			}
+			const result = await signInWithPopup(auth, googleSignInProvider);
+			setSavedAccounts(rememberAccountChoice(result.user));
 			initialRoutedUidRef.current = result.user.uid;
 			setVerifyBannerDismissed(false);
 			setShowWelcome(false);
@@ -57953,8 +58063,12 @@ function AppInner() {
 	}, []);
 	const handleConnectDrive = import_react.useCallback(async () => {
 		setDriveError(null);
+		if (isCapacitorNativeOrigin()) {
+			setDriveError("Google Drive popup sign-in is blocked inside Android WebView. Open the Web App in Chrome to connect Google Drive backup; media editing and publishing still work normally inside the APK.");
+			return null;
+		}
 		try {
-			const result = await signInWithPopup(auth, googleProvider);
+			const result = await signInWithPopup(auth, googleDriveProvider);
 			const credential = GoogleAuthProvider.credentialFromResult(result);
 			if (credential?.accessToken) {
 				setDriveAccessToken(credential.accessToken);
@@ -57975,6 +58089,7 @@ function AppInner() {
 		setSigningIn(true);
 		try {
 			const cred = await signInWithEmailAndPassword(auth, email, password);
+			setSavedAccounts(rememberAccountChoice(cred.user));
 			initialRoutedUidRef.current = cred.user.uid;
 			setVerifyBannerDismissed(false);
 			setShowWelcome(false);
@@ -57994,12 +58109,13 @@ function AppInner() {
 		try {
 			const cred = await createUserWithEmailAndPassword(auth, email, password);
 			if (name) await updateProfile(cred.user, { displayName: name });
+			setSavedAccounts(rememberAccountChoice(cred.user));
 			try {
 				await sendEmailVerification(cred.user);
 			} catch {}
 			initialRoutedUidRef.current = cred.user.uid;
 			setVerifyBannerDismissed(false);
-			setVerifyMessage("Verification link sent to your email. Verify to enable cloud sync & admin access.");
+			setVerifyMessage("Verification link sent! Open ONLY the latest email in your inbox, tap the link in Chrome, then tap Refresh Status.");
 			setShowWelcome(false);
 			routeAfterLogin(cred.user);
 		} catch (err) {
@@ -58376,6 +58492,7 @@ function AppInner() {
 		authError,
 		authErrorCode,
 		authNotice,
+		savedAccounts,
 		onClearMessages: handleClearAuthMessages,
 		onGoogleSignIn: () => void handleGoogleSignIn(),
 		onEmailSignIn: handleEmailSignIn,
@@ -58525,10 +58642,10 @@ function AppInner() {
 									className: "space-y-0.5",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: "text-sm font-semibold text-[#17152B]",
-										children: "Verify your email to enable cloud sync & admin access"
+										children: user.email?.toLowerCase() === "lessforall.online@gmail.com".toLowerCase() ? `Verify admin email (${user.email}) to unlock Admin Panel & Cloud Sync` : "Verify your email to enable cloud sync"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: "text-xs text-[#17152B]/75",
-										children: verifyMessage || `We sent a verification link to ${user.email}. Click it, then tap Refresh Status.`
+										children: verifyMessage || `Open the newest verification email sent to ${user.email} in Chrome (if an older link says invalid, tap Resend Email), then tap Refresh Status.`
 									})]
 								})]
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {

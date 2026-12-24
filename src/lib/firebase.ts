@@ -22,9 +22,17 @@ export const db = initializeFirestore(
   FIRESTORE_DATABASE_ID,
 );
 export const auth = getAuth(app);
-export const googleProvider = new GoogleAuthProvider();
-googleProvider.addScope('https://www.googleapis.com/auth/drive.file');
-googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+// Primary Google Sign-In provider (basic email/profile only; shows full Gmail account chooser without Drive verification blocks)
+export const googleSignInProvider = new GoogleAuthProvider();
+googleSignInProvider.setCustomParameters({ prompt: 'select_account' });
+
+// Separate Google Drive provider used only when the user connects Google Drive backup from Library
+export const googleDriveProvider = new GoogleAuthProvider();
+googleDriveProvider.addScope('https://www.googleapis.com/auth/drive.file');
+googleDriveProvider.setCustomParameters({ prompt: 'consent select_account' });
+
+export const googleProvider = googleSignInProvider;
 
 // In-memory Google Drive access token cache (never stored in localStorage/sessionStorage)
 let cachedDriveAccessToken: string | null = null;

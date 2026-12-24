@@ -949,6 +949,10 @@
     max-width: 160px;
   }
 
+  .max-w-\[180px\] {
+    max-width: 180px;
+  }
+
   .max-w-full {
     max-width: 100%;
   }
@@ -1592,6 +1596,26 @@
 
   .bg-red-600 {
     background-color: var(--color-red-600);
+  }
+
+  .bg-slate-50\/70 {
+    background-color: #f8fafcb3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-slate-50\/70 {
+      background-color: color-mix(in oklab, var(--color-slate-50) 70%, transparent);
+    }
+  }
+
+  .bg-slate-200\/80 {
+    background-color: #e2e8f0cc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-slate-200\/80 {
+      background-color: color-mix(in oklab, var(--color-slate-200) 80%, transparent);
+    }
   }
 
   .bg-transparent {
@@ -2431,6 +2455,10 @@
 
     .hover\:bg-\[\#F5F3FF\]\/50:hover {
       background-color: oklab(96.9143% .00646919 -.0146985 / .5);
+    }
+
+    .hover\:bg-\[\#F5F3FF\]\/60:hover {
+      background-color: oklab(96.9143% .00646919 -.0146985 / .6);
     }
 
     .hover\:bg-amber-100:hover {

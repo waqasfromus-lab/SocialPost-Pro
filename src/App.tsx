@@ -44,7 +44,8 @@ import {
   db,
   getDriveAccessToken,
   getInitialBranding,
-  googleProvider,
+  googleDriveProvider,
+  googleSignInProvider,
   handleFirestoreError,
   OperationType,
   setDriveAccessToken,
@@ -54,7 +55,7 @@ import {
   renameDriveFile,
   resetDriveFolderCache,
 } from './lib/googleDrive.ts';
-import { apiUrl, isStandaloneWithoutBackend } from './lib/api.ts';
+import { apiUrl, isCapacitorNativeOrigin, isStandaloneWithoutBackend } from './lib/api.ts';
 import { ErrorBoundary, SocialPostLogoMark } from './components/BrandIcons.tsx';
 import { WelcomeScreen } from './components/WelcomeScreen.tsx';
 import { HomeView } from './components/HomeView.tsx';
@@ -91,6 +92,57 @@ function sanitizeDocId(raw: string): string {
   return raw.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 120) || 'item_1';
 }
 
+export interface SavedAccountChoice {
+  email: string;
+  displayName: string;
+  isAdmin: boolean;
+}
+
+const RECENT_ACCOUNTS_KEY = 'socialpost_recent_accounts_v1';
+
+function loadSavedAccounts(): SavedAccountChoice[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(RECENT_ACCOUNTS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(
+        (item): item is SavedAccountChoice =>
+          typeof item === 'object' &&
+          item !== null &&
+          typeof (item as SavedAccountChoice).email === 'string' &&
+          (item as SavedAccountChoice).email.includes('@'),
+      )
+      .slice(0, 6);
+  } catch {
+    return [];
+  }
+}
+
+function rememberAccountChoice(signedInUser: User): SavedAccountChoice[] {
+  const email = signedInUser.email?.trim();
+  if (!email) return loadSavedAccounts();
+  const nextItem: SavedAccountChoice = {
+    email,
+    displayName: signedInUser.displayName?.trim() || email.split('@')[0] || 'Account',
+    isAdmin: email.toLowerCase() === ADMIN_EMAIL.toLowerCase(),
+  };
+  const existing = loadSavedAccounts().filter(
+    (item) => item.email.toLowerCase() !== email.toLowerCase(),
+  );
+  const updated = [nextItem, ...existing].slice(0, 6);
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(RECENT_ACCOUNTS_KEY, JSON.stringify(updated));
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+  return updated;
+}
+
 function getFirebaseAuthCode(err: unknown): string {
   return typeof err === 'object' && err !== null && 'code' in err
     ? String((err as { code: unknown }).code)
@@ -107,21 +159,25 @@ function getRuntimeHostname(): string {
 function formatFirebaseAuthError(err: unknown): string {
   const code = getFirebaseAuthCode(err);
   const host = getRuntimeHostname();
+  const rawMsg = err instanceof Error ? err.message : '';
+  if (rawMsg.includes('access_denied') || rawMsg.includes('403')) {
+    return `Google blocked this Gmail (Error 403: access_denied) because the project's Google Auth Audience is still in "Testing" mode. Click "Open Google Cloud Audience" below to either Publish App or add ${ADMIN_EMAIL} to Test Users — or sign in right below with Email & Password.`;
+  }
   switch (code) {
     case 'auth/unauthorized-domain':
-      return `Google Sign-In is not authorized for "${host}" yet. Use Email & Password below right now (works directly inside the APK), or add "${host}" in Firebase Console > Authentication > Settings > Authorized domains for browser sign-in.`;
+      return `Google Sign-In is not authorized for "${host}" yet. Use Email & Password below (works directly inside the APK), or add "${host}" in Firebase Console > Authentication > Settings > Authorized domains.`;
     case 'auth/operation-not-supported-in-this-environment':
-      return 'Google popup sign-in is not supported in this app view. Please sign in with Email & Password below.';
+      return 'Google popup sign-in is blocked in this WebView. Please sign in with Email & Password below.';
     case 'auth/operation-not-allowed':
       return 'Email/Password sign-in is not enabled yet in Firebase Console > Authentication > Sign-in method. Please enable it and try again.';
     case 'auth/email-already-in-use':
-      return 'This email is already registered (possibly via Google Sign-In). Switch to Sign In, or tap "Set / Reset Password" below to create a password for Email login in the APK.';
+      return 'This email is already registered (possibly via Google Sign-In). Switch to Sign In, or tap "Set / Reset Password" below to create a password for Email login.';
     case 'auth/account-exists-with-different-credential':
       return 'This email is already linked to another sign-in method. Sign in with Email & Password below, or reset your password to set one.';
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
     case 'auth/user-not-found':
-      return 'Invalid email or password. If you previously signed in with Google, tap "Forgot password?" below to set a password for this email.';
+      return 'Invalid email or password. If you previously signed in with Google, tap "Set / Reset Password" below to set a password for this email.';
     case 'auth/weak-password':
       return 'Password is too weak. Please use at least 6 characters.';
     case 'auth/invalid-email':
@@ -129,19 +185,22 @@ function formatFirebaseAuthError(err: unknown): string {
     case 'auth/popup-blocked':
       return 'Sign-in popup was blocked. Please allow popups or use Email & Password sign-in below.';
     case 'auth/popup-closed-by-user':
-      return 'Google sign-in popup was closed before completing.';
+    case 'auth/cancelled-popup-request':
+    case 'auth/user-cancelled':
+      return 'Google sign-in popup closed or was blocked (Error 403 Testing mode if Google showed Access Blocked). You can fix it in Google Cloud Audience below or use Email & Password.';
     case 'auth/too-many-requests':
       return 'Too many attempts. Please wait a moment and try again.';
     case 'auth/network-request-failed':
       return 'Network error. Please check your internet connection and try again.';
     default:
-      return err instanceof Error ? err.message : 'Authentication failed. Please try again.';
+      return rawMsg || 'Authentication failed. Please try again.';
   }
 }
 
 function AppInner() {
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
+  const [savedAccounts, setSavedAccounts] = useState<SavedAccountChoice[]>(() => loadSavedAccounts());
   const [showWelcome, setShowWelcome] = useState(true);
   const [signingIn, setSigningIn] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -279,6 +338,7 @@ function AppInner() {
       setUser(nextUser);
       setAuthReady(true);
       if (nextUser) {
+        setSavedAccounts(rememberAccountChoice(nextUser));
         setShowWelcome(false);
         if (initialRoutedUidRef.current !== nextUser.uid) {
           initialRoutedUidRef.current = nextUser.uid;
@@ -471,14 +531,19 @@ function AppInner() {
     setAuthError(null);
     setAuthErrorCode(null);
     setAuthNotice(null);
+
+    if (isCapacitorNativeOrigin()) {
+      setAuthErrorCode('apk/google-webview');
+      setAuthError(
+        'Inside the Android APK, Google blocks embedded WebView popups. Sign in directly below with your Gmail & Password (tap any saved Gmail chip below, or tap "Set / Reset Password" once if you created this Gmail via Google). Google 1-Tap chooser works on the Web App in Chrome.',
+      );
+      return;
+    }
+
     setSigningIn(true);
     try {
-      const result = await signInWithPopup(auth, googleProvider);
-      const credential = GoogleAuthProvider.credentialFromResult(result);
-      if (credential?.accessToken) {
-        setDriveAccessToken(credential.accessToken);
-        setDriveToken(credential.accessToken);
-      }
+      const result = await signInWithPopup(auth, googleSignInProvider);
+      setSavedAccounts(rememberAccountChoice(result.user));
       initialRoutedUidRef.current = result.user.uid;
       setVerifyBannerDismissed(false);
       setShowWelcome(false);
@@ -498,8 +563,14 @@ function AppInner() {
 
   const handleConnectDrive = useCallback(async (): Promise<string | null> => {
     setDriveError(null);
+    if (isCapacitorNativeOrigin()) {
+      setDriveError(
+        'Google Drive popup sign-in is blocked inside Android WebView. Open the Web App in Chrome to connect Google Drive backup; media editing and publishing still work normally inside the APK.',
+      );
+      return null;
+    }
     try {
-      const result = await signInWithPopup(auth, googleProvider);
+      const result = await signInWithPopup(auth, googleDriveProvider);
       const credential = GoogleAuthProvider.credentialFromResult(result);
       if (credential?.accessToken) {
         setDriveAccessToken(credential.accessToken);
@@ -521,6 +592,7 @@ function AppInner() {
     setSigningIn(true);
     try {
       const cred = await signInWithEmailAndPassword(auth, email, password);
+      setSavedAccounts(rememberAccountChoice(cred.user));
       initialRoutedUidRef.current = cred.user.uid;
       setVerifyBannerDismissed(false);
       setShowWelcome(false);
@@ -543,6 +615,7 @@ function AppInner() {
       if (name) {
         await updateProfile(cred.user, { displayName: name });
       }
+      setSavedAccounts(rememberAccountChoice(cred.user));
       try {
         await sendEmailVerification(cred.user);
       } catch {
@@ -550,7 +623,9 @@ function AppInner() {
       }
       initialRoutedUidRef.current = cred.user.uid;
       setVerifyBannerDismissed(false);
-      setVerifyMessage('Verification link sent to your email. Verify to enable cloud sync & admin access.');
+      setVerifyMessage(
+        'Verification link sent! Open ONLY the latest email in your inbox, tap the link in Chrome, then tap Refresh Status.',
+      );
       setShowWelcome(false);
       routeAfterLogin(cred.user);
     } catch (err) {
@@ -975,6 +1050,7 @@ function AppInner() {
         authError={authError}
         authErrorCode={authErrorCode}
         authNotice={authNotice}
+        savedAccounts={savedAccounts}
         onClearMessages={handleClearAuthMessages}
         onGoogleSignIn={() => void handleGoogleSignIn()}
         onEmailSignIn={handleEmailSignIn}
@@ -1157,11 +1233,13 @@ function AppInner() {
                 <AlertCircle className="h-5 w-5 shrink-0 text-amber-700 mt-0.5" />
                 <div className="space-y-0.5">
                   <p className="text-sm font-semibold text-[#17152B]">
-                    Verify your email to enable cloud sync &amp; admin access
+                    {user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()
+                      ? `Verify admin email (${user.email}) to unlock Admin Panel & Cloud Sync`
+                      : 'Verify your email to enable cloud sync'}
                   </p>
                   <p className="text-xs text-[#17152B]/75">
                     {verifyMessage ||
-                      `We sent a verification link to ${user.email}. Click it, then tap Refresh Status.`}
+                      `Open the newest verification email sent to ${user.email} in Chrome (if an older link says invalid, tap Resend Email), then tap Refresh Status.`}
                   </p>
                 </div>
               </div>

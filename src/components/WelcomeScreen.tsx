@@ -3,14 +3,23 @@ import {
   ArrowRight,
   Check,
   Copy,
+  ExternalLink,
   Eye,
   EyeOff,
   Loader2,
   Mail,
+  Shield,
   ShieldCheck,
+  User as UserIcon,
 } from 'lucide-react';
 import { AppHeroLockup } from './BrandIcons.tsx';
 import type { BrandingConfig } from '../types.ts';
+
+interface SavedAccountOption {
+  email: string;
+  displayName: string;
+  isAdmin: boolean;
+}
 
 interface WelcomeScreenProps {
   branding: BrandingConfig;
@@ -18,6 +27,7 @@ interface WelcomeScreenProps {
   authError: string | null;
   authErrorCode?: string | null;
   authNotice: string | null;
+  savedAccounts?: SavedAccountOption[];
   onClearMessages: () => void;
   onGoogleSignIn: () => void;
   onEmailSignIn: (email: string, password: string) => Promise<void>;
@@ -31,6 +41,7 @@ export function WelcomeScreen({
   authError,
   authErrorCode,
   authNotice,
+  savedAccounts = [],
   onClearMessages,
   onGoogleSignIn,
   onEmailSignIn,
@@ -38,6 +49,7 @@ export function WelcomeScreen({
   onPasswordReset,
 }: WelcomeScreenProps) {
   const emailInputRef = useRef<HTMLInputElement | null>(null);
+  const passwordInputRef = useRef<HTMLInputElement | null>(null);
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -50,9 +62,26 @@ export function WelcomeScreen({
       ? window.location.hostname
       : 'localhost';
 
+  const isOAuthTestingOrBlocked = Boolean(
+    authErrorCode === 'auth/popup-closed-by-user' ||
+      authErrorCode === 'auth/cancelled-popup-request' ||
+      authErrorCode === 'auth/user-cancelled' ||
+      (authError && (authError.includes('403') || authError.includes('Testing'))),
+  );
+
   const handleModeSwitch = (nextMode: 'signin' | 'signup') => {
     setMode(nextMode);
     onClearMessages();
+  };
+
+  const handleSelectSavedAccount = (targetEmail: string) => {
+    setMode('signin');
+    setEmail(targetEmail);
+    onClearMessages();
+    window.setTimeout(() => {
+      passwordInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      passwordInputRef.current?.focus();
+    }, 150);
   };
 
   const handleCopyDomain = async () => {
@@ -190,7 +219,8 @@ export function WelcomeScreen({
 
               {(authErrorCode === 'auth/unauthorized-domain' ||
                 authErrorCode === 'auth/popup-blocked' ||
-                authErrorCode === 'auth/operation-not-supported-in-this-environment') && (
+                authErrorCode === 'auth/operation-not-supported-in-this-environment' ||
+                authErrorCode === 'apk/google-webview') && (
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
@@ -214,6 +244,28 @@ export function WelcomeScreen({
                       <span>{copiedDomain ? 'Copied' : `Copy "${currentHost}"`}</span>
                     </button>
                   )}
+                </div>
+              )}
+
+              {isOAuthTestingOrBlocked && (
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href="https://console.cloud.google.com/auth/audience?project=reverberant-aria-tbpf3"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ backgroundColor: branding.primaryColor }}
+                    className="min-h-[36px] rounded-lg px-3 text-xs font-semibold text-white inline-flex items-center gap-1.5"
+                  >
+                    <span>Open Google Cloud Audience</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleFocusEmail}
+                    className="min-h-[36px] rounded-lg border border-red-200 bg-white px-3 text-xs font-semibold text-[#17152B]"
+                  >
+                    Use Email &amp; Password
+                  </button>
                 </div>
               )}
 
@@ -280,10 +332,51 @@ export function WelcomeScreen({
           <div className="relative flex items-center py-0.5">
             <div className="flex-1 border-t border-slate-200" />
             <span className="px-3 text-[11px] font-semibold uppercase tracking-wider text-[#17152B]/45">
-              Or use email
+              Or use Gmail &amp; password
             </span>
             <div className="flex-1 border-t border-slate-200" />
           </div>
+
+          {savedAccounts.length > 0 && (
+            <div className="space-y-2">
+              <p className="text-[11px] font-semibold text-[#17152B]/65">
+                Quick Switch Gmail Account
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {savedAccounts.map((acc) => {
+                  const selected = email.toLowerCase() === acc.email.toLowerCase();
+                  return (
+                    <button
+                      key={acc.email}
+                      type="button"
+                      onClick={() => handleSelectSavedAccount(acc.email)}
+                      className={`min-h-[38px] rounded-xl border px-3 py-1.5 text-left text-xs transition-colors flex items-center gap-2 ${
+                        selected
+                          ? 'border-[#6D28D9] bg-[#F5F3FF] text-[#17152B]'
+                          : 'border-slate-200 bg-slate-50/70 text-[#17152B]/85 hover:bg-[#F5F3FF]/60'
+                      }`}
+                    >
+                      {acc.isAdmin ? (
+                        <Shield className="h-3.5 w-3.5 shrink-0 text-[#6D28D9]" />
+                      ) : (
+                        <UserIcon className="h-3.5 w-3.5 shrink-0 text-[#17152B]/60" />
+                      )}
+                      <span className="max-w-[180px] truncate font-medium">{acc.email}</span>
+                      <span
+                        className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                          acc.isAdmin
+                            ? 'bg-[#6D28D9] text-white'
+                            : 'bg-slate-200/80 text-[#17152B]/75'
+                        }`}
+                      >
+                        {acc.isAdmin ? 'Admin' : 'User'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           <form onSubmit={(e) => void handleSubmit(e)} className="space-y-3.5">
             {mode === 'signup' && (
@@ -332,6 +425,7 @@ export function WelcomeScreen({
               </div>
               <div className="relative">
                 <input
+                  ref={passwordInputRef}
                   type={showPassword ? 'text' : 'password'}
                   required
                   minLength={6}
@@ -382,7 +476,7 @@ export function WelcomeScreen({
               style={{ color: branding.primaryColor }}
             />
             <p>
-              Signing in with Google connects your own Google Drive to store, rename, edit, and delete only the videos and images uploaded through this app.
+              Sign in with Google opens your Gmail account chooser—select your admin Gmail for Admin Panel or any other Gmail for User Dashboard. Google Drive backup can be connected inside Video Library.
             </p>
           </div>
         </div>
